@@ -20,10 +20,12 @@ services:
     environment:
       API_ORIGIN: http://api:8090
     depends_on: [api]
-    networks: [app]
+    networks: [app, kazoku-net]
 
 volumes:
   store:
 
 networks:
   app:
+  kazoku-net:
+    external: true
