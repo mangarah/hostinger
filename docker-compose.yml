@@ -20,12 +20,20 @@ services:
     environment:
       API_ORIGIN: http://api:8090
     depends_on: [api]
-    networks: [app, kazoku-net]
+    networks: [app]
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    profiles: ["tunnel"]
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: [web]
+    networks: [app]
 
 volumes:
   store:
 
 networks:
   app:
-  kazoku-net:
-    external: true
