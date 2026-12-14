@@ -6,7 +6,7 @@ RUN npm ci --no-audit --no-fund
 
 FROM node:22-alpine AS build
 WORKDIR /app
-ENV NEXT_TELEMETRY_DISABLED=1 NEXT_OUTPUT=standalone
+ENV NEXT_TELEMETRY_DISABLED=1 NEXT_OUTPUT=standalone API_ORIGIN=http://api:8090
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
