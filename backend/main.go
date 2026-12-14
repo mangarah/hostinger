@@ -1,0 +1,260 @@
+// API demo untuk clone panel: VPS + settings, disimpan ke file JSON.
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"log"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+type VPS struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+	IP      string `json:"ip"`
+	Plan    string `json:"plan"`
+	Region  string `json:"region"`
+	Status  string `json:"status"`
+	CPU     string `json:"cpu"`
+	RAM     string `json:"ram"`
+	Disk    string `json:"disk"`
+	Expires string `json:"expires"`
+}
+
+type Settings struct {
+	Hostname string `json:"hostname"`
+	Timezone string `json:"timezone"`
+}
+
+type Data struct {
+	VPS      []VPS    `json:"vps"`
+	Settings Settings `json:"settings"`
+}
+
+type Store struct {
+	mu   sync.Mutex
+	path string
+	data Data
+}
+
+func seed() Data {
+	return Data{
+		VPS: []VPS{
+			{
+				ID: "1926845", Name: "srv1926845.hstgr.cloud", IP: "187.52.125.190",
+				Plan: "KVM 2", Region: "Kuala Lumpur", Status: "running",
+				CPU: "2 vCPU", RAM: "8 GB", Disk: "100 GB", Expires: "2027-08-24",
+			},
+			{
+				ID: "1926846", Name: "srv1926846.hstgr.cloud", IP: "187.52.125.204",
+				Plan: "KVM 4", Region: "Singapore", Status: "stopped",
+				CPU: "4 vCPU", RAM: "16 GB", Disk: "200 GB", Expires: "2027-11-02",
+			},
+		},
+		Settings: Settings{Hostname: "srv1926845.hstgr.cloud", Timezone: "Asia/Kuala_Lumpur"},
+	}
+}
+
+func newStore(path string) *Store {
+	store := &Store{path: path, data: seed()}
+	if raw, err := os.ReadFile(path); err == nil {
+		var data Data
+		if json.Unmarshal(raw, &data) == nil && len(data.VPS) > 0 {
+			store.data = data
+		}
+	}
+	return store
+}
+
+// saveLocked menulis file; pemanggil wajib memegang mu.
+func (s *Store) saveLocked() {
+	_ = os.MkdirAll(filepath.Dir(s.path), 0o755)
+	raw, _ := json.MarshalIndent(s.data, "", "  ")
+	_ = os.WriteFile(s.path+".tmp", raw, 0o644)
+	_ = os.Rename(s.path+".tmp", s.path)
+}
+
+func writeJSON(w http.ResponseWriter, status int, value any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(value)
+}
+
+// consoleOutput mensimulasikan shell Linux; hanya perintah di daftar putih.
+func consoleOutput(command string) string {
+	switch command {
+	case "":
+		return ""
+	case "help":
+		return "Demo shell. Perintah: uptime, whoami, hostname, pwd, ls, date, df -h, free -m, uname -a, clear"
+	case "whoami":
+		return "root"
+	case "pwd":
+		return "/root"
+	case "hostname":
+		return "srv1926845.hstgr.cloud"
+	case "ls":
+		return "backups  docker  logs  site"
+	case "date":
+		return time.Now().Format("Mon Jan _2 15:04:05 MST 2006")
+	case "uptime":
+		return " 10:24:01 up 42 days,  3:11,  1 user,  load average: 0.07, 0.09, 0.08"
+	case "uname -a":
+		return "Linux srv1926845 6.8.0-40-generic #40-Ubuntu SMP x86_64 GNU/Linux"
+	case "df -h":
+		return "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vda1       100G   19G   77G  20% /\n/dev/vdb1       200G   11G  180G   6% /data"
+	case "free -m":
+		return "               total        used        free      shared  buff/cache   available\nMem:            8192        3110        1820          64        3262        4802\nSwap:           2048           0        2048"
+	default:
+		return fmt.Sprintf("bash: %s: command not found", command)
+	}
+}
+
+func main() {
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8090"
+	}
+	path := os.Getenv("STORE_PATH")
+	if path == "" {
+		path = "backend/data/store.json"
+	}
+	store := newStore(path)
+	if _, err := os.Stat(path); os.IsNotExist(err) {
+		store.mu.Lock()
+		store.saveLocked()
+		store.mu.Unlock()
+	}
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+	})
+	mux.HandleFunc("GET /api/vps", func(w http.ResponseWriter, _ *http.Request) {
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		writeJSON(w, http.StatusOK, store.data.VPS)
+	})
+	mux.HandleFunc("GET /api/vps/{id}", func(w http.ResponseWriter, r *http.Request) {
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		for _, v := range store.data.VPS {
+			if v.ID == r.PathValue("id") {
+				writeJSON(w, http.StatusOK, v)
+				return
+			}
+		}
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
+	})
+	mux.HandleFunc("POST /api/vps", func(w http.ResponseWriter, r *http.Request) {
+		var input struct {
+			Name   string `json:"name"`
+			Plan   string `json:"plan"`
+			Region string `json:"region"`
+			CPU    string `json:"cpu"`
+			RAM    string `json:"ram"`
+			Disk   string `json:"disk"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&input); err != nil || strings.TrimSpace(input.Name) == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "name required"})
+			return
+		}
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		vps := VPS{
+			ID:      strconv.FormatInt(time.Now().UnixMilli(), 10),
+			Name:    input.Name,
+			IP:      fmt.Sprintf("187.52.125.%d", 100+len(store.data.VPS)),
+			Plan:    input.Plan,
+			Region:  input.Region,
+			Status:  "stopped",
+			CPU:     input.CPU,
+			RAM:     input.RAM,
+			Disk:    input.Disk,
+			Expires: time.Now().AddDate(1, 0, 0).Format("2006-01-02"),
+		}
+		store.data.VPS = append(store.data.VPS, vps)
+		store.saveLocked()
+		writeJSON(w, http.StatusCreated, vps)
+	})
+	mux.HandleFunc("PATCH /api/vps/{id}", func(w http.ResponseWriter, r *http.Request) {
+		var input struct {
+			Status string `json:"status"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad body"})
+			return
+		}
+		switch input.Status {
+		case "running", "stopped", "restarting":
+		default:
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad status"})
+			return
+		}
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		for i := range store.data.VPS {
+			if store.data.VPS[i].ID == r.PathValue("id") {
+				store.data.VPS[i].Status = input.Status
+				store.saveLocked()
+				writeJSON(w, http.StatusOK, store.data.VPS[i])
+				return
+			}
+		}
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
+	})
+	mux.HandleFunc("GET /api/settings", func(w http.ResponseWriter, _ *http.Request) {
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		writeJSON(w, http.StatusOK, store.data.Settings)
+	})
+	mux.HandleFunc("PUT /api/settings", func(w http.ResponseWriter, r *http.Request) {
+		var input Settings
+		if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad body"})
+			return
+		}
+		store.mu.Lock()
+		store.data.Settings = input
+		store.saveLocked()
+		store.mu.Unlock()
+		writeJSON(w, http.StatusOK, input)
+	})
+	mux.HandleFunc("POST /api/console", func(w http.ResponseWriter, r *http.Request) {
+		var input struct {
+			Command string `json:"command"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad body"})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]string{"output": consoleOutput(strings.TrimSpace(input.Command))})
+	})
+	mux.HandleFunc("POST /api/reset", func(w http.ResponseWriter, _ *http.Request) {
+		store.mu.Lock()
+		store.data = seed()
+		store.saveLocked()
+		store.mu.Unlock()
+		writeJSON(w, http.StatusOK, map[string]bool{"reset": true})
+	})
+
+	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		w.Header().Set("Access-Control-Allow-Methods", "GET,POST,PATCH,PUT,OPTIONS")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		mux.ServeHTTP(w, r)
+	})
+
+	log.Printf("demo API on :%s (store %s)", port, path)
+	log.Fatal(http.ListenAndServe(":"+port, handler))
+}

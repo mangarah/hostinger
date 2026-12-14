@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #000000;
+  --surface: #0b0b0e;
+  --card: rgba(255, 255, 255, 0.04);
+  --text: #f8f9fa;
+  --muted: rgba(255, 255, 255, 0.68);
+  --bg-light: #ffffff;
+  --text-dark: #222225;
+  --muted-dark: #52525b;
+  --ink: #18181a;
+  --promo: #f4645f;
+  --accent: #06b6d4;
+  --accent-deep: #0e7490;
+  --line: rgba(255, 255, 255, 0.14);
+  --field: rgba(255, 255, 255, 0.08);
+  --field-line: rgba(255, 255, 255, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* FAQ berlatar putih butuh ring yang kontras di putih (design §2). */
+.light-section :focus-visible {
+  outline-color: var(--accent-deep);
+}
+
+/* Coral/cyan: cyan di koral cuma 1,3:1 dan cyan di cyan 1:1, jadi pakai ink. */
+.promo-surface :focus-visible,
+.accent-surface :focus-visible {
+  outline-color: var(--ink);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-glow {
+  background: radial-gradient(
+    55% 55% at 50% 100%,
+    rgba(6, 182, 212, 0.28),
+    transparent 70%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
