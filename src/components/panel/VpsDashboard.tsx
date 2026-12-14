@@ -96,7 +96,7 @@ export function VpsDashboard() {
         {
           id: String(index),
           name: input.name,
-          ip: `187.52.125.${100 + (index % 100)}`,
+          ip: `203.0.113.${100 + (index % 100)}`,
           plan: plan.label,
           region: input.region,
           status: "stopped",

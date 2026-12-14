@@ -47,17 +47,17 @@ func seed() Data {
 	return Data{
 		VPS: []VPS{
 			{
-				ID: "1926845", Name: "srv1926845.hstgr.cloud", IP: "187.52.125.190",
+				ID: "1926845", Name: "srv1926845.namahost.example", IP: "203.0.113.190",
 				Plan: "KVM 2", Region: "Kuala Lumpur", Status: "running",
 				CPU: "2 vCPU", RAM: "8 GB", Disk: "100 GB", Expires: "2027-08-24",
 			},
 			{
-				ID: "1926846", Name: "srv1926846.hstgr.cloud", IP: "187.52.125.204",
+				ID: "1926846", Name: "srv1926846.namahost.example", IP: "203.0.113.204",
 				Plan: "KVM 4", Region: "Singapore", Status: "stopped",
 				CPU: "4 vCPU", RAM: "16 GB", Disk: "200 GB", Expires: "2027-11-02",
 			},
 		},
-		Settings: Settings{Hostname: "srv1926845.hstgr.cloud", Timezone: "Asia/Kuala_Lumpur"},
+		Settings: Settings{Hostname: "srv1926845.namahost.example", Timezone: "Asia/Kuala_Lumpur"},
 	}
 }
 
@@ -98,7 +98,7 @@ func consoleOutput(command string) string {
 	case "pwd":
 		return "/root"
 	case "hostname":
-		return "srv1926845.hstgr.cloud"
+		return "srv1926845.namahost.example"
 	case "ls":
 		return "backups  docker  logs  site"
 	case "date":
@@ -170,7 +170,7 @@ func main() {
 		vps := VPS{
 			ID:      strconv.FormatInt(time.Now().UnixMilli(), 10),
 			Name:    input.Name,
-			IP:      fmt.Sprintf("187.52.125.%d", 100+len(store.data.VPS)),
+			IP:      fmt.Sprintf("203.0.113.%d", 100+len(store.data.VPS)),
 			Plan:    input.Plan,
 			Region:  input.Region,
 			Status:  "stopped",

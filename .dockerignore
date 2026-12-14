@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+test-results
+tests
+playwright.config.ts
+*.md
+.env*
+backend/data
+*.exe
+lighthouse-*.json

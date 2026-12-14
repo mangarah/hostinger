@@ -1,0 +1,29 @@
+name: namahost
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: "8090"
+      STORE_PATH: /data/store.json
+    volumes:
+      - store:/data
+    networks: [app]
+
+  web:
+    build:
+      context: .
+    restart: unless-stopped
+    environment:
+      API_ORIGIN: http://api:8090
+    depends_on: [api]
+    networks: [app]
+
+volumes:
+  store:
+
+networks:
+  app:

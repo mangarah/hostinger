@@ -7,27 +7,27 @@ test.beforeEach(async ({ request }) => {
 test("panel VPS: tabel, detail, stop/start", async ({ page }) => {
   await page.goto("/vps");
   await expect(page.getByRole("heading", { name: "VPS", exact: true })).toBeVisible();
-  await expect(page.getByAltText("Hostinger")).toBeVisible();
+  await expect(page.getByAltText("NamaHost")).toBeVisible();
   await expect(page.locator("#vps-list > li")).toHaveCount(2);
 
   const row = page.locator("#vps-1926845");
-  await expect(row.getByText("srv1926845.hstgr.cloud")).toBeVisible();
-  await expect(row.getByText("187.52.125.190")).toBeVisible();
+  await expect(row.getByText("srv1926845.namahost.example")).toBeVisible();
+  await expect(row.getByText("203.0.113.190")).toBeVisible();
   await expect(row.getByText("Running")).toBeVisible();
 
   await row
-    .getByRole("button", { name: "Details for srv1926845.hstgr.cloud" })
+    .getByRole("button", { name: "Details for srv1926845.namahost.example" })
     .click();
   await expect(
-    row.getByRole("button", { name: "Stop srv1926845.hstgr.cloud" }),
+    row.getByRole("button", { name: "Stop srv1926845.namahost.example" }),
   ).toBeVisible();
   await row
-    .getByRole("button", { name: "Stop srv1926845.hstgr.cloud" })
+    .getByRole("button", { name: "Stop srv1926845.namahost.example" })
     .click();
   await expect(row.getByText("Stopped")).toBeVisible();
 
   await row
-    .getByRole("button", { name: "Start srv1926845.hstgr.cloud", exact: true })
+    .getByRole("button", { name: "Start srv1926845.namahost.example", exact: true })
     .click();
   await expect(row.getByText("Running")).toBeVisible();
 });
@@ -36,10 +36,10 @@ test("panel VPS: restart menampilkan status sementara", async ({ page }) => {
   await page.goto("/vps");
   const row = page.locator("#vps-1926845");
   await row
-    .getByRole("button", { name: "Details for srv1926845.hstgr.cloud" })
+    .getByRole("button", { name: "Details for srv1926845.namahost.example" })
     .click();
   await row
-    .getByRole("button", { name: "Restart srv1926845.hstgr.cloud" })
+    .getByRole("button", { name: "Restart srv1926845.namahost.example" })
     .click();
   await expect(row.getByText("Restarting…")).toBeVisible();
   await expect(row.getByText("Running")).toBeVisible({ timeout: 4000 });
@@ -66,10 +66,10 @@ test("panel VPS: pencarian cepat", async ({ page }) => {
   await expect(search).toBeVisible();
   await search.getByLabel("Search menus or servers").fill("singapore");
   await expect(
-    search.getByRole("button", { name: /srv1926846\.hstgr\.cloud/ }),
+    search.getByRole("button", { name: /srv1926846\.namahost\.example/ }),
   ).toBeVisible();
   await expect(
-    search.getByRole("button", { name: /srv1926845\.hstgr\.cloud/ }),
+    search.getByRole("button", { name: /srv1926845\.namahost\.example/ }),
   ).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(search).toHaveCount(0);
@@ -87,7 +87,7 @@ test("Manage membuka halaman overview VPS", async ({ page }) => {
     page.getByRole("heading", { name: "Overview", exact: true }),
   ).toBeVisible();
   await expect(page.getByText("CPU usage")).toBeVisible();
-  await expect(page.getByText("187.52.125.190")).toBeVisible();
+  await expect(page.getByText("203.0.113.190")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Web console" }),
   ).toBeVisible();

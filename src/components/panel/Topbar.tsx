@@ -78,9 +78,9 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         >
           <Menu aria-hidden className="size-5" />
         </button>
-        <a href="/vps" aria-label="Hostinger hPanel" className="inline-flex items-center">
+        <a href="/vps" aria-label="NamaHost panel" className="inline-flex items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hostinger-mark.svg" alt="Hostinger" width={30} height={30} className="size-[30px]" />
+          <img src="/namahost-mark.svg" alt="NamaHost" width={30} height={30} className="size-[30px]" />
         </a>
 
         <div className="relative hidden md:block">
