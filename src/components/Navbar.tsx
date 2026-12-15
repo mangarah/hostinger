@@ -81,7 +81,7 @@ export function Navbar() {
           >
             ID
           </span>
-          <Button href="/vps" variant="white" className="hidden sm:inline-flex">
+          <Button href="/login" variant="white" className="hidden sm:inline-flex">
             Masuk
           </Button>
           <button
@@ -128,7 +128,7 @@ export function Navbar() {
               ),
             }))}
           />
-          <Button href="/vps" variant="white" className="mt-4 w-full">
+          <Button href="/login" variant="white" className="mt-4 w-full">
             Masuk
           </Button>
         </div>

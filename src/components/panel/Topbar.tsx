@@ -12,6 +12,7 @@ import {
   Settings,
   User,
 } from "lucide-react";
+import { logout } from "@/lib/panel-api";
 
 type Popover = "referral" | "sale" | "notifikasi" | "akun" | null;
 
@@ -218,13 +219,17 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
                 <Settings aria-hidden className="size-4" />
                 Account settings
               </a>
-              <a
-                href="/"
-                className="flex h-9 items-center gap-2 rounded-lg px-2 text-sm hover:bg-[#F5F5F6]"
+              <button
+                type="button"
+                onClick={async () => {
+                  await logout();
+                  window.location.href = "/login";
+                }}
+                className="flex h-9 w-full items-center gap-2 rounded-lg px-2 text-sm hover:bg-[#F5F5F6]"
               >
                 <LogOut aria-hidden className="size-4" />
-                Sign out to landing page
-              </a>
+                Sign out
+              </button>
             </div>
           )}
         </div>

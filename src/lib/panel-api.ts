@@ -7,6 +7,15 @@ async function request<T>(path: string, init?: RequestInit): Promise<T | null> {
       headers: { "Content-Type": "application/json" },
       ...init,
     });
+    if (
+      response.status === 401 &&
+      typeof window !== "undefined" &&
+      !window.location.pathname.startsWith("/login")
+    ) {
+      const next = window.location.pathname + window.location.search;
+      window.location.href = `/login?next=${encodeURIComponent(next)}`;
+      return null;
+    }
     if (!response.ok) return null;
     return (await response.json()) as T;
   } catch {
@@ -58,4 +67,8 @@ export function saveSettings(settings: PanelSettings) {
 
 export function resetDemo() {
   return request<{ reset: boolean }>("/api/reset", { method: "POST" });
+}
+
+export function logout() {
+  return request<unknown>("/api/logout", { method: "POST" });
 }
