@@ -131,10 +131,28 @@ func main() {
 		store.saveLocked()
 		store.mu.Unlock()
 	}
+	email := os.Getenv("AUTH_EMAIL")
+	if email == "" {
+		email = "demo@namahost.test"
+	}
+	password := os.Getenv("AUTH_PASSWORD")
+	if password == "" {
+		password = "namahost123"
+	}
 
+	log.Printf("demo API on :%s (store %s)", port, path)
+	log.Fatal(http.ListenAndServe(":"+port, newHandler(store, newAuth(email, password))))
+}
+
+func newHandler(store *Store, auth *Auth) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+	})
+	mux.HandleFunc("POST /api/login", auth.loginHandler)
+	mux.HandleFunc("POST /api/logout", auth.logoutHandler)
+	mux.HandleFunc("GET /api/me", func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]string{"email": auth.email})
 	})
 	mux.HandleFunc("GET /api/vps", func(w http.ResponseWriter, _ *http.Request) {
 		store.mu.Lock()
@@ -244,17 +262,16 @@ func main() {
 		writeJSON(w, http.StatusOK, map[string]bool{"reset": true})
 	})
 
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
-		w.Header().Set("Access-Control-Allow-Methods", "GET,POST,PATCH,PUT,OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-		if r.Method == http.MethodOptions {
-			w.WriteHeader(http.StatusNoContent)
-			return
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		public := (r.Method == http.MethodGet && r.URL.Path == "/api/health") ||
+			(r.Method == http.MethodPost && (r.URL.Path == "/api/login" || r.URL.Path == "/api/logout"))
+		if !public {
+			cookie, err := r.Cookie(sessionCookie)
+			if err != nil || !auth.valid(cookie.Value) {
+				writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "unauthorized"})
+				return
+			}
 		}
 		mux.ServeHTTP(w, r)
 	})
-
-	log.Printf("demo API on :%s (store %s)", port, path)
-	log.Fatal(http.ListenAndServe(":"+port, handler))
 }
