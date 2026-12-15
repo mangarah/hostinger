@@ -35,6 +35,7 @@ function Globe() {
 
 export function VpsDashboard() {
   const [vps, setVps] = useState<Vps[]>(initialVps);
+  const [loading, setLoading] = useState(true);
   const [view, setView] = useState("VPS");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -45,9 +46,15 @@ export function VpsDashboard() {
 
   useEffect(() => {
     let alive = true;
-    fetchVpsList().then((list) => {
-      if (alive && list) setVps(list);
-    });
+    fetchVpsList()
+      .then((list) => {
+        if (!alive) return;
+        if (list) setVps(list);
+        else showToast("Gagal memuat data VPS.");
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
     return () => {
       alive = false;
     };
@@ -63,11 +70,22 @@ export function VpsDashboard() {
     timers.current.push(timer);
   }
 
-  function setStatus(id: string, status: VpsStatus) {
+  async function setStatus(id: string, status: VpsStatus) {
+    const previous = vps.find((server) => server.id === id)?.status;
     setVps((list) =>
       list.map((server) => (server.id === id ? { ...server, status } : server)),
     );
-    void apiSetStatus(id, status);
+    const updated = await apiSetStatus(id, status);
+    if (!updated) {
+      if (previous) {
+        setVps((list) =>
+          list.map((server) =>
+            server.id === id ? { ...server, status: previous } : server,
+          ),
+        );
+      }
+      showToast("Gagal mengubah status VPS.");
+    }
   }
 
   function restart(id: string) {
@@ -87,26 +105,11 @@ export function VpsDashboard() {
       disk: plan.disk,
     });
 
-    if (created) {
-      setVps((list) => [...list, created]);
-    } else {
-      const index = Date.now();
-      setVps((list) => [
-        ...list,
-        {
-          id: String(index),
-          name: input.name,
-          ip: `203.0.113.${100 + (index % 100)}`,
-          plan: plan.label,
-          region: input.region,
-          status: "stopped",
-          cpu: plan.cpu,
-          ram: plan.ram,
-          disk: plan.disk,
-          expires: "2027-12-13",
-        },
-      ]);
+    if (!created) {
+      showToast("Gagal membuat VPS. Coba lagi.");
+      return;
     }
+    setVps((list) => [...list, created]);
     showToast("VPS created (demo data).");
   }
 
@@ -153,7 +156,14 @@ export function VpsDashboard() {
         <main className="relative min-w-0 flex-1 overflow-hidden">
           {view === "VPS" && <Globe />}
           <div className="relative z-10 mx-auto w-full max-w-[1110px] px-5 pb-28 pt-8 sm:px-6">
-            {view === "VPS" ? (
+            {view === "VPS" && loading ? (
+              <p
+                role="status"
+                className="rounded-3xl bg-white p-6 text-sm text-[#6B6B7B]"
+              >
+                Memuat VPS…
+              </p>
+            ) : view === "VPS" ? (
               <VpsList
                 vps={vps}
                 onStatus={setStatus}
