@@ -25,6 +25,16 @@ type VPS struct {
 	RAM     string `json:"ram"`
 	Disk    string `json:"disk"`
 	Expires string `json:"expires"`
+	Owner   string `json:"owner,omitempty"`
+}
+
+type User struct {
+	ID           string `json:"id"`
+	Name         string `json:"name"`
+	Email        string `json:"email"`
+	Salt         string `json:"salt"`
+	PasswordHash string `json:"passwordHash"`
+	CreatedAt    string `json:"createdAt"`
 }
 
 type Settings struct {
@@ -44,12 +54,14 @@ type Order struct {
 	Amount    int    `json:"amount"`
 	Status    string `json:"status"`
 	CreatedAt string `json:"createdAt"`
+	Owner     string `json:"owner,omitempty"`
 }
 
 type Data struct {
 	VPS      []VPS    `json:"vps"`
 	Settings Settings `json:"settings"`
 	Orders   []Order  `json:"orders"`
+	Users    []User   `json:"users"`
 }
 
 type orderPlan struct {
@@ -180,7 +192,7 @@ func main() {
 	}
 
 	log.Printf("demo API on :%s (store %s)", port, path)
-	log.Fatal(http.ListenAndServe(":"+port, newHandler(store, newAuth(email, password))))
+	log.Fatal(http.ListenAndServe(":"+port, newHandler(store, newAuth(email, password, store))))
 }
 
 func newHandler(store *Store, auth *Auth) http.Handler {
@@ -189,20 +201,27 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 	})
 	mux.HandleFunc("POST /api/login", auth.loginHandler)
+	mux.HandleFunc("POST /api/register", auth.registerHandler)
 	mux.HandleFunc("POST /api/logout", auth.logoutHandler)
-	mux.HandleFunc("GET /api/me", func(w http.ResponseWriter, _ *http.Request) {
-		writeJSON(w, http.StatusOK, map[string]string{"email": auth.email})
-	})
-	mux.HandleFunc("GET /api/vps", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("GET /api/me", auth.meHandler)
+	mux.HandleFunc("GET /api/vps", func(w http.ResponseWriter, r *http.Request) {
+		email := auth.emailFor(r)
 		store.mu.Lock()
 		defer store.mu.Unlock()
-		writeJSON(w, http.StatusOK, store.data.VPS)
+		list := make([]VPS, 0, len(store.data.VPS))
+		for _, v := range store.data.VPS {
+			if auth.isAdmin(email) || v.Owner == email {
+				list = append(list, v)
+			}
+		}
+		writeJSON(w, http.StatusOK, list)
 	})
 	mux.HandleFunc("GET /api/vps/{id}", func(w http.ResponseWriter, r *http.Request) {
+		email := auth.emailFor(r)
 		store.mu.Lock()
 		defer store.mu.Unlock()
 		for _, v := range store.data.VPS {
-			if v.ID == r.PathValue("id") {
+			if v.ID == r.PathValue("id") && (auth.isAdmin(email) || v.Owner == email) {
 				writeJSON(w, http.StatusOK, v)
 				return
 			}
@@ -235,6 +254,7 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 			RAM:     input.RAM,
 			Disk:    input.Disk,
 			Expires: time.Now().AddDate(1, 0, 0).Format("2006-01-02"),
+			Owner:   auth.emailFor(r),
 		}
 		store.data.VPS = append(store.data.VPS, vps)
 		store.saveLocked()
@@ -254,10 +274,12 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad status"})
 			return
 		}
+		email := auth.emailFor(r)
 		store.mu.Lock()
 		defer store.mu.Unlock()
 		for i := range store.data.VPS {
-			if store.data.VPS[i].ID == r.PathValue("id") {
+			if store.data.VPS[i].ID == r.PathValue("id") &&
+				(auth.isAdmin(email) || store.data.VPS[i].Owner == email) {
 				store.data.VPS[i].Status = input.Status
 				store.saveLocked()
 				writeJSON(w, http.StatusOK, store.data.VPS[i])
@@ -296,35 +318,41 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 			Amount:    plan.Amount,
 			Status:    "pending",
 			CreatedAt: time.Now().Format(time.RFC3339),
+			Owner:     auth.emailFor(r),
 		}
 		store.data.Orders = append(store.data.Orders, order)
 		store.saveLocked()
 		writeJSON(w, http.StatusCreated, order)
 	})
-	mux.HandleFunc("GET /api/orders", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("GET /api/orders", func(w http.ResponseWriter, r *http.Request) {
+		email := auth.emailFor(r)
 		store.mu.Lock()
 		defer store.mu.Unlock()
-		orders := store.data.Orders
-		if orders == nil {
-			orders = []Order{}
+		orders := make([]Order, 0, len(store.data.Orders))
+		for _, order := range store.data.Orders {
+			if auth.isAdmin(email) || order.Owner == email {
+				orders = append(orders, order)
+			}
 		}
 		writeJSON(w, http.StatusOK, orders)
 	})
 	mux.HandleFunc("GET /api/orders/{id}", func(w http.ResponseWriter, r *http.Request) {
+		email := auth.emailFor(r)
 		store.mu.Lock()
 		defer store.mu.Unlock()
 		i := orderIndex(store.data.Orders, r.PathValue("id"))
-		if i < 0 {
+		if i < 0 || (!auth.isAdmin(email) && store.data.Orders[i].Owner != email) {
 			writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
 			return
 		}
 		writeJSON(w, http.StatusOK, store.data.Orders[i])
 	})
 	mux.HandleFunc("POST /api/orders/{id}/confirm", func(w http.ResponseWriter, r *http.Request) {
+		email := auth.emailFor(r)
 		store.mu.Lock()
 		defer store.mu.Unlock()
 		i := orderIndex(store.data.Orders, r.PathValue("id"))
-		if i < 0 {
+		if i < 0 || (!auth.isAdmin(email) && store.data.Orders[i].Owner != email) {
 			writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
 			return
 		}
@@ -335,6 +363,10 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 		writeJSON(w, http.StatusOK, store.data.Orders[i])
 	})
 	mux.HandleFunc("POST /api/orders/{id}/pay", func(w http.ResponseWriter, r *http.Request) {
+		if !auth.isAdmin(auth.emailFor(r)) {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "admin only"})
+			return
+		}
 		store.mu.Lock()
 		defer store.mu.Unlock()
 		i := orderIndex(store.data.Orders, r.PathValue("id"))
@@ -356,6 +388,7 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 				RAM:     order.RAM,
 				Disk:    order.Disk,
 				Expires: time.Now().AddDate(1, 0, 0).Format("2006-01-02"),
+				Owner:   order.Owner,
 			})
 			store.saveLocked()
 		}
@@ -388,7 +421,11 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 		}
 		writeJSON(w, http.StatusOK, map[string]string{"output": consoleOutput(strings.TrimSpace(input.Command))})
 	})
-	mux.HandleFunc("POST /api/reset", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("POST /api/reset", func(w http.ResponseWriter, r *http.Request) {
+		if !auth.isAdmin(auth.emailFor(r)) {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "admin only"})
+			return
+		}
 		store.mu.Lock()
 		store.data = seed()
 		store.saveLocked()
@@ -398,7 +435,8 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		public := (r.Method == http.MethodGet && r.URL.Path == "/api/health") ||
-			(r.Method == http.MethodPost && (r.URL.Path == "/api/login" || r.URL.Path == "/api/logout"))
+			(r.Method == http.MethodPost && (r.URL.Path == "/api/login" ||
+				r.URL.Path == "/api/register" || r.URL.Path == "/api/logout"))
 		if !public {
 			cookie, err := r.Cookie(sessionCookie)
 			if err != nil || !auth.valid(cookie.Value) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchOrders, payOrder, type Order } from "@/lib/panel-api";
+import { fetchMe, fetchOrders, payOrder, type Order } from "@/lib/panel-api";
 
 const statusLabel: Record<Order["status"], string> = {
   pending: "Menunggu bayar",
@@ -11,10 +11,14 @@ const statusLabel: Record<Order["status"], string> = {
 
 export function OrdersList({ onPaid }: { onPaid: () => void }) {
   const [orders, setOrders] = useState<Order[]>([]);
+  const [admin, setAdmin] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
+    fetchMe().then((me) => {
+      if (alive && me) setAdmin(me.admin);
+    });
     fetchOrders().then((list) => {
       if (alive && list) setOrders(list);
     });
@@ -56,7 +60,7 @@ export function OrdersList({ onPaid }: { onPaid: () => void }) {
             >
               Lihat
             </a>
-            {order.status === "review" && (
+            {admin && order.status === "review" && (
               <button
                 type="button"
                 onClick={() => pay(order.id)}

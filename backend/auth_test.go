@@ -13,7 +13,7 @@ import (
 func testHandler(t *testing.T) (http.Handler, *Auth) {
 	t.Helper()
 	store := newStore(filepath.Join(t.TempDir(), "store.json"))
-	auth := newAuth("demo@namahost.test", "namahost123")
+	auth := newAuth("demo@namahost.test", "namahost123", store)
 	return newHandler(store, auth), auth
 }
 
@@ -98,7 +98,10 @@ func TestExpiredSessionRejected(t *testing.T) {
 	h, auth := testHandler(t)
 	cookie := loginCookie(t, h)
 	auth.mu.Lock()
-	auth.sessions[cookie.Value] = time.Now().Add(-time.Second)
+	auth.sessions[cookie.Value] = session{
+		email:   "demo@namahost.test",
+		expires: time.Now().Add(-time.Second),
+	}
 	auth.mu.Unlock()
 	if rec := doJSON(h, "GET", "/api/vps", "", cookie); rec.Code != http.StatusUnauthorized {
 		t.Errorf("expired session = %d, want 401", rec.Code)

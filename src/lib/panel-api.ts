@@ -52,6 +52,12 @@ export function apiSetStatus(id: string, status: VpsStatus) {
   });
 }
 
+export type Me = { email: string; admin: boolean };
+
+export function fetchMe() {
+  return request<Me>("/api/me");
+}
+
 export type OrderStatus = "pending" | "review" | "paid";
 
 export type Order = {

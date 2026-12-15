@@ -364,6 +364,11 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
             );
           })}
         </ul>
+        {vps.length === 0 && (
+          <p className="border-t border-[#EDEDF0] px-4 py-8 text-sm text-[#6B6B7B]">
+            Belum ada VPS. Klik Get VPS untuk memesan.
+          </p>
+        )}
       </section>
 
       {dialogOpen && (

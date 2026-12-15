@@ -126,6 +126,12 @@ export function LoginForm() {
         </form>
 
         <p className="mt-5 text-center text-xs text-muted">
+          Belum punya akun?{" "}
+          <a href="/register" className="underline hover:text-fg">
+            Daftar
+          </a>
+        </p>
+        <p className="mt-2 text-center text-xs text-muted">
           Proyek latihan, bukan situs komersial.{" "}
           <a href="/" className="underline hover:text-fg">
             Kembali ke beranda
