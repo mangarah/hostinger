@@ -52,6 +52,49 @@ export function apiSetStatus(id: string, status: VpsStatus) {
   });
 }
 
+export type OrderStatus = "pending" | "review" | "paid";
+
+export type Order = {
+  id: string;
+  name: string;
+  planId: string;
+  plan: string;
+  region: string;
+  cpu: string;
+  ram: string;
+  disk: string;
+  amount: number;
+  status: OrderStatus;
+  createdAt: string;
+};
+
+export function apiCreateOrder(input: {
+  name: string;
+  planId: string;
+  region: string;
+}) {
+  return request<Order>("/api/orders", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export function fetchOrders() {
+  return request<Order[]>("/api/orders");
+}
+
+export function fetchOrder(id: string) {
+  return request<Order>(`/api/orders/${id}`);
+}
+
+export function confirmOrder(id: string) {
+  return request<Order>(`/api/orders/${id}/confirm`, { method: "POST" });
+}
+
+export function payOrder(id: string) {
+  return request<Order>(`/api/orders/${id}/pay`, { method: "POST" });
+}
+
 export type PanelSettings = { hostname: string; timezone: string };
 
 export function fetchSettings() {

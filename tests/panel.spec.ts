@@ -49,7 +49,7 @@ test("panel VPS: restart menampilkan status sementara", async ({ page }) => {
   await expect(row.getByText("Running")).toBeVisible({ timeout: 4000 });
 });
 
-test("panel VPS: buat VPS baru", async ({ page }) => {
+test("panel VPS: buat order lalu ke halaman bayar", async ({ page }) => {
   await page.goto("/vps");
   await page.getByRole("button", { name: "Get VPS" }).click();
   const dialog = page.getByRole("dialog", { name: "Create VPS" });
@@ -57,10 +57,9 @@ test("panel VPS: buat VPS baru", async ({ page }) => {
   await dialog.getByRole("button", { name: "Continue" }).click();
   await dialog.getByRole("button", { name: "Continue" }).click();
   await dialog.getByLabel("Server name").fill("srv-bandung-01");
-  await dialog.getByRole("button", { name: "Create VPS" }).click();
-  await expect(dialog).toHaveCount(0);
-  await expect(page.getByText("srv-bandung-01")).toBeVisible();
-  await expect(page.locator("#vps-list > li")).toHaveCount(3);
+  await dialog.getByRole("button", { name: "Lanjut bayar" }).click();
+  await expect(page).toHaveURL(/\/bayar\/ord_\d+$/);
+  await expect(page.getByAltText("QRIS pembayaran NamaHost")).toBeVisible();
 });
 
 test("panel VPS: pencarian cepat", async ({ page }) => {

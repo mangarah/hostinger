@@ -15,8 +15,9 @@ import { QuickSearch } from "./QuickSearch";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { VpsList } from "./VpsList";
-import { initialVps, plans, type Vps, type VpsStatus } from "./data";
-import { apiCreateVps, apiSetStatus, fetchVpsList } from "@/lib/panel-api";
+import { OrdersList } from "./OrdersList";
+import { initialVps, type Vps, type VpsStatus } from "./data";
+import { apiCreateOrder, apiSetStatus, fetchVpsList } from "@/lib/panel-api";
 import { GlobeCanvas } from "./GlobeCanvas";
 
 function Globe() {
@@ -95,22 +96,12 @@ export function VpsDashboard() {
   }
 
   async function create(input: { name: string; planId: string; region: string }) {
-    const plan = plans.find((item) => item.id === input.planId) ?? plans[0];
-    const created = await apiCreateVps({
-      name: input.name,
-      plan: plan.label,
-      region: input.region,
-      cpu: plan.cpu,
-      ram: plan.ram,
-      disk: plan.disk,
-    });
-
-    if (!created) {
-      showToast("Gagal membuat VPS. Coba lagi.");
+    const order = await apiCreateOrder(input);
+    if (!order) {
+      showToast("Gagal membuat order. Coba lagi.");
       return;
     }
-    setVps((list) => [...list, created]);
-    showToast("VPS created (demo data).");
+    window.location.href = `/bayar/${order.id}`;
   }
 
   function selectView(label: string) {
@@ -156,20 +147,31 @@ export function VpsDashboard() {
         <main className="relative min-w-0 flex-1 overflow-hidden">
           {view === "VPS" && <Globe />}
           <div className="relative z-10 mx-auto w-full max-w-[1110px] px-5 pb-28 pt-8 sm:px-6">
-            {view === "VPS" && loading ? (
-              <p
-                role="status"
-                className="rounded-3xl bg-white p-6 text-sm text-[#6B6B7B]"
-              >
-                Memuat VPS…
-              </p>
-            ) : view === "VPS" ? (
-              <VpsList
-                vps={vps}
-                onStatus={setStatus}
-                onRestart={restart}
-                onCreate={create}
-              />
+            {view === "VPS" ? (
+              <>
+                <OrdersList
+                  onPaid={() => {
+                    fetchVpsList().then((list) => {
+                      if (list) setVps(list);
+                    });
+                  }}
+                />
+                {loading ? (
+                  <p
+                    role="status"
+                    className="rounded-3xl bg-white p-6 text-sm text-[#6B6B7B]"
+                  >
+                    Memuat VPS…
+                  </p>
+                ) : (
+                  <VpsList
+                    vps={vps}
+                    onStatus={setStatus}
+                    onRestart={restart}
+                    onCreate={create}
+                  />
+                )}
+              </>
             ) : (
               <PanelPage
                 key={view}

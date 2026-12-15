@@ -32,9 +32,48 @@ type Settings struct {
 	Timezone string `json:"timezone"`
 }
 
+type Order struct {
+	ID        string `json:"id"`
+	Name      string `json:"name"`
+	PlanID    string `json:"planId"`
+	Plan      string `json:"plan"`
+	Region    string `json:"region"`
+	CPU       string `json:"cpu"`
+	RAM       string `json:"ram"`
+	Disk      string `json:"disk"`
+	Amount    int    `json:"amount"`
+	Status    string `json:"status"`
+	CreatedAt string `json:"createdAt"`
+}
+
 type Data struct {
 	VPS      []VPS    `json:"vps"`
 	Settings Settings `json:"settings"`
+	Orders   []Order  `json:"orders"`
+}
+
+type orderPlan struct {
+	Label  string
+	CPU    string
+	RAM    string
+	Disk   string
+	Amount int
+}
+
+// Harga dihitung di server supaya nominal tidak bisa diubah dari browser.
+var orderPlans = map[string]orderPlan{
+	"kvm1": {Label: "KVM 1", CPU: "1 vCPU", RAM: "4 GB", Disk: "50 GB", Amount: 49900},
+	"kvm2": {Label: "KVM 2", CPU: "2 vCPU", RAM: "8 GB", Disk: "100 GB", Amount: 89900},
+	"kvm4": {Label: "KVM 4", CPU: "4 vCPU", RAM: "16 GB", Disk: "200 GB", Amount: 179900},
+}
+
+func orderIndex(orders []Order, id string) int {
+	for i := range orders {
+		if orders[i].ID == id {
+			return i
+		}
+	}
+	return -1
 }
 
 type Store struct {
@@ -226,6 +265,101 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 			}
 		}
 		writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
+	})
+	mux.HandleFunc("POST /api/orders", func(w http.ResponseWriter, r *http.Request) {
+		var input struct {
+			Name   string `json:"name"`
+			PlanID string `json:"planId"`
+			Region string `json:"region"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&input); err != nil ||
+			strings.TrimSpace(input.Name) == "" || strings.TrimSpace(input.Region) == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "name and region required"})
+			return
+		}
+		plan, ok := orderPlans[input.PlanID]
+		if !ok {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "unknown plan"})
+			return
+		}
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		order := Order{
+			ID:        fmt.Sprintf("ord_%d", time.Now().UnixMilli()),
+			Name:      input.Name,
+			PlanID:    input.PlanID,
+			Plan:      plan.Label,
+			Region:    input.Region,
+			CPU:       plan.CPU,
+			RAM:       plan.RAM,
+			Disk:      plan.Disk,
+			Amount:    plan.Amount,
+			Status:    "pending",
+			CreatedAt: time.Now().Format(time.RFC3339),
+		}
+		store.data.Orders = append(store.data.Orders, order)
+		store.saveLocked()
+		writeJSON(w, http.StatusCreated, order)
+	})
+	mux.HandleFunc("GET /api/orders", func(w http.ResponseWriter, _ *http.Request) {
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		orders := store.data.Orders
+		if orders == nil {
+			orders = []Order{}
+		}
+		writeJSON(w, http.StatusOK, orders)
+	})
+	mux.HandleFunc("GET /api/orders/{id}", func(w http.ResponseWriter, r *http.Request) {
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		i := orderIndex(store.data.Orders, r.PathValue("id"))
+		if i < 0 {
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
+			return
+		}
+		writeJSON(w, http.StatusOK, store.data.Orders[i])
+	})
+	mux.HandleFunc("POST /api/orders/{id}/confirm", func(w http.ResponseWriter, r *http.Request) {
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		i := orderIndex(store.data.Orders, r.PathValue("id"))
+		if i < 0 {
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
+			return
+		}
+		if store.data.Orders[i].Status == "pending" {
+			store.data.Orders[i].Status = "review"
+			store.saveLocked()
+		}
+		writeJSON(w, http.StatusOK, store.data.Orders[i])
+	})
+	mux.HandleFunc("POST /api/orders/{id}/pay", func(w http.ResponseWriter, r *http.Request) {
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		i := orderIndex(store.data.Orders, r.PathValue("id"))
+		if i < 0 {
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
+			return
+		}
+		order := &store.data.Orders[i]
+		if order.Status != "paid" {
+			order.Status = "paid"
+			store.data.VPS = append(store.data.VPS, VPS{
+				ID:      strconv.FormatInt(time.Now().UnixMilli(), 10),
+				Name:    order.Name,
+				IP:      fmt.Sprintf("203.0.113.%d", 100+len(store.data.VPS)),
+				Plan:    order.Plan,
+				Region:  order.Region,
+				Status:  "running",
+				CPU:     order.CPU,
+				RAM:     order.RAM,
+				Disk:    order.Disk,
+				Expires: time.Now().AddDate(1, 0, 0).Format("2006-01-02"),
+			})
+			store.saveLocked()
+		}
+		writeJSON(w, http.StatusOK, *order)
 	})
 	mux.HandleFunc("GET /api/settings", func(w http.ResponseWriter, _ *http.Request) {
 		store.mu.Lock()

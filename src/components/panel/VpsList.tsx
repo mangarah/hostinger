@@ -386,7 +386,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                   Create VPS
                 </h2>
                 <p className="mt-1 text-sm text-[#6B6B7B]">
-                  Demo data. No real billing.
+                  Bayar dengan QRIS setelah data ini disimpan.
                 </p>
               </div>
               <button
@@ -507,7 +507,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                   type="submit"
                   className="inline-flex h-10 items-center rounded-lg bg-[#673DE6] px-4 text-sm font-semibold text-white hover:bg-[#5B34CF]"
                 >
-                  {step < 2 ? "Continue" : "Create VPS"}
+                  {step < 2 ? "Continue" : "Lanjut bayar"}
                 </button>
               </div>
             </form>
