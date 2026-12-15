@@ -1,7 +1,11 @@
 import { test, expect } from "@playwright/test";
 
-test.beforeEach(async ({ request }) => {
-  await request.post("/api/reset");
+test.beforeEach(async ({ page }) => {
+  const login = await page.request.post("/api/login", {
+    data: { email: "demo@namahost.test", password: "namahost123" },
+  });
+  expect(login.ok()).toBeTruthy();
+  await page.request.post("/api/reset");
 });
 
 test("panel VPS: tabel, detail, stop/start", async ({ page }) => {
@@ -170,12 +174,11 @@ test("Settings tersimpan ke backend", async ({ page }) => {
   await expect(page.getByLabel("Hostname")).toHaveValue("srv-demo-01");
 });
 
-test("menu akun menampilkan tautan keluar", async ({ page }) => {
+test("menu akun bisa sign out", async ({ page }) => {
   await page.goto("/vps");
   await page.getByRole("button", { name: "Account" }).click();
-  await expect(
-    page.getByRole("link", { name: "Sign out to landing page" }),
-  ).toHaveAttribute("href", "/");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/login/);
 });
 
 test.describe("panel mobile 375px", () => {
