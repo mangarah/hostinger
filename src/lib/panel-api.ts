@@ -143,3 +143,7 @@ export type HostLive = {
 export function fetchHostLive() {
   return request<HostLive>("/api/host/live");
 }
+
+export function apiRebootHost() {
+  return request<{ scheduled: boolean }>("/api/host/reboot", { method: "POST" });
+}

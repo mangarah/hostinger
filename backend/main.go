@@ -215,6 +215,23 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 		defer cancel()
 		writeJSON(w, http.StatusOK, host.Live(ctx))
 	})
+	mux.HandleFunc("POST /api/host/reboot", func(w http.ResponseWriter, r *http.Request) {
+		if !auth.isAdmin(auth.emailFor(r)) {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "admin only"})
+			return
+		}
+		if !host.enabled() {
+			writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "VPS belum terhubung ke panel."})
+			return
+		}
+		ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
+		defer cancel()
+		if err := host.Reboot(ctx); err != nil {
+			writeJSON(w, http.StatusBadGateway, map[string]string{"error": "Gagal menjadwalkan reboot server."})
+			return
+		}
+		writeJSON(w, http.StatusAccepted, map[string]any{"scheduled": true, "delaySeconds": 3})
+	})
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 	})

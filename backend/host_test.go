@@ -84,3 +84,24 @@ func TestHostLiveRequiresAdminSession(t *testing.T) {
 		t.Error("host should be disconnected when SSH env is not configured")
 	}
 }
+
+func TestHostRebootRequiresAdminAndConfiguredHost(t *testing.T) {
+	h, _ := testHandler(t)
+	if rec := doJSON(h, "POST", "/api/host/reboot", ""); rec.Code != http.StatusUnauthorized {
+		t.Errorf("no session reboot = %d, want 401", rec.Code)
+	}
+	reg := doJSON(h, "POST", "/api/register", `{"name":"User","email":"user2@example.test","password":"rahasia123"}`)
+	var userCookie *http.Cookie
+	for _, c := range reg.Result().Cookies() {
+		if c.Name == sessionCookie {
+			userCookie = c
+		}
+	}
+	if rec := doJSON(h, "POST", "/api/host/reboot", "", userCookie); rec.Code != http.StatusForbidden {
+		t.Errorf("non-admin reboot = %d, want 403", rec.Code)
+	}
+	adminCookie := loginCookie(t, h)
+	if rec := doJSON(h, "POST", "/api/host/reboot", "", adminCookie); rec.Code != http.StatusServiceUnavailable {
+		t.Errorf("reboot with host disabled = %d, want 503", rec.Code)
+	}
+}

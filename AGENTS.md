@@ -12,7 +12,7 @@ npm run dev          # Next.js :3000
 go test ./backend/...
 npx tsc --noEmit
 npm run build
-npx playwright test  # 31 tes; butuh Chromium Playwright
+npx playwright test  # 32 tes; butuh Chromium Playwright
 ```
 
 ## Deploy ke VPS

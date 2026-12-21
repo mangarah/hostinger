@@ -231,3 +231,19 @@ func (h *Host) Console(ctx context.Context, command string) (string, error) {
 		return fmt.Sprintf("bash: %s: command not found", command), nil
 	}
 }
+
+// Reboot menjadwalkan reboot nyata di VPS beberapa detik setelah respons dikirim.
+func (h *Host) Reboot(ctx context.Context) error {
+	if !h.enabled() {
+		return fmt.Errorf("ssh belum dikonfigurasi")
+	}
+	command := `if command -v systemd-run >/dev/null 2>&1 && systemd-run --quiet --collect --on-active=3s systemctl reboot >/dev/null 2>&1; then echo scheduled; else shutdown -r +1 >/dev/null 2>&1 && echo scheduled; fi`
+	out, err := h.run(ctx, command)
+	if err != nil {
+		return err
+	}
+	if !strings.Contains(out, "scheduled") {
+		return fmt.Errorf("reboot tidak dapat dijadwalkan")
+	}
+	return nil
+}

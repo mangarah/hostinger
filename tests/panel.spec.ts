@@ -137,6 +137,16 @@ test("semua menu sidebar bisa diklik dan Ask Agent terbuka", async ({
   await expect(agent).toHaveCount(0);
 });
 
+test("dialog konfirmasi reboot tampil dan bisa dibatalkan", async ({ page }) => {
+  await page.goto("/vps/1926845/overview");
+  await page.getByRole("button", { name: "Reboot", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Reboot server?" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText(/akan restart sekarang/)).toBeVisible();
+  await dialog.getByRole("button", { name: "Batal" }).click();
+  await expect(dialog).toHaveCount(0);
+});
+
 test("Web console interaktif dan bisa ditutup", async ({ page }) => {
   await page.goto("/vps/1926845/overview");
   await page.getByRole("button", { name: "Web console" }).click();

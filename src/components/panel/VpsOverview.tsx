@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   Archive,
   BookOpen,
   Boxes,
@@ -17,6 +18,7 @@ import {
   House,
   LayoutGrid,
   Link,
+  Loader2,
   Mail,
   MapPin,
   Monitor,
@@ -33,7 +35,7 @@ import {
 import { Topbar } from "./Topbar";
 import { initialVps, type Vps, type VpsStatus } from "./data";
 import {
-  apiSetStatus,
+  apiRebootHost,
   fetchHostLive,
   fetchVps,
   type HostLive,
@@ -134,6 +136,8 @@ export function VpsOverview({ id }: { id: string }) {
   const [section, setSection] = useState("Overview");
   const [drawer, setDrawer] = useState(false);
   const [consoleOpen, setConsoleOpen] = useState(false);
+  const [rebootOpen, setRebootOpen] = useState(false);
+  const [rebooting, setRebooting] = useState(false);
   const [showUpgrade, setShowUpgrade] = useState(true);
   const [toast, setToast] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
@@ -156,7 +160,11 @@ export function VpsOverview({ id }: { id: string }) {
     let alive = true;
     function load() {
       fetchHostLive().then((data) => {
-        if (alive && data) setLive(data);
+        if (!alive || !data) return;
+        setLive(data);
+        if (data.connected) {
+          setStatus((current) => (current === "restarting" ? "running" : current));
+        }
       });
     }
     load();
@@ -186,16 +194,17 @@ export function VpsOverview({ id }: { id: string }) {
     timers.current.push(timer);
   }
 
-  function reboot() {
+  async function confirmReboot() {
+    setRebooting(true);
+    const result = await apiRebootHost();
+    setRebooting(false);
+    if (!result?.scheduled) {
+      showToast("Gagal menjadwalkan reboot. Coba lagi.");
+      return;
+    }
+    setRebootOpen(false);
     setStatus("restarting");
-    void apiSetStatus(vps.id, "restarting");
-    showToast("Rebooting server…");
-    const timer = window.setTimeout(() => {
-      setStatus("running");
-      void apiSetStatus(vps.id, "running");
-      showToast("Server berhasil di-reboot.");
-    }, 1200);
-    timers.current.push(timer);
+    showToast("Reboot dijadwalkan. Server akan kembali dalam ±1 menit.");
   }
 
   async function copyText(value: string, key: string) {
@@ -451,7 +460,7 @@ export function VpsOverview({ id }: { id: string }) {
                     <div className="ml-auto flex flex-wrap items-center gap-2">
                       <button
                         type="button"
-                        onClick={reboot}
+                        onClick={() => setRebootOpen(true)}
                         className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-[#221E30] px-3 text-sm hover:bg-[#2A2540]"
                       >
                         <RotateCw aria-hidden className="size-3.5" />
@@ -710,6 +719,58 @@ export function VpsOverview({ id }: { id: string }) {
             <p className="mt-2 text-[11px] text-white/40">
               Hostinger shell. Perintah dasar dijalankan melalui API.
             </p>
+          </div>
+        </div>
+      )}
+
+      {rebootOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <button
+            type="button"
+            aria-label="Close reboot dialog"
+            onClick={() => !rebooting && setRebootOpen(false)}
+            className="absolute inset-0 cursor-default bg-black/60"
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reboot-title"
+            className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#171421] p-5 text-white shadow-2xl"
+          >
+            <div className="flex items-start gap-3">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#3A2A0B] text-[#FBBF24]">
+                <AlertTriangle aria-hidden className="size-5" />
+              </span>
+              <div>
+                <h2 id="reboot-title" className="text-lg font-semibold">
+                  Reboot server?
+                </h2>
+                <p className="mt-1 text-sm leading-relaxed text-white/60">
+                  Server <span className="font-medium text-white/85">{live?.hostname ?? vps.name}</span>{" "}
+                  akan restart sekarang. Semua layanan dan panel akan tidak
+                  tersedia selama sekitar 1–2 menit.
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                disabled={rebooting}
+                onClick={() => setRebootOpen(false)}
+                className="inline-flex h-9 items-center rounded-lg border border-white/15 px-4 text-sm hover:bg-white/5 disabled:opacity-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={rebooting}
+                onClick={confirmReboot}
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F4645F] px-4 text-sm font-semibold text-[#18181A] hover:brightness-105 disabled:opacity-60"
+              >
+                {rebooting && <Loader2 aria-hidden className="size-4 animate-spin" />}
+                {rebooting ? "Menjadwalkan…" : "Ya, reboot sekarang"}
+              </button>
+            </div>
           </div>
         </div>
       )}
