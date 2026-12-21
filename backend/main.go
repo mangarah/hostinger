@@ -2,6 +2,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -203,7 +204,17 @@ func main() {
 }
 
 func newHandler(store *Store, auth *Auth) http.Handler {
+	host := newHostFromEnv()
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/host/live", func(w http.ResponseWriter, r *http.Request) {
+		if !auth.isAdmin(auth.emailFor(r)) {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "admin only"})
+			return
+		}
+		ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
+		defer cancel()
+		writeJSON(w, http.StatusOK, host.Live(ctx))
+	})
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 	})
@@ -429,7 +440,23 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad body"})
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]string{"output": consoleOutput(strings.TrimSpace(input.Command))})
+		command := strings.TrimSpace(input.Command)
+		if host.enabled() {
+			if !auth.isAdmin(auth.emailFor(r)) {
+				writeJSON(w, http.StatusOK, map[string]string{"output": "Akses konsol hanya untuk admin."})
+				return
+			}
+			ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
+			defer cancel()
+			out, err := host.Console(ctx, command)
+			if err != nil {
+				writeJSON(w, http.StatusOK, map[string]string{"output": "Koneksi SSH ke server gagal."})
+				return
+			}
+			writeJSON(w, http.StatusOK, map[string]string{"output": out})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]string{"output": consoleOutput(command)})
 	})
 	mux.HandleFunc("POST /api/reset", func(w http.ResponseWriter, r *http.Request) {
 		if !auth.isAdmin(auth.emailFor(r)) {

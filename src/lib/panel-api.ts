@@ -121,3 +121,25 @@ export function resetDemo() {
 export function logout() {
   return request<unknown>("/api/logout", { method: "POST" });
 }
+
+export type HostLive = {
+  connected: boolean;
+  error?: string;
+  hostname?: string;
+  os?: string;
+  kernel?: string;
+  uptimeSeconds?: number;
+  load1?: number;
+  cpuCores?: number;
+  cpuUsagePct?: number;
+  memTotalMB?: number;
+  memUsedMB?: number;
+  diskTotalGB?: number;
+  diskUsedGB?: number;
+  diskUsagePct?: number;
+  updatedAt?: string;
+};
+
+export function fetchHostLive() {
+  return request<HostLive>("/api/host/live");
+}

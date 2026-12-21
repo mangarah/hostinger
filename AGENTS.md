@@ -34,7 +34,7 @@ ssh root@srv1926845.hstgr.cloud 'tar -czf /opt/namahost-backups/namahost-$(date 
 rsync -rltz --chmod=Du=rwx,Dg=rx,Do=,Fu=rw,Fg=r,Fo= \
   --exclude='.git/' --exclude='.env' --exclude='.env.*' \
   --exclude='node_modules/' --exclude='.next/' --exclude='test-results/' \
-  --exclude='backend/data/' --exclude='tsconfig.tsbuildinfo' --exclude='*.log' \
+  --exclude='backend/data/' --exclude='secrets/' --exclude='tsconfig.tsbuildinfo' --exclude='*.log' \
   ./ root@srv1926845.hstgr.cloud:/opt/namahost/
 
 # 4. Rebuild & restart container yang berubah (tunnel tidak perlu di-rebuild)

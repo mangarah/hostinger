@@ -12,8 +12,17 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       GOOGLE_REDIRECT_URL: ${GOOGLE_REDIRECT_URL:-https://hostingger.online/api/auth/google/callback}
+      VPS_SSH_HOST: ${VPS_SSH_HOST:-host.docker.internal}
+      VPS_SSH_PORT: ${VPS_SSH_PORT:-22}
+      VPS_SSH_USER: ${VPS_SSH_USER:-root}
+      VPS_SSH_KEY: ${VPS_SSH_KEY:-/run/secrets/vps_ed25519}
+      VPS_SSH_HOST_KEY: ${VPS_SSH_HOST_KEY:-}
     volumes:
       - store:/data
+    secrets:
+      - vps_ed25519
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks: [app]
 
   web:
@@ -37,6 +46,10 @@ services:
 
 volumes:
   store:
+
+secrets:
+  vps_ed25519:
+    file: ./secrets/vps_ed25519
 
 networks:
   app:

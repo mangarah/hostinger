@@ -32,7 +32,12 @@ import {
 } from "lucide-react";
 import { Topbar } from "./Topbar";
 import { initialVps, type Vps, type VpsStatus } from "./data";
-import { apiSetStatus, fetchVps } from "@/lib/panel-api";
+import {
+  apiSetStatus,
+  fetchHostLive,
+  fetchVps,
+  type HostLive,
+} from "@/lib/panel-api";
 import { ConsoleTerminal } from "./ConsoleTerminal";
 import { GlobeCanvas } from "./GlobeCanvas";
 import {
@@ -103,6 +108,15 @@ function StatusBadge({ status }: { status: VpsStatus }) {
   );
 }
 
+function formatUptime(seconds: number): string {
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  if (days > 0) return `${days}h ${hours}j`;
+  if (hours > 0) return `${hours}j ${minutes}m`;
+  return `${minutes}m`;
+}
+
 function DotMap() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -116,6 +130,7 @@ export function VpsOverview({ id }: { id: string }) {
     () => initialVps.find((item) => item.id === id) ?? initialVps[0],
   );
   const [status, setStatus] = useState<VpsStatus>(vps.status);
+  const [live, setLive] = useState<HostLive | null>(null);
   const [section, setSection] = useState("Overview");
   const [drawer, setDrawer] = useState(false);
   const [consoleOpen, setConsoleOpen] = useState(false);
@@ -133,6 +148,22 @@ export function VpsOverview({ id }: { id: string }) {
     });
     return () => {
       alive = false;
+    };
+  }, [id]);
+
+  useEffect(() => {
+    if (id !== "1926845") return;
+    let alive = true;
+    function load() {
+      fetchHostLive().then((data) => {
+        if (alive && data) setLive(data);
+      });
+    }
+    load();
+    const timer = window.setInterval(load, 15000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
     };
   }, [id]);
 
@@ -180,6 +211,49 @@ export function VpsOverview({ id }: { id: string }) {
   function selectSection(label: string) {
     setSection(label);
     setDrawer(false);
+  }
+
+  const liveConnected = Boolean(live?.connected);
+  let displayMetrics = metrics;
+  if (liveConnected && live) {
+    const memTotal = live.memTotalMB ?? 0;
+    const memUsed = live.memUsedMB ?? 0;
+    const memPct = memTotal > 0 ? Math.round((memUsed / memTotal) * 100) : 0;
+    const diskPct = live.diskUsagePct ?? 0;
+    const cpuPct = live.cpuUsagePct ?? 0;
+    const loadPct = live.cpuCores
+      ? Math.min(100, Math.round(((live.load1 ?? 0) / live.cpuCores) * 100))
+      : 0;
+    displayMetrics = [
+      {
+        label: "CPU usage",
+        value: String(cpuPct),
+        unit: "%",
+        sub: `${live.cpuCores ?? "-"} vCPU · real-time`,
+        pct: Math.min(100, Math.max(0, cpuPct)),
+      },
+      {
+        label: "Memory usage",
+        value: String(memPct),
+        unit: "%",
+        sub: `${(memUsed / 1024).toFixed(1)} / ${(memTotal / 1024).toFixed(1)} GB`,
+        pct: Math.min(100, Math.max(0, memPct)),
+      },
+      {
+        label: "Disk usage",
+        value: String(diskPct),
+        unit: `/ ${live.diskTotalGB ?? 0} GB`,
+        sub: `${live.diskUsedGB ?? 0} GB terpakai`,
+        pct: Math.min(100, Math.max(0, diskPct)),
+      },
+      {
+        label: "Uptime",
+        value: formatUptime(live.uptimeSeconds ?? 0),
+        unit: "",
+        sub: `Load ${(live.load1 ?? 0).toFixed(2)} · ${live.kernel ?? "Linux"}`,
+        pct: loadPct,
+      },
+    ];
   }
 
   return (
@@ -359,10 +433,19 @@ export function VpsOverview({ id }: { id: string }) {
                       <Monitor aria-hidden className="size-5" />
                     </span>
                     <div>
-                      <p className="font-semibold">{vps.name}</p>
-                      <p className="mt-0.5 flex items-center gap-2 text-xs text-white/60">
-                        {vps.plan}
+                      <p className="font-semibold">
+                        {liveConnected && live?.hostname
+                          ? live.hostname
+                          : vps.name}
+                      </p>
+                      <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-white/60">
+                        {liveConnected && live?.os ? live.os : vps.plan}
                         <StatusBadge status={status} />
+                        {liveConnected && (
+                          <span className="rounded-md bg-[#0F2A1B] px-2 py-0.5 text-[11px] font-medium text-[#4ADE80]">
+                            Live · root SSH
+                          </span>
+                        )}
                       </p>
                     </div>
                     <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -387,7 +470,7 @@ export function VpsOverview({ id }: { id: string }) {
                   </div>
 
                   <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
-                    {metrics.map((metric) => (
+                    {displayMetrics.map((metric) => (
                       <div key={metric.label} className="rounded-xl bg-[#221E30] p-3.5">
                         <div className="flex items-center justify-between text-xs text-white/60">
                           <span>{metric.label}</span>

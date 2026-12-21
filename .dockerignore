@@ -9,3 +9,4 @@ playwright.config.ts
 backend/data
 *.exe
 lighthouse-*.json
+secrets/
