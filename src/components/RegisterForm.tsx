@@ -12,6 +12,7 @@ import {
   User,
 } from "lucide-react";
 import { AuthShell } from "./AuthShell";
+import { GoogleAuthButton, googleErrorMessage } from "./GoogleAuthButton";
 
 function passwordScore(value: string) {
   if (!value) return 0;
@@ -40,6 +41,8 @@ export function RegisterForm() {
         if (alive && res.ok) window.location.assign("/vps");
       })
       .catch(() => {});
+    const code = new URLSearchParams(window.location.search).get("error");
+    if (code) setError(googleErrorMessage(code));
     return () => {
       alive = false;
     };
@@ -76,6 +79,7 @@ export function RegisterForm() {
       title="Buat akun Hostinger"
       description="Daftar untuk memesan VPS dan mengelola server Anda di panel."
     >
+      <GoogleAuthButton />
       <form onSubmit={submit} className="mt-6 space-y-4">
         <label className="block text-sm font-medium">
           Nama

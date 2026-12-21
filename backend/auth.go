@@ -32,6 +32,13 @@ type Auth struct {
 	store    *Store
 	mu       sync.Mutex
 	sessions map[string]session
+
+	googleClientID     string
+	googleClientSecret string
+	googleRedirectURL  string
+	googleAuthURL      string
+	googleTokenURL     string
+	googleUserinfoURL  string
 }
 
 func newAuth(email, password string, store *Store) *Auth {

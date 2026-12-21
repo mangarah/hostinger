@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { AuthShell } from "./AuthShell";
+import { GoogleAuthButton, googleErrorMessage } from "./GoogleAuthButton";
 
 function safeNext(): string {
   const next = new URLSearchParams(window.location.search).get("next");
@@ -23,6 +24,8 @@ export function LoginForm() {
         if (alive && res.ok) window.location.assign(safeNext());
       })
       .catch(() => {});
+    const code = new URLSearchParams(window.location.search).get("error");
+    if (code) setError(googleErrorMessage(code));
     return () => {
       alive = false;
     };
@@ -56,6 +59,7 @@ export function LoginForm() {
       title="Masuk ke Hostinger"
       description="Masuk untuk mengelola VPS, pesanan, dan pembayaran Anda."
     >
+      <GoogleAuthButton />
       <form onSubmit={submit} className="mt-6 space-y-4">
         <label className="block text-sm font-medium">
           Email

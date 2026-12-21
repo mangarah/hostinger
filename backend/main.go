@@ -191,8 +191,15 @@ func main() {
 		password = "namahost123"
 	}
 
+	auth := newAuth(email, password, store)
+	auth.configureGoogle(
+		os.Getenv("GOOGLE_CLIENT_ID"),
+		os.Getenv("GOOGLE_CLIENT_SECRET"),
+		os.Getenv("GOOGLE_REDIRECT_URL"),
+	)
+
 	log.Printf("Hostinger API on :%s (store %s)", port, path)
-	log.Fatal(http.ListenAndServe(":"+port, newHandler(store, newAuth(email, password, store))))
+	log.Fatal(http.ListenAndServe(":"+port, newHandler(store, auth)))
 }
 
 func newHandler(store *Store, auth *Auth) http.Handler {
@@ -201,6 +208,9 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 	})
 	mux.HandleFunc("POST /api/login", auth.loginHandler)
+	mux.HandleFunc("GET /api/auth/providers", auth.providersHandler)
+	mux.HandleFunc("GET /api/auth/google", auth.googleStartHandler)
+	mux.HandleFunc("GET /api/auth/google/callback", auth.googleCallbackHandler)
 	mux.HandleFunc("POST /api/register", auth.registerHandler)
 	mux.HandleFunc("POST /api/logout", auth.logoutHandler)
 	mux.HandleFunc("GET /api/me", auth.meHandler)
@@ -434,7 +444,9 @@ func newHandler(store *Store, auth *Auth) http.Handler {
 	})
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		public := (r.Method == http.MethodGet && r.URL.Path == "/api/health") ||
+		public := (r.Method == http.MethodGet && (r.URL.Path == "/api/health" ||
+			r.URL.Path == "/api/auth/providers" || r.URL.Path == "/api/auth/google" ||
+			r.URL.Path == "/api/auth/google/callback")) ||
 			(r.Method == http.MethodPost && (r.URL.Path == "/api/login" ||
 				r.URL.Path == "/api/register" || r.URL.Path == "/api/logout"))
 		if !public {
