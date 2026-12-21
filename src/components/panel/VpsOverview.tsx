@@ -33,7 +33,7 @@ import {
   X,
 } from "lucide-react";
 import { Topbar } from "./Topbar";
-import { initialVps, type Vps, type VpsStatus } from "./data";
+import { initialVps, rupiah, type Vps, type VpsStatus } from "./data";
 import {
   apiRebootHost,
   fetchHostLive,
@@ -580,6 +580,26 @@ export function VpsOverview({ id }: { id: string }) {
                           </button>
                         </span>
                       </div>
+                      {vps.price ? (
+                        <div className="flex items-center justify-between gap-3 border-b border-white/5 py-3 text-sm">
+                          <span className="text-white/60">Biaya langganan</span>
+                          <span className="font-medium tabular-nums">
+                            {rupiah(vps.price)}
+                            <span className="text-white/50">
+                              {" "}
+                              / {vps.billingCycle === "yearly" ? "tahun" : "bulan"}
+                            </span>
+                          </span>
+                        </div>
+                      ) : null}
+                      {vps.orderId ? (
+                        <div className="flex items-center justify-between gap-3 border-b border-white/5 py-3 text-sm">
+                          <span className="text-white/60">Order</span>
+                          <span className="font-mono text-xs text-white/80">
+                            {vps.orderId}
+                          </span>
+                        </div>
+                      ) : null}
                       <div className="flex items-center justify-between gap-3 border-b border-white/5 py-3 text-sm">
                         <span className="text-white/60">Expiration date</span>
                         <span className="flex items-center gap-2 tabular-nums">

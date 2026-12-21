@@ -16,17 +16,20 @@ import (
 )
 
 type VPS struct {
-	ID      string `json:"id"`
-	Name    string `json:"name"`
-	IP      string `json:"ip"`
-	Plan    string `json:"plan"`
-	Region  string `json:"region"`
-	Status  string `json:"status"`
-	CPU     string `json:"cpu"`
-	RAM     string `json:"ram"`
-	Disk    string `json:"disk"`
-	Expires string `json:"expires"`
-	Owner   string `json:"owner,omitempty"`
+	ID           string `json:"id"`
+	Name         string `json:"name"`
+	IP           string `json:"ip"`
+	Plan         string `json:"plan"`
+	Region       string `json:"region"`
+	Status       string `json:"status"`
+	CPU          string `json:"cpu"`
+	RAM          string `json:"ram"`
+	Disk         string `json:"disk"`
+	Expires      string `json:"expires"`
+	Price        int    `json:"price,omitempty"`
+	BillingCycle string `json:"billingCycle,omitempty"`
+	OrderID      string `json:"orderId,omitempty"`
+	Owner        string `json:"owner,omitempty"`
 }
 
 type User struct {

@@ -11,6 +11,9 @@ export type Vps = {
   ram: string;
   disk: string;
   expires: string;
+  price?: number;
+  billingCycle?: "monthly" | "yearly" | string;
+  orderId?: string;
 };
 
 export type VpsPlan = {

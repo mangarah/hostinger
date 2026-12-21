@@ -180,10 +180,15 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
   const stats = useMemo(() => {
     const running = vps.filter((server) => server.status === "running").length;
     const stopped = vps.filter((server) => server.status === "stopped").length;
-    const monthly = vps.reduce(
-      (total, server) => total + planPrice(server.plan),
-      0,
-    );
+    const monthly = vps.reduce((total, server) => {
+      if (server.price) {
+        return (
+          total +
+          (server.billingCycle === "yearly" ? server.price / 12 : server.price)
+        );
+      }
+      return total + planPrice(server.plan);
+    }, 0);
     return { running, stopped, monthly };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vps]);
@@ -241,8 +246,8 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
     },
     {
       label: "Estimasi biaya",
-      value: rupiah(stats.monthly),
-      hint: "per bulan",
+      value: rupiah(Math.round(stats.monthly)),
+      hint: "per bulan (estimasi)",
       icon: Wallet,
       tone: statTones.blue,
     },
