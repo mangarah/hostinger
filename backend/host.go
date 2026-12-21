@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"log"
 	"net"
 	"os"
 	"strconv"
@@ -70,15 +71,15 @@ func (h *Host) enabled() bool {
 	return h != nil && h.cfg.Host != "" && h.cfg.KeyPath != ""
 }
 
-func (h *Host) hostKeyCallback() (ssh.HostKeyCallback, error) {
+func (h *Host) hostKeyCallback() (ssh.HostKeyCallback, string, error) {
 	if h.cfg.HostKey == "" {
-		return ssh.InsecureIgnoreHostKey(), nil
+		return ssh.InsecureIgnoreHostKey(), "", nil
 	}
 	pub, _, _, _, err := ssh.ParseAuthorizedKey([]byte(h.cfg.HostKey))
 	if err != nil {
-		return nil, fmt.Errorf("host key tidak valid")
+		return nil, "", fmt.Errorf("host key tidak valid")
 	}
-	return ssh.FixedHostKey(pub), nil
+	return ssh.FixedHostKey(pub), pub.Type(), nil
 }
 
 func (h *Host) run(ctx context.Context, command string) (string, error) {
@@ -87,14 +88,17 @@ func (h *Host) run(ctx context.Context, command string) (string, error) {
 	}
 	rawKey, err := os.ReadFile(h.cfg.KeyPath)
 	if err != nil {
+		log.Printf("host ssh: read key: %v", err)
 		return "", fmt.Errorf("kunci ssh tidak dapat dibaca")
 	}
 	signer, err := ssh.ParsePrivateKey(rawKey)
 	if err != nil {
+		log.Printf("host ssh: parse key: %v", err)
 		return "", fmt.Errorf("kunci ssh tidak valid")
 	}
-	hostKey, err := h.hostKeyCallback()
+	hostKey, hostKeyAlgo, err := h.hostKeyCallback()
 	if err != nil {
+		log.Printf("host ssh: host key: %v", err)
 		return "", err
 	}
 	cfg := &ssh.ClientConfig{
@@ -103,9 +107,13 @@ func (h *Host) run(ctx context.Context, command string) (string, error) {
 		HostKeyCallback: hostKey,
 		Timeout:         5 * time.Second,
 	}
+	if hostKeyAlgo != "" {
+		cfg.HostKeyAlgorithms = []string{hostKeyAlgo}
+	}
 	addr := net.JoinHostPort(h.cfg.Host, h.cfg.Port)
 	client, err := ssh.Dial("tcp", addr, cfg)
 	if err != nil {
+		log.Printf("host ssh: dial %s: %v", addr, err)
 		return "", fmt.Errorf("gagal terhubung ke server")
 	}
 	defer client.Close()
@@ -147,10 +155,10 @@ echo "KERNEL=$(uname -r)"
 echo "UPTIME=$(awk '{printf "%d", $1}' /proc/uptime 2>/dev/null)"
 echo "LOAD1=$(awk '{print $1}' /proc/loadavg 2>/dev/null)"
 echo "CPUS=$(nproc 2>/dev/null || grep -c '^processor' /proc/cpuinfo 2>/dev/null)"
-read _ a b c d e f g h < /proc/stat
+read _ a b c d e f g h i j < /proc/stat
 t1=$((a+b+c+d+e+f+g+h)); i1=$((d+e))
 sleep 0.35
-read _ a b c d e f g h < /proc/stat
+read _ a b c d e f g h i j < /proc/stat
 t2=$((a+b+c+d+e+f+g+h)); i2=$((d+e))
 echo "CPU_USAGE=$(awk -v t1="$t1" -v t2="$t2" -v i1="$i1" -v i2="$i2" 'BEGIN{d=t2-t1; u=i2-i1; if(d>0){v=(1-u/d)*100; if(v<0)v=0; if(v>100)v=100; printf "%.0f", v} else printf "0"}')"
 awk '/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2} END{printf "MEM_TOTAL_KB=%d\nMEM_USED_KB=%d\n", t, t-a}' /proc/meminfo
