@@ -10,8 +10,6 @@ services:
       PORT: "8090"
       STORE_PATH: /data/store.json
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
-      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
-      GOOGLE_REDIRECT_URL: ${GOOGLE_REDIRECT_URL:-https://hostingger.online/api/auth/google/callback}
       VPS_SSH_HOST: ${VPS_SSH_HOST:-host.docker.internal}
       VPS_SSH_PORT: ${VPS_SSH_PORT:-22}
       VPS_SSH_USER: ${VPS_SSH_USER:-root}

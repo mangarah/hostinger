@@ -34,11 +34,7 @@ type Auth struct {
 	sessions map[string]session
 
 	googleClientID     string
-	googleClientSecret string
-	googleRedirectURL  string
-	googleAuthURL      string
-	googleTokenURL     string
-	googleUserinfoURL  string
+	googleTokeninfoURL string
 }
 
 func newAuth(email, password string, store *Store) *Auth {

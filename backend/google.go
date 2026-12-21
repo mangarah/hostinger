@@ -1,224 +1,122 @@
 package main
 
 import (
-	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 	"time"
 )
 
-const (
-	googleStateCookie = "hostinger_oauth_state"
-	googleNextCookie  = "hostinger_oauth_next"
-	googleCookieTTL   = 600
-	googleAuthURL     = "https://accounts.google.com/o/oauth2/v2/auth"
-	googleTokenURL    = "https://oauth2.googleapis.com/token"
-	googleUserinfoURL = "https://openidconnect.googleapis.com/v1/userinfo"
-)
+const googleTokeninfoURL = "https://oauth2.googleapis.com/tokeninfo"
 
-func (a *Auth) configureGoogle(clientID, clientSecret, redirectURL string) {
+func (a *Auth) configureGoogle(clientID string) {
 	a.googleClientID = strings.TrimSpace(clientID)
-	a.googleClientSecret = strings.TrimSpace(clientSecret)
-	a.googleRedirectURL = strings.TrimSpace(redirectURL)
-	if a.googleAuthURL == "" {
-		a.googleAuthURL = googleAuthURL
-	}
-	if a.googleTokenURL == "" {
-		a.googleTokenURL = googleTokenURL
-	}
-	if a.googleUserinfoURL == "" {
-		a.googleUserinfoURL = googleUserinfoURL
+	if a.googleTokeninfoURL == "" {
+		a.googleTokeninfoURL = googleTokeninfoURL
 	}
 }
 
 func (a *Auth) googleEnabled() bool {
-	return a.googleClientID != "" && a.googleClientSecret != ""
-}
-
-func safeNextPath(next string) string {
-	next = strings.TrimSpace(next)
-	if next == "" || !strings.HasPrefix(next, "/") || strings.HasPrefix(next, "//") ||
-		strings.ContainsAny(next, "\r\n\\") {
-		return "/vps"
-	}
-	return next
-}
-
-func (a *Auth) googleRedirect(r *http.Request) string {
-	if a.googleRedirectURL != "" {
-		return a.googleRedirectURL
-	}
-	proto := "http"
-	if isSecure(r) || strings.Contains(r.Header.Get("X-Forwarded-Proto"), "https") {
-		proto = "https"
-	}
-	host := r.Header.Get("X-Forwarded-Host")
-	if host == "" {
-		host = r.Host
-	}
-	return proto + "://" + host + "/api/auth/google/callback"
-}
-
-func requestIsSecure(r *http.Request) bool {
-	return isSecure(r) || strings.Contains(r.Header.Get("X-Forwarded-Proto"), "https")
-}
-
-func setOAuthCookie(w http.ResponseWriter, r *http.Request, name, value string) {
-	http.SetCookie(w, &http.Cookie{
-		Name:     name,
-		Value:    value,
-		Path:     "/api/auth/google",
-		HttpOnly: true,
-		SameSite: http.SameSiteLaxMode,
-		Secure:   requestIsSecure(r),
-		MaxAge:   googleCookieTTL,
-	})
-}
-
-func clearOAuthCookie(w http.ResponseWriter, r *http.Request, name string) {
-	http.SetCookie(w, &http.Cookie{
-		Name:     name,
-		Value:    "",
-		Path:     "/api/auth/google",
-		HttpOnly: true,
-		SameSite: http.SameSiteLaxMode,
-		Secure:   requestIsSecure(r),
-		MaxAge:   -1,
-	})
-}
-
-func loginErrorRedirect(w http.ResponseWriter, r *http.Request, code string) {
-	http.Redirect(w, r, "/login?error="+url.QueryEscape(code), http.StatusFound)
+	return a.googleClientID != ""
 }
 
 func (a *Auth) providersHandler(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]bool{"google": a.googleEnabled()})
+	body := map[string]any{"google": a.googleEnabled()}
+	if a.googleEnabled() {
+		body["googleClientId"] = a.googleClientID
+	}
+	writeJSON(w, http.StatusOK, body)
 }
 
-func (a *Auth) googleStartHandler(w http.ResponseWriter, r *http.Request) {
-	if !a.googleEnabled() {
-		loginErrorRedirect(w, r, "google_unconfigured")
-		return
-	}
-	state, err := randomHex(24)
-	if err != nil {
-		loginErrorRedirect(w, r, "google_failed")
-		return
-	}
-	next := safeNextPath(r.URL.Query().Get("next"))
-	setOAuthCookie(w, r, googleStateCookie, state)
-	setOAuthCookie(w, r, googleNextCookie, base64.RawURLEncoding.EncodeToString([]byte(next)))
-
-	params := url.Values{}
-	params.Set("client_id", a.googleClientID)
-	params.Set("redirect_uri", a.googleRedirect(r))
-	params.Set("response_type", "code")
-	params.Set("scope", "openid email profile")
-	params.Set("state", state)
-	params.Set("prompt", "select_account")
-	http.Redirect(w, r, a.googleAuthURL+"?"+params.Encode(), http.StatusFound)
+type googleTokenInfo struct {
+	Aud           string          `json:"aud"`
+	Sub           string          `json:"sub"`
+	Email         string          `json:"email"`
+	EmailVerified json.RawMessage `json:"email_verified"`
+	Name          string          `json:"name"`
+	Iss           string          `json:"iss"`
+	Exp           json.RawMessage `json:"exp"`
+	Error         string          `json:"error"`
+	ErrorDesc     string          `json:"error_description"`
 }
 
-type googleTokenResponse struct {
-	AccessToken string `json:"access_token"`
-	Error       string `json:"error"`
+func (g googleTokenInfo) emailVerified() bool {
+	raw := strings.TrimSpace(string(g.EmailVerified))
+	return raw == "true" || raw == `"true"`
 }
 
-type googleUserinfo struct {
-	Sub           string `json:"sub"`
-	Email         string `json:"email"`
-	EmailVerified bool   `json:"email_verified"`
-	Name          string `json:"name"`
-}
-
-func (a *Auth) googleCallbackHandler(w http.ResponseWriter, r *http.Request) {
-	clearOAuthCookie(w, r, googleStateCookie)
-	clearOAuthCookie(w, r, googleNextCookie)
-
-	if !a.googleEnabled() {
-		loginErrorRedirect(w, r, "google_unconfigured")
-		return
+func (a *Auth) verifyGoogleCredential(credential string) (string, string, error) {
+	credential = strings.TrimSpace(credential)
+	if credential == "" {
+		return "", "", fmt.Errorf("credential kosong")
 	}
-	if r.URL.Query().Get("error") != "" {
-		loginErrorRedirect(w, r, "google_cancelled")
-		return
-	}
-	stateCookie, err := r.Cookie(googleStateCookie)
-	if err != nil || stateCookie.Value == "" || !equalConstant(stateCookie.Value, r.URL.Query().Get("state")) {
-		loginErrorRedirect(w, r, "google_invalid_state")
-		return
-	}
-	code := strings.TrimSpace(r.URL.Query().Get("code"))
-	if code == "" {
-		loginErrorRedirect(w, r, "google_failed")
-		return
-	}
-
 	client := &http.Client{Timeout: 10 * time.Second}
-	form := url.Values{}
-	form.Set("code", code)
-	form.Set("client_id", a.googleClientID)
-	form.Set("client_secret", a.googleClientSecret)
-	form.Set("redirect_uri", a.googleRedirect(r))
-	form.Set("grant_type", "authorization_code")
-
-	req, err := http.NewRequestWithContext(r.Context(), http.MethodPost, a.googleTokenURL, strings.NewReader(form.Encode()))
+	endpoint := a.googleTokeninfoURL + "?id_token=" + url.QueryEscape(credential)
+	req, err := http.NewRequest(http.MethodGet, endpoint, nil)
 	if err != nil {
-		loginErrorRedirect(w, r, "google_failed")
-		return
+		return "", "", err
 	}
-	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("Accept", "application/json")
 	resp, err := client.Do(req)
 	if err != nil {
-		loginErrorRedirect(w, r, "google_failed")
-		return
+		return "", "", err
 	}
 	defer resp.Body.Close()
-	var token googleTokenResponse
-	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&token); err != nil || token.AccessToken == "" {
-		loginErrorRedirect(w, r, "google_failed")
-		return
+	if resp.StatusCode != http.StatusOK {
+		return "", "", fmt.Errorf("token google ditolak")
 	}
-
-	infoReq, err := http.NewRequestWithContext(r.Context(), http.MethodGet, a.googleUserinfoURL, nil)
-	if err != nil {
-		loginErrorRedirect(w, r, "google_failed")
-		return
+	var info googleTokenInfo
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&info); err != nil {
+		return "", "", fmt.Errorf("respons token google tidak valid")
 	}
-	infoReq.Header.Set("Authorization", "Bearer "+token.AccessToken)
-	infoReq.Header.Set("Accept", "application/json")
-	infoResp, err := client.Do(infoReq)
-	if err != nil {
-		loginErrorRedirect(w, r, "google_failed")
-		return
+	if info.Error != "" || info.ErrorDesc != "" {
+		return "", "", fmt.Errorf("token google tidak valid")
 	}
-	defer infoResp.Body.Close()
-	if infoResp.StatusCode != http.StatusOK {
-		loginErrorRedirect(w, r, "google_failed")
-		return
+	if !equalConstant(info.Aud, a.googleClientID) {
+		return "", "", fmt.Errorf("audience token tidak cocok")
 	}
-	var info googleUserinfo
-	if err := json.NewDecoder(io.LimitReader(infoResp.Body, 1<<20)).Decode(&info); err != nil {
-		loginErrorRedirect(w, r, "google_failed")
-		return
+	if info.Iss != "accounts.google.com" && info.Iss != "https://accounts.google.com" {
+		return "", "", fmt.Errorf("issuer token tidak dikenali")
+	}
+	expRaw := strings.Trim(strings.TrimSpace(string(info.Exp)), `"`)
+	exp, err := strconv.ParseInt(expRaw, 10, 64)
+	if err != nil || exp <= time.Now().Unix() {
+		return "", "", fmt.Errorf("token google kedaluwarsa")
 	}
 	email := strings.ToLower(strings.TrimSpace(info.Email))
 	if email == "" || !strings.Contains(email, "@") {
-		loginErrorRedirect(w, r, "google_failed")
-		return
+		return "", "", fmt.Errorf("email google tidak valid")
 	}
-	if !info.EmailVerified {
-		loginErrorRedirect(w, r, "google_unverified")
-		return
+	if !info.emailVerified() {
+		return "", "", fmt.Errorf("email google belum terverifikasi")
 	}
 	name := strings.TrimSpace(info.Name)
 	if name == "" {
 		name = email[:strings.Index(email, "@")]
+	}
+	return email, name, nil
+}
+
+func (a *Auth) googleLoginHandler(w http.ResponseWriter, r *http.Request) {
+	if !a.googleEnabled() {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "Login dengan Google belum tersedia."})
+		return
+	}
+	var input struct {
+		Credential string `json:"credential"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&input); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Format request tidak valid."})
+		return
+	}
+	email, name, err := a.verifyGoogleCredential(input.Credential)
+	if err != nil {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Login dengan Google tidak valid. Coba lagi."})
+		return
 	}
 
 	a.store.mu.Lock()
@@ -244,18 +142,15 @@ func (a *Auth) googleCallbackHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	a.store.mu.Unlock()
 
-	tokenValue, err := a.createSession(email)
+	token, err := a.createSession(email)
 	if err != nil {
-		loginErrorRedirect(w, r, "google_failed")
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "Gagal membuat session."})
 		return
 	}
-	a.setCookie(w, r, tokenValue)
-
-	next := "/vps"
-	if nextCookie, err := r.Cookie(googleNextCookie); err == nil && nextCookie.Value != "" {
-		if decoded, err := base64.RawURLEncoding.DecodeString(nextCookie.Value); err == nil {
-			next = safeNextPath(string(decoded))
-		}
-	}
-	http.Redirect(w, r, next, http.StatusFound)
+	a.setCookie(w, r, token)
+	writeJSON(w, http.StatusOK, map[string]any{
+		"email": email,
+		"name":  name,
+		"admin": a.isAdmin(email),
+	})
 }
