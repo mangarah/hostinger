@@ -73,7 +73,7 @@ export function RegisterForm() {
 
   return (
     <AuthShell
-      title="Buat akun NamaHost"
+      title="Buat akun Hostinger"
       description="Daftar untuk memesan VPS dan mengelola server Anda di panel."
     >
       <form onSubmit={submit} className="mt-6 space-y-4">

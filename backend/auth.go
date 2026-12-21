@@ -259,9 +259,9 @@ func (a *Auth) logoutHandler(w http.ResponseWriter, r *http.Request) {
 
 func (a *Auth) meHandler(w http.ResponseWriter, r *http.Request) {
 	email := a.emailFor(r)
-	name := "Pengguna NamaHost"
+	name := "Pengguna Hostinger"
 	if a.isAdmin(email) {
-		name = "Admin NamaHost"
+		name = "Admin Hostinger"
 	} else {
 		a.store.mu.Lock()
 		for _, user := range a.store.data.Users {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { VpsOverview } from "@/components/panel/VpsOverview";
 
 export const metadata: Metadata = {
-  title: "Overview — VPS NamaHost",
+  title: "Overview — VPS Hostinger",
   description: "Overview server VPS: pemakaian, spesifikasi, backup, dan pengaturan.",
 };
 

@@ -35,11 +35,11 @@ test("struktur: 14 bagian, urutan, metadata", async ({ page }) => {
   ]);
 
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
-  await expect(page).toHaveTitle(/NamaHost/);
+  await expect(page).toHaveTitle(/Hostinger/);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="icon"]')).toHaveCount(1);
   await expect(
-    page.getByText("© 2026 NamaHost. Semua hak dilindungi."),
+    page.getByText("© 2026 Hostinger. Semua hak dilindungi."),
   ).toBeVisible();
 });
 

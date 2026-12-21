@@ -68,13 +68,13 @@ export function AuthShell({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/namahost-logo.svg"
+            src="/hostinger-logo.svg"
             alt=""
             width={36}
             height={36}
             className="size-9 rounded-[10px]"
           />
-          <span className="text-lg font-semibold tracking-tight">NamaHost</span>
+          <span className="text-lg font-semibold tracking-tight">Hostinger</span>
         </a>
 
         <div className="relative max-w-lg">
@@ -91,7 +91,7 @@ export function AuthShell({
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">
             Kelola server VPS, pantau pesanan, dan selesaikan pembayaran dengan
-            alur yang jelas — semuanya dari satu akun NamaHost.
+            alur yang jelas — semuanya dari satu akun Hostinger.
           </p>
 
           <ul className="mt-9 space-y-4">
@@ -136,14 +136,14 @@ export function AuthShell({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/namahost-logo.svg"
+              src="/hostinger-logo.svg"
               alt=""
               width={32}
               height={32}
               className="size-8 rounded-[9px]"
             />
             <span className="text-lg font-semibold tracking-tight">
-              NamaHost
+              Hostinger
             </span>
           </a>
 

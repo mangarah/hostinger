@@ -1,7 +1,7 @@
-# AGENTS.md — panduan kerja proyek NamaHost
+# AGENTS.md — panduan kerja proyek Hostinger
 
 ## Ringkasan
-Repo ini berisi landing page NamaHost (`/`), panel VPS (`/vps`, `/vps/[id]/overview`),
+Repo ini berisi landing page Hostinger (`/`), panel VPS (`/vps`, `/vps/[id]/overview`),
 login/register (`/login`, `/register`), dan alur order QRIS (`/bayar/[id]`).
 Backend demo Go ada di `backend/` (API `:8090`, data JSON).
 

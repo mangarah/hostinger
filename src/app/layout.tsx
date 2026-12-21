@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NamaHost — Hosting cepat untuk ide kecil",
+  title: "Hostinger — Hosting cepat untuk ide kecil",
   description:
     "Domain, hosting, VPS, dan email dalam satu tempat. Aktif cepat dengan harga terjangkau.",
 };

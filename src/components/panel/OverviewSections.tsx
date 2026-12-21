@@ -27,7 +27,7 @@ const muted = "text-sm text-white/60";
 type Toast = (text: string) => void;
 
 export function SettingsSection({ onToast }: { onToast: Toast }) {
-  const [hostname, setHostname] = useState("srv1926845.namahost.example");
+  const [hostname, setHostname] = useState("srv1926845.hostinger.example");
   const [timezone, setTimezone] = useState("Asia/Kuala_Lumpur");
   const [saving, setSaving] = useState(false);
 
@@ -402,8 +402,8 @@ export function ApiSection({ onToast }: { onToast: Toast }) {
 export function DnsSection({ onToast }: { onToast: Toast }) {
   const [records, setRecords] = useState([
     { id: 1, type: "A", name: "@", value: "203.0.113.190", ttl: "3600" },
-    { id: 2, type: "CNAME", name: "www", value: "srv1926845.namahost.example", ttl: "3600" },
-    { id: 3, type: "MX", name: "@", value: "mail.namahost.example", ttl: "3600" },
+    { id: 2, type: "CNAME", name: "www", value: "srv1926845.hostinger.example", ttl: "3600" },
+    { id: 3, type: "MX", name: "@", value: "mail.hostinger.example", ttl: "3600" },
   ]);
   const [type, setType] = useState("A");
   const [name, setName] = useState("");

@@ -20,22 +20,22 @@ const workspaces: Record<string, Workspace> = {
   Websites: {
     columns: ["Domain", "Type", "Status"],
     rows: [
-      ["namahost.example", "PHP", "Active"],
-      ["toko.namahost.example", "WordPress", "Active"],
+      ["hostinger.example", "PHP", "Active"],
+      ["toko.hostinger.example", "WordPress", "Active"],
     ],
   },
   Domains: {
     columns: ["Domain", "Expires", "Auto-renew"],
     rows: [
-      ["namahost.example", "2027-05-01", "On"],
+      ["hostinger.example", "2027-05-01", "On"],
       ["toko.example", "2027-09-12", "On"],
     ],
   },
   Emails: {
     columns: ["Mailbox", "Quota", "Status"],
     rows: [
-      ["halo@namahost.example", "2 GB", "Active"],
-      ["order@namahost.example", "1 GB", "Active"],
+      ["halo@hostinger.example", "2 GB", "Active"],
+      ["order@hostinger.example", "1 GB", "Active"],
     ],
   },
   "Expert help": {
@@ -55,7 +55,7 @@ const workspaces: Record<string, Workspace> = {
   },
   Ecommerce: {
     columns: ["Store", "Orders", "Status"],
-    rows: [["toko.namahost.example", "12", "Live"]],
+    rows: [["toko.hostinger.example", "12", "Live"]],
   },
   "Managed apps": {
     columns: ["App", "Version", "Status"],
@@ -111,7 +111,7 @@ const activity = [
     icon: Activity,
   },
   {
-    text: "Domain namahost.example diperpanjang",
+    text: "Domain hostinger.example diperpanjang",
     time: "3 hari lalu",
     tone: "bg-[#F2EFFE] text-[#673DE6]",
     icon: LinkIcon,

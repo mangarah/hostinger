@@ -1,4 +1,4 @@
-# DESIGN — Landing Page Hosting "NamaHost" (spec final)
+# DESIGN — Landing Page Hosting "Hostinger" (spec final)
 
 Tema gelap, latar hitam, heading besar, tombol membulat, aksen biru-tosca. Section FAQ berlatar putih. Merek, teks, dan aset buatan sendiri. Ikuti `prd.md` untuk daftar section.
 

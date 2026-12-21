@@ -14,7 +14,7 @@ test("halaman /vps redirect ke /login", async ({ page }) => {
   await page.goto("/vps");
   await expect(page).toHaveURL(/\/login\?next=%2Fvps/);
   await expect(
-    page.getByRole("heading", { name: "Masuk ke NamaHost" }),
+    page.getByRole("heading", { name: "Masuk ke Hostinger" }),
   ).toBeVisible();
 });
 

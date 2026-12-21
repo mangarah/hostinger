@@ -19,7 +19,7 @@ test("beli VPS lewat QRIS sampai lunas", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/bayar\/ord_\d+$/);
   await expect(page.getByRole("heading", { name: "Pembayaran order" })).toBeVisible();
-  await expect(page.getByAltText("QRIS pembayaran NamaHost")).toBeVisible();
+  await expect(page.getByAltText("QRIS pembayaran Hostinger")).toBeVisible();
   await expect(page.getByText("Rp89.900")).toBeVisible();
   await expect(page.getByText("Menunggu pembayaran")).toBeVisible();
 

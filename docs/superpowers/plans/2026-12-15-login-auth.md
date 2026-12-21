@@ -62,7 +62,7 @@
 - Produces: route `/login`; `logout()` di `panel-api.ts`.
 
 - [ ] **Step 1:** `src/middleware.ts`: matcher `["/vps/:path*"]`; jika cookie `namahost_session` tidak ada → redirect `/login?next=${encodeURIComponent(pathname + search)}`. Jangan redirect `/login` berdasarkan cookie (hindari loop cookie stale).
-- [ ] **Step 2:** `src/app/login/page.tsx` (metadata title "Masuk — NamaHost") merender `<LoginForm />`.
+- [ ] **Step 2:** `src/app/login/page.tsx` (metadata title "Masuk — Hostinger") merender `<LoginForm />`.
 - [ ] **Step 3:** `src/components/LoginForm.tsx` (client): form email + password, tombol show/hide (`aria-label`), submit disabled saat loading dengan teks "Memuat…", error `role="alert"` dari JSON `error` atau "Email atau password salah.". Saat mount `GET /api/me` → jika ok redirect `next`; `next` hanya dipakai jika diawali `/` dan bukan `//`, fallback `/vps`. Submit sukses → `window.location.assign(nextAman)`.
 - [ ] **Step 4:** `panel-api.ts`: di `request`, jika `response.status === 401` dan `typeof window !== "undefined"` → `window.location.href = "/login?next=" + encodeURIComponent(location.pathname + location.search)`; tambah `export function logout()` → `request("/api/logout", { method: "POST" })`.
 - [ ] **Step 5:** `Navbar.tsx`: dua tombol `Masuk` href `/login`. `Topbar.tsx`: tombol Sign out (ganti `<a href="/">` jadi `<button type="button">` pemanggil `logout()` lalu `window.location.href = "/login"`).

@@ -1,4 +1,4 @@
-# PRD & Plan — Landing Page Hosting "NamaHost" (spec final)
+# PRD & Plan — Landing Page Hosting "Hostinger" (spec final)
 
 Dokumen ini menggantikan semua versi dan revisi sebelumnya. Detail visual ada di `design.md`; keduanya satu-satunya acuan (tidak ada dokumen atau prototype lain).
 
@@ -16,7 +16,7 @@ Landing page hosting berbahasa Indonesia, tema gelap, dibangun sebagai tugas lat
 | 6 | Mega-menu **sederhana masuk scope** (dropdown daftar item). Yang dilarang: mega-menu kompleks (gambar, banyak kolom bertingkat, animasi). |
 | 7 | Hanya **navbar yang sticky**. Promo bar ikut scroll. |
 | 8 | AI agent 24/7 memakai **mock UI buatan sendiri** (bukan screenshot produk). |
-| 9 | Merek `NamaHost`, semua teks dan harga fiktif, dibaca dari `content.ts`. |
+| 9 | Merek `Hostinger`, semua teks dan harga fiktif, dibaca dari `content.ts`. |
 | 10 | Versi dipin: Next **15.5.x**, React 19, Tailwind **3.4.x**, TypeScript. |
 
 ## 3. Scope

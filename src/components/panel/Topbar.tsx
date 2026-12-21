@@ -63,7 +63,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
 
   async function copyReferral() {
     try {
-      await navigator.clipboard.writeText("https://hostingger.online/ref/namahost");
+      await navigator.clipboard.writeText("https://hostingger.online/ref/hostinger");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -71,7 +71,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
     }
   }
 
-  const displayName = me?.name || (me?.admin ? "Admin NamaHost" : "Akun Saya");
+  const displayName = me?.name || (me?.admin ? "Admin Hostinger" : "Akun Saya");
   const initial = displayName.trim().charAt(0).toUpperCase() || "N";
 
   return (
@@ -101,9 +101,9 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         >
           <Menu aria-hidden className="size-5" />
         </button>
-        <a href="/vps" aria-label="NamaHost panel" className="inline-flex items-center gap-2">
+        <a href="/vps" aria-label="Hostinger panel" className="inline-flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/namahost-logo.svg" alt="NamaHost" width={30} height={30} className="size-[30px]" />
+          <img src="/hostinger-logo.svg" alt="Hostinger" width={30} height={30} className="size-[30px]" />
         </a>
 
         <div className="relative hidden md:block">

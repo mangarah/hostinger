@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { BayarView } from "@/components/BayarView";
 
 export const metadata: Metadata = {
-  title: "Pembayaran — NamaHost",
-  description: "Pembayaran QRIS untuk order VPS NamaHost.",
+  title: "Pembayaran — Hostinger",
+  description: "Pembayaran QRIS untuk order VPS Hostinger.",
 };
 
 export default async function BayarPage({

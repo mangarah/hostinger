@@ -6,7 +6,7 @@ type Props = { host: string };
 
 export function ConsoleTerminal({ host }: Props) {
   const [lines, setLines] = useState<string[]>([
-    `Connected to ${host} (NamaHost shell). Type "help" for commands.`,
+    `Connected to ${host} (Hostinger shell). Type "help" for commands.`,
   ]);
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
@@ -61,7 +61,7 @@ export function ConsoleTerminal({ host }: Props) {
       onClick={() => inputRef.current?.focus()}
     >
       <div className="mb-1 text-white/50">
-        NamaHost shell — perintah dasar dijalankan melalui API.
+        Hostinger shell — perintah dasar dijalankan melalui API.
       </div>
       {lines.map((line, index) => (
         <div

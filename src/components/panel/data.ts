@@ -35,7 +35,7 @@ export const regions = ["Malaysia", "Jakarta", "Singapore", "Mumbai", "Frankfurt
 export const initialVps: Vps[] = [
   {
     id: "1926845",
-    name: "srv1926845.namahost.example",
+    name: "srv1926845.hostinger.example",
     ip: "203.0.113.190",
     plan: "KVM 2",
     region: "Kuala Lumpur",
@@ -47,7 +47,7 @@ export const initialVps: Vps[] = [
   },
   {
     id: "1926846",
-    name: "srv1926846.namahost.example",
+    name: "srv1926846.hostinger.example",
     ip: "203.0.113.204",
     plan: "KVM 4",
     region: "Singapore",
@@ -77,7 +77,7 @@ export const mainNav: NavItem[] = [
 
 export const navGroups: { label: string; items: NavItem[] }[] = [
   {
-    label: "NamaHost apps",
+    label: "Hostinger apps",
     items: [
       { label: "AI Builder", icon: "sparkles" },
       { label: "Ecommerce", icon: "cart" },

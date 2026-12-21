@@ -137,14 +137,14 @@ export function BayarView({ id }: { id: string }) {
           <a href="/vps" className="inline-flex items-center gap-2.5 rounded-xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/namahost-logo.svg"
+              src="/hostinger-logo.svg"
               alt=""
               width={30}
               height={30}
               className="size-[30px] rounded-lg"
             />
             <span className="text-base font-semibold tracking-tight">
-              NamaHost
+              Hostinger
             </span>
           </a>
           <span className="hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs text-muted sm:inline-flex">
@@ -333,7 +333,7 @@ export function BayarView({ id }: { id: string }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/qris.jpg"
-                alt="QRIS pembayaran NamaHost"
+                alt="QRIS pembayaran Hostinger"
                 className="w-full rounded-xl"
               />
             </div>

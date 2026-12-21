@@ -7,7 +7,7 @@ type Message = { from: "agent" | "user"; text: string };
 
 const greeting: Message = {
   from: "agent",
-  text: "Halo! Saya asisten NamaHost. Tanyakan apa saja tentang VPS, domain, atau email.",
+  text: "Halo! Saya asisten Hostinger. Tanyakan apa saja tentang VPS, domain, atau email.",
 };
 
 export function AgentPanel({

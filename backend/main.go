@@ -1,4 +1,4 @@
-// API NamaHost: VPS + settings, disimpan ke file JSON.
+// API Hostinger: VPS + settings, disimpan ke file JSON.
 package main
 
 import (
@@ -98,17 +98,17 @@ func seed() Data {
 	return Data{
 		VPS: []VPS{
 			{
-				ID: "1926845", Name: "srv1926845.namahost.example", IP: "203.0.113.190",
+				ID: "1926845", Name: "srv1926845.hostinger.example", IP: "203.0.113.190",
 				Plan: "KVM 2", Region: "Kuala Lumpur", Status: "running",
 				CPU: "2 vCPU", RAM: "8 GB", Disk: "100 GB", Expires: "2027-08-24",
 			},
 			{
-				ID: "1926846", Name: "srv1926846.namahost.example", IP: "203.0.113.204",
+				ID: "1926846", Name: "srv1926846.hostinger.example", IP: "203.0.113.204",
 				Plan: "KVM 4", Region: "Singapore", Status: "stopped",
 				CPU: "4 vCPU", RAM: "16 GB", Disk: "200 GB", Expires: "2027-11-02",
 			},
 		},
-		Settings: Settings{Hostname: "srv1926845.namahost.example", Timezone: "Asia/Kuala_Lumpur"},
+		Settings: Settings{Hostname: "srv1926845.hostinger.example", Timezone: "Asia/Kuala_Lumpur"},
 	}
 }
 
@@ -143,13 +143,13 @@ func consoleOutput(command string) string {
 	case "":
 		return ""
 	case "help":
-		return "NamaHost shell. Perintah: uptime, whoami, hostname, pwd, ls, date, df -h, free -m, uname -a, clear"
+		return "Hostinger shell. Perintah: uptime, whoami, hostname, pwd, ls, date, df -h, free -m, uname -a, clear"
 	case "whoami":
 		return "root"
 	case "pwd":
 		return "/root"
 	case "hostname":
-		return "srv1926845.namahost.example"
+		return "srv1926845.hostinger.example"
 	case "ls":
 		return "backups  docker  logs  site"
 	case "date":
@@ -191,7 +191,7 @@ func main() {
 		password = "namahost123"
 	}
 
-	log.Printf("NamaHost API on :%s (store %s)", port, path)
+	log.Printf("Hostinger API on :%s (store %s)", port, path)
 	log.Fatal(http.ListenAndServe(":"+port, newHandler(store, newAuth(email, password, store))))
 }
 

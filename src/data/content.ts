@@ -1,6 +1,6 @@
 // Semua konten halaman (F1).
 
-export const brand = { name: "NamaHost" };
+export const brand = { name: "Hostinger" };
 
 export const promo = {
   text: "Diskon 60% paket Plus",
@@ -458,6 +458,6 @@ export const footer = {
     { label: "LinkedIn", icon: "linkedin" },
   ] as { label: string; icon: "instagram" | "youtube" | "linkedin" }[],
   payments: "Visa · Mastercard · QRIS · Transfer bank",
-  legal: "© 2026 NamaHost. Semua hak dilindungi.",
+  legal: "© 2026 Hostinger. Semua hak dilindungi.",
   disclaimer: "Harga dan promo dapat berubah sewaktu-waktu.",
 };

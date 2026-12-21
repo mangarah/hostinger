@@ -53,7 +53,7 @@ export function LoginForm() {
 
   return (
     <AuthShell
-      title="Masuk ke NamaHost"
+      title="Masuk ke Hostinger"
       description="Masuk untuk mengelola VPS, pesanan, dan pembayaran Anda."
     >
       <form onSubmit={submit} className="mt-6 space-y-4">

@@ -234,7 +234,7 @@ export function VpsDashboard() {
               />
             )}
             <p className="mt-10 text-center text-[11px] text-[#5A5A66]">
-              © 2026 NamaHost. Semua hak dilindungi.
+              © 2026 Hostinger. Semua hak dilindungi.
             </p>
           </div>
         </main>

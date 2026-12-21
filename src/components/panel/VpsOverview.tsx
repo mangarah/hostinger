@@ -625,7 +625,7 @@ export function VpsOverview({ id }: { id: string }) {
             </div>
             <ConsoleTerminal host={vps.name} />
             <p className="mt-2 text-[11px] text-white/40">
-              NamaHost shell. Perintah dasar dijalankan melalui API.
+              Hostinger shell. Perintah dasar dijalankan melalui API.
             </p>
           </div>
         </div>

@@ -11,27 +11,27 @@ test.beforeEach(async ({ page }) => {
 test("panel VPS: tabel, detail, stop/start", async ({ page }) => {
   await page.goto("/vps");
   await expect(page.getByRole("heading", { name: "VPS", exact: true })).toBeVisible();
-  await expect(page.getByAltText("NamaHost")).toBeVisible();
+  await expect(page.getByAltText("Hostinger")).toBeVisible();
   await expect(page.locator("#vps-list > li")).toHaveCount(2);
 
   const row = page.locator("#vps-1926845");
-  await expect(row.getByText("srv1926845.namahost.example")).toBeVisible();
+  await expect(row.getByText("srv1926845.hostinger.example")).toBeVisible();
   await expect(row.getByText("203.0.113.190")).toBeVisible();
   await expect(row.getByText("Running")).toBeVisible();
 
   await row
-    .getByRole("button", { name: "Details for srv1926845.namahost.example" })
+    .getByRole("button", { name: "Details for srv1926845.hostinger.example" })
     .click();
   await expect(
-    row.getByRole("button", { name: "Stop srv1926845.namahost.example" }),
+    row.getByRole("button", { name: "Stop srv1926845.hostinger.example" }),
   ).toBeVisible();
   await row
-    .getByRole("button", { name: "Stop srv1926845.namahost.example" })
+    .getByRole("button", { name: "Stop srv1926845.hostinger.example" })
     .click();
   await expect(row.getByText("Stopped")).toBeVisible();
 
   await row
-    .getByRole("button", { name: "Start srv1926845.namahost.example", exact: true })
+    .getByRole("button", { name: "Start srv1926845.hostinger.example", exact: true })
     .click();
   await expect(row.getByText("Running")).toBeVisible();
 });
@@ -40,10 +40,10 @@ test("panel VPS: restart menampilkan status sementara", async ({ page }) => {
   await page.goto("/vps");
   const row = page.locator("#vps-1926845");
   await row
-    .getByRole("button", { name: "Details for srv1926845.namahost.example" })
+    .getByRole("button", { name: "Details for srv1926845.hostinger.example" })
     .click();
   await row
-    .getByRole("button", { name: "Restart srv1926845.namahost.example" })
+    .getByRole("button", { name: "Restart srv1926845.hostinger.example" })
     .click();
   await expect(row.getByText("Restarting…")).toBeVisible();
   await expect(row.getByText("Running")).toBeVisible({ timeout: 4000 });
@@ -59,7 +59,7 @@ test("panel VPS: buat order lalu ke halaman bayar", async ({ page }) => {
   await dialog.getByLabel("Server name").fill("srv-bandung-01");
   await dialog.getByRole("button", { name: "Lanjut bayar" }).click();
   await expect(page).toHaveURL(/\/bayar\/ord_\d+$/);
-  await expect(page.getByAltText("QRIS pembayaran NamaHost")).toBeVisible();
+  await expect(page.getByAltText("QRIS pembayaran Hostinger")).toBeVisible();
 });
 
 test("panel VPS: pencarian cepat", async ({ page }) => {
@@ -69,10 +69,10 @@ test("panel VPS: pencarian cepat", async ({ page }) => {
   await expect(search).toBeVisible();
   await search.getByLabel("Search menus or servers").fill("singapore");
   await expect(
-    search.getByRole("button", { name: /srv1926846\.namahost\.example/ }),
+    search.getByRole("button", { name: /srv1926846\.hostinger\.example/ }),
   ).toBeVisible();
   await expect(
-    search.getByRole("button", { name: /srv1926845\.namahost\.example/ }),
+    search.getByRole("button", { name: /srv1926845\.hostinger\.example/ }),
   ).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(search).toHaveCount(0);

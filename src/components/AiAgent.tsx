@@ -14,7 +14,7 @@ export function AiAgent() {
         <Card className="p-4 sm:p-6">
           <p className="flex items-center gap-2 border-b border-line pb-3 text-sm font-semibold">
             <Bot aria-hidden className="size-4 text-accent" />
-            Agen NamaHost
+            Agen Hostinger
             <span
               aria-hidden
               className="ml-auto size-2 rounded-full bg-[#4ADE80]"

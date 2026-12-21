@@ -43,7 +43,7 @@ export function Navbar() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/namahost-logo.svg"
+            src="/hostinger-logo.svg"
             alt=""
             width={30}
             height={30}
