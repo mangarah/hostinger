@@ -36,7 +36,7 @@ export function Footer() {
             <p className="flex items-center gap-2 text-lg font-semibold">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/namahost-mark.svg"
+                src="/namahost-logo.svg"
                 alt=""
                 width={28}
                 height={28}

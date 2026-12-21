@@ -137,7 +137,7 @@ export function BayarView({ id }: { id: string }) {
           <a href="/vps" className="inline-flex items-center gap-2.5 rounded-xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/namahost-mark.svg"
+              src="/namahost-logo.svg"
               alt=""
               width={30}
               height={30}

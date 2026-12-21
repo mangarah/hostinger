@@ -103,7 +103,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         </button>
         <a href="/vps" aria-label="NamaHost panel" className="inline-flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/namahost-mark.svg" alt="NamaHost" width={30} height={30} className="size-[30px]" />
+          <img src="/namahost-logo.svg" alt="NamaHost" width={30} height={30} className="size-[30px]" />
         </a>
 
         <div className="relative hidden md:block">

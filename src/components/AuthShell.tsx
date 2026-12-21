@@ -68,7 +68,7 @@ export function AuthShell({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/namahost-mark.svg"
+            src="/namahost-logo.svg"
             alt=""
             width={36}
             height={36}
@@ -136,7 +136,7 @@ export function AuthShell({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/namahost-mark.svg"
+              src="/namahost-logo.svg"
               alt=""
               width={32}
               height={32}
