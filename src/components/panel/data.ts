@@ -19,13 +19,16 @@ export type VpsPlan = {
   cpu: string;
   ram: string;
   disk: string;
+  price: number;
 };
 
 export const plans: VpsPlan[] = [
-  { id: "kvm1", label: "KVM 1", cpu: "1 vCPU", ram: "4 GB", disk: "50 GB" },
-  { id: "kvm2", label: "KVM 2", cpu: "2 vCPU", ram: "8 GB", disk: "100 GB" },
-  { id: "kvm4", label: "KVM 4", cpu: "4 vCPU", ram: "16 GB", disk: "200 GB" },
+  { id: "kvm1", label: "KVM 1", cpu: "1 vCPU", ram: "4 GB", disk: "50 GB", price: 49900 },
+  { id: "kvm2", label: "KVM 2", cpu: "2 vCPU", ram: "8 GB", disk: "100 GB", price: 89900 },
+  { id: "kvm4", label: "KVM 4", cpu: "4 vCPU", ram: "16 GB", disk: "200 GB", price: 179900 },
 ];
+
+export const rupiah = (value: number) => `Rp${value.toLocaleString("id-ID")}`;
 
 export const regions = ["Malaysia", "Jakarta", "Singapore", "Mumbai", "Frankfurt"];
 

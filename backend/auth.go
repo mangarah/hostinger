@@ -259,5 +259,18 @@ func (a *Auth) logoutHandler(w http.ResponseWriter, r *http.Request) {
 
 func (a *Auth) meHandler(w http.ResponseWriter, r *http.Request) {
 	email := a.emailFor(r)
-	writeJSON(w, http.StatusOK, map[string]any{"email": email, "admin": a.isAdmin(email)})
+	name := "Demo User"
+	if a.isAdmin(email) {
+		name = "Demo Admin"
+	} else {
+		a.store.mu.Lock()
+		for _, user := range a.store.data.Users {
+			if user.Email == email && strings.TrimSpace(user.Name) != "" {
+				name = user.Name
+				break
+			}
+		}
+		a.store.mu.Unlock()
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"email": email, "name": name, "admin": a.isAdmin(email)})
 }

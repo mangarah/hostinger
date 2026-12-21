@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
+import { AuthShell } from "./AuthShell";
 
 function safeNext(): string {
   const next = new URLSearchParams(window.location.search).get("next");
@@ -27,6 +28,12 @@ export function LoginForm() {
     };
   }, []);
 
+  function fillDemo() {
+    setEmail("demo@namahost.test");
+    setPassword("namahost123");
+    setError(null);
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
@@ -51,19 +58,34 @@ export function LoginForm() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-black px-5 py-10">
-      <div className="w-full max-w-sm rounded-3xl border border-line bg-surface p-7">
-        <a href="/" className="text-lg font-semibold tracking-tight">
-          NamaHost
-        </a>
-        <h1 className="mt-5 text-2xl font-semibold">Masuk ke NamaHost</h1>
-        <p className="mt-1 text-sm text-muted">
-          Panel latihan. Gunakan akun demo untuk melihat daftar VPS.
-        </p>
+    <AuthShell
+      title="Masuk ke NamaHost"
+      description="Panel latihan. Gunakan akun demo untuk melihat daftar VPS dan pesanan."
+    >
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white/[0.03] px-4 py-3">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-fg">Akun demo</p>
+          <p className="mt-0.5 truncate font-mono text-[11px] text-muted">
+            demo@namahost.test · namahost123
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={fillDemo}
+          className="inline-flex h-9 shrink-0 items-center rounded-xl border border-field-line bg-field px-3 text-xs font-semibold text-fg transition hover:border-accent hover:bg-accent/10"
+        >
+          Gunakan
+        </button>
+      </div>
 
-        <form onSubmit={submit} className="mt-6 space-y-4">
-          <label className="block text-sm font-medium">
-            Email
+      <form onSubmit={submit} className="mt-5 space-y-4">
+        <label className="block text-sm font-medium">
+          Email
+          <div className="relative mt-1.5">
+            <Mail
+              aria-hidden
+              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+            />
             <input
               type="email"
               name="email"
@@ -72,72 +94,90 @@ export function LoginForm() {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="demo@namahost.test"
-              className="mt-1.5 h-11 w-full rounded-xl border border-field-line bg-field px-3 text-sm font-normal text-fg outline-none placeholder:text-muted focus:border-accent"
+              placeholder="nama@email.com"
+              className="h-11 w-full rounded-xl border border-field-line bg-field pl-10 pr-3 text-sm font-normal text-fg outline-none transition placeholder:text-muted/70 focus:border-accent"
             />
-          </label>
+          </div>
+        </label>
 
-          <label className="block text-sm font-medium">
-            Password
-            <span className="relative mt-1.5 block">
-              <input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? "login-error" : undefined}
-                className="h-11 w-full rounded-xl border border-field-line bg-field px-3 pr-12 text-sm font-normal text-fg outline-none focus:border-accent"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((value) => !value)}
-                aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
-                className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-muted hover:text-fg"
-              >
-                {showPassword ? (
-                  <EyeOff aria-hidden className="size-4" />
-                ) : (
-                  <Eye aria-hidden className="size-4" />
-                )}
-              </button>
-            </span>
-          </label>
-
-          {error && (
-            <p
-              id="login-error"
-              role="alert"
-              className="rounded-xl border border-[#F4645F]/40 bg-[#F4645F]/10 px-3 py-2 text-sm text-[#FCA5A5]"
+        <label className="block text-sm font-medium">
+          Password
+          <span className="relative mt-1.5 block">
+            <Lock
+              aria-hidden
+              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+            />
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? "login-error" : undefined}
+              className="h-11 w-full rounded-xl border border-field-line bg-field pl-10 pr-12 text-sm font-normal text-fg outline-none transition focus:border-accent"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((value) => !value)}
+              aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
+              className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-muted transition hover:text-fg"
             >
-              {error}
-            </p>
-          )}
+              {showPassword ? (
+                <EyeOff aria-hidden className="size-4" />
+              ) : (
+                <Eye aria-hidden className="size-4" />
+              )}
+            </button>
+          </span>
+        </label>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-accent px-5 text-sm font-semibold text-ink transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+        {error && (
+          <p
+            id="login-error"
+            role="alert"
+            className="flex items-start gap-2 rounded-xl border border-[#F4645F]/40 bg-[#F4645F]/10 px-3 py-2.5 text-sm text-[#FCA5A5]"
           >
-            {loading ? "Memuat…" : "Masuk"}
-          </button>
-        </form>
+            <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
+            {error}
+          </p>
+        )}
 
-        <p className="mt-5 text-center text-xs text-muted">
-          Belum punya akun?{" "}
-          <a href="/register" className="underline hover:text-fg">
-            Daftar
-          </a>
-        </p>
-        <p className="mt-2 text-center text-xs text-muted">
-          Proyek latihan, bukan situs komersial.{" "}
-          <a href="/" className="underline hover:text-fg">
-            Kembali ke beranda
-          </a>
-        </p>
-      </div>
-    </main>
+        <button
+          type="submit"
+          disabled={loading}
+          className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#06B6D4] px-5 text-sm font-semibold text-ink shadow-[0_10px_30px_-12px_rgba(6,182,212,0.8)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {loading ? (
+            <>
+              <Loader2 aria-hidden className="size-4 animate-spin" />
+              Memuat…
+            </>
+          ) : (
+            <>
+              Masuk
+              <ArrowRight
+                aria-hidden
+                className="size-4 transition-transform duration-150 group-hover:translate-x-0.5"
+              />
+            </>
+          )}
+        </button>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-muted">
+        Belum punya akun?{" "}
+        <a
+          href="/register"
+          className="font-semibold text-[#22D3EE] underline-offset-4 hover:underline"
+        >
+          Daftar
+        </a>
+      </p>
+      <p className="mt-2 text-center text-xs text-muted">
+        Proyek latihan, bukan situs komersial.
+      </p>
+    </AuthShell>
   );
 }
