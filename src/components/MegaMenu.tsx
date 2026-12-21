@@ -16,7 +16,7 @@ export function MegaMenu({ group }: { group: NavGroup }) {
             <span className="flex items-center gap-2 text-sm font-medium">
               {item.title}
               {item.badge && (
-                <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-ink">
+                <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">
                   {item.badge}
                 </span>
               )}

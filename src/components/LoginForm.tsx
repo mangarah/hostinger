@@ -129,7 +129,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#06B6D4] px-5 text-sm font-semibold text-ink shadow-[0_10px_30px_-12px_rgba(6,182,212,0.8)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+          className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#673DE6] px-5 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgba(103,61,230,0.7)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? (
             <>
@@ -152,7 +152,7 @@ export function LoginForm() {
         Belum punya akun?{" "}
         <a
           href="/register"
-          className="font-semibold text-[#22D3EE] underline-offset-4 hover:underline"
+          className="font-semibold text-[#A78BFA] underline-offset-4 hover:underline"
         >
           Daftar
         </a>

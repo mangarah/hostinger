@@ -11,7 +11,7 @@ import {
   Server,
   Sparkles,
 } from "lucide-react";
-import { viewCopy } from "./data";
+import { viewCopy, viewLabel } from "./data";
 import { panelIcons } from "./icons";
 
 type Workspace = { columns: string[]; rows: string[][] };
@@ -99,35 +99,78 @@ const homeCards = [
 
 const activity = [
   {
-    text: "VPS srv1926845 di-reboot",
+    text: "VPS srv1926845 dimulai ulang",
     time: "2 jam lalu",
-    tone: "bg-[#EFF8FF] text-[#175CD3]",
+    tone: "bg-[#3B82F6]/15 text-[#93C5FD]",
     icon: Server,
   },
   {
     text: "Snapshot mingguan dibuat",
     time: "1 hari lalu",
-    tone: "bg-[#ECFDF3] text-[#067647]",
+    tone: "bg-[#22C55E]/15 text-[#86EFAC]",
     icon: Activity,
   },
   {
     text: "Domain hostinger.example diperpanjang",
     time: "3 hari lalu",
-    tone: "bg-[#F2EFFE] text-[#673DE6]",
+    tone: "bg-[#673DE6]/20 text-[#C2B4FF]",
     icon: LinkIcon,
   },
 ];
 
 const statusTones: Record<string, string> = {
-  Active: "bg-[#ECFDF3] text-[#067647]",
-  Running: "bg-[#ECFDF3] text-[#067647]",
-  Live: "bg-[#ECFDF3] text-[#067647]",
-  Ready: "bg-[#ECFDF3] text-[#067647]",
-  Sent: "bg-[#EFF8FF] text-[#175CD3]",
-  On: "bg-[#EFF8FF] text-[#175CD3]",
-  "In progress": "bg-[#FFFAEB] text-[#B54708]",
-  Paused: "bg-[#FFFAEB] text-[#B54708]",
-  Draft: "bg-[#F2F4F7] text-[#475467]",
+  Active: "bg-[#22C55E]/15 text-[#86EFAC]",
+  Running: "bg-[#22C55E]/15 text-[#86EFAC]",
+  Live: "bg-[#22C55E]/15 text-[#86EFAC]",
+  Ready: "bg-[#22C55E]/15 text-[#86EFAC]",
+  Sent: "bg-[#3B82F6]/15 text-[#93C5FD]",
+  On: "bg-[#3B82F6]/15 text-[#93C5FD]",
+  "In progress": "bg-[#F59E0B]/15 text-[#FCD34D]",
+  Paused: "bg-[#F59E0B]/15 text-[#FCD34D]",
+  Draft: "bg-white/10 text-white/65",
+};
+
+const columnLabels: Record<string, string> = {
+  Domain: "Domain",
+  Type: "Tipe",
+  Status: "Status",
+  Expires: "Kedaluwarsa",
+  "Auto-renew": "Perpanjangan otomatis",
+  Mailbox: "Kotak surat",
+  Quota: "Kuota",
+  Request: "Permintaan",
+  Expert: "Ahli",
+  Service: "Layanan",
+  Price: "Harga",
+  Project: "Proyek",
+  Model: "Model",
+  Store: "Toko",
+  Orders: "Pesanan",
+  App: "Aplikasi",
+  Version: "Versi",
+  Campaign: "Kampanye",
+  Audience: "Audiens",
+  Budget: "Anggaran",
+  Instance: "Instans",
+  GPU: "GPU",
+  Token: "Token",
+  Scope: "Cakupan",
+  Created: "Dibuat",
+  Route: "Rute",
+  Preview: "Pratinjau",
+  Branch: "Branch",
+};
+
+const statusLabels: Record<string, string> = {
+  Active: "Aktif",
+  Running: "Berjalan",
+  Live: "Aktif",
+  Ready: "Siap",
+  Sent: "Terkirim",
+  On: "Aktif",
+  "In progress": "Diproses",
+  Paused: "Dijeda",
+  Draft: "Draf",
 };
 
 export function PanelPage({
@@ -153,13 +196,13 @@ export function PanelPage({
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-[28px] font-semibold leading-tight tracking-tight">
-              Home
+              Beranda
             </h1>
-            <p className="mt-1 text-sm text-[#6B6B7B]">
+            <p className="mt-1 text-sm text-white/55">
               Ringkasan akun dan aktivitas terbaru Anda.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EFFE] px-3 py-1.5 text-xs font-medium text-[#5B34CF]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#673DE6]/20 px-3 py-1.5 text-xs font-medium text-[#C2B4FF]">
             <Sparkles aria-hidden className="size-3.5" />
             Akun aktif
           </span>
@@ -171,26 +214,26 @@ export function PanelPage({
             return (
               <div
                 key={card.label}
-                className="rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-black/[0.05] transition hover:shadow-[0_8px_24px_-12px_rgba(16,24,40,0.18)]"
+                className="rounded-2xl border border-white/10 bg-[#171421] p-4 transition hover:border-[#8B5CF6]/40 hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-2 text-sm text-[#6B6B7B]">
-                    <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F2EFFE] text-[#673DE6]">
+                  <span className="flex items-center gap-2 text-sm text-white/55">
+                    <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#673DE6]/20 text-[#C2B4FF]">
                       <CardIcon aria-hidden className="size-4" />
                     </span>
-                    {card.label}
+                    {viewLabel(card.label)}
                   </span>
                 </div>
                 <p className="mt-3 text-[26px] font-semibold leading-none tabular-nums">
                   {card.label === "VPS" ? vpsCount : card.value}
                 </p>
-                <p className="mt-1.5 text-xs text-[#8A8A99]">{card.note}</p>
+                <p className="mt-1.5 text-xs text-white/45">{card.note}</p>
                 <button
                   type="button"
                   onClick={() => onSelect(card.label)}
-                  className="mt-4 inline-flex min-h-9 items-center gap-1 rounded-lg text-sm font-semibold text-[#5B34CF] transition hover:text-[#3B1FA8]"
+                  className="mt-4 inline-flex min-h-9 items-center gap-1 rounded-lg text-sm font-semibold text-[#C2B4FF] transition hover:text-white"
                 >
-                  Open
+                  Buka
                   <ChevronRight aria-hidden className="size-4" />
                 </button>
               </div>
@@ -199,11 +242,11 @@ export function PanelPage({
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <div className="rounded-2xl bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-black/[0.05]">
-            <h2 className="border-b border-[#EDEDF0] px-5 py-3.5 text-sm font-semibold">
-              Recent activity
+          <div className="rounded-2xl border border-white/10 bg-[#171421]">
+            <h2 className="border-b border-white/10 px-5 py-3.5 text-sm font-semibold">
+              Aktivitas terbaru
             </h2>
-            <ul className="divide-y divide-[#EDEDF0] text-sm">
+            <ul className="divide-y divide-white/10 text-sm">
               {activity.map((item) => (
                 <li key={item.text} className="flex items-center gap-3 px-5 py-3.5">
                   <span
@@ -211,10 +254,10 @@ export function PanelPage({
                   >
                     <item.icon aria-hidden className="size-4" />
                   </span>
-                  <span className="min-w-0 flex-1 text-[#3F3F4E]">
+                  <span className="min-w-0 flex-1 text-white/80">
                     {item.text}
                   </span>
-                  <span className="shrink-0 text-xs text-[#8A8A99]">
+                  <span className="shrink-0 text-xs text-white/45">
                     {item.time}
                   </span>
                 </li>
@@ -222,7 +265,7 @@ export function PanelPage({
             </ul>
           </div>
 
-          <div className="rounded-2xl bg-gradient-to-br from-[#171030] to-[#241C44] p-5 text-white shadow-[0_10px_30px_-16px_rgba(17,12,41,0.8)]">
+          <div className="rounded-2xl bg-gradient-to-br from-[#241C44] to-[#171030] p-5 text-white shadow-[0_10px_30px_-16px_rgba(17,12,41,0.8)]">
             <span className="inline-flex size-9 items-center justify-center rounded-xl bg-white/10 text-[#C2B4FF]">
               <Sparkles aria-hidden className="size-4" />
             </span>
@@ -234,7 +277,7 @@ export function PanelPage({
             <button
               type="button"
               onClick={() => onSelect("VPS")}
-              className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-semibold text-[#18181A] transition hover:bg-white/90"
+              className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#673DE6] px-4 text-sm font-semibold text-white transition hover:bg-[#5B34CF]"
             >
               Buka daftar server
               <ChevronRight aria-hidden className="size-4" />
@@ -251,23 +294,23 @@ export function PanelPage({
     return (
       <div>
         <h1 className="text-[28px] font-semibold leading-tight tracking-tight">
-          {copy.title}
+          {viewLabel(copy.title)}
         </h1>
-        <p className="mt-1 text-sm text-[#6B6B7B]">{copy.description}</p>
-        <div className="mt-6 rounded-3xl bg-white px-6 py-14 text-center shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-black/[0.05]">
-          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#F2EFFE] text-[#673DE6]">
+        <p className="mt-1 text-sm text-white/55">{copy.description}</p>
+        <div className="mt-6 rounded-3xl border border-white/10 bg-[#171421] px-6 py-14 text-center">
+          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#673DE6]/20 text-[#C2B4FF]">
             <Icon aria-hidden className="size-7" />
           </span>
           <h2 className="mt-4 text-lg font-semibold">Segera hadir</h2>
-          <p className="mx-auto mt-1 max-w-md text-sm text-[#6B6B7B]">
-            Halaman {label} sedang disiapkan dan akan segera tersedia.
+          <p className="mx-auto mt-1 max-w-md text-sm text-white/55">
+            Halaman {viewLabel(label)} sedang disiapkan dan akan segera tersedia.
           </p>
           <button
             type="button"
             onClick={() => onSelect("VPS")}
             className="mt-5 inline-flex h-10 items-center rounded-xl bg-[#673DE6] px-4 text-sm font-semibold text-white transition hover:bg-[#5B34CF]"
           >
-            Open VPS
+            Buka VPS
           </button>
         </div>
       </div>
@@ -279,9 +322,9 @@ export function PanelPage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-[28px] font-semibold leading-tight tracking-tight">
-            {copy.title}
+            {viewLabel(copy.title)}
           </h1>
-          <p className="mt-1 text-sm text-[#6B6B7B]">{copy.description}</p>
+          <p className="mt-1 text-sm text-white/55">{copy.description}</p>
         </div>
         <button
           type="button"
@@ -298,38 +341,38 @@ export function PanelPage({
           className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#673DE6] px-4 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(103,61,230,0.7)] transition hover:bg-[#5B34CF]"
         >
           <Plus aria-hidden className="size-4" />
-          Create
+          Buat
         </button>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-3xl bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-black/[0.05]">
+      <div className="mt-6 overflow-x-auto rounded-3xl border border-white/10 bg-[#171421]">
         <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="border-b border-[#EDEDF0] text-xs text-[#6B6B7B]">
+          <thead className="border-b border-white/10 text-xs text-white/55">
             <tr>
               {workspace.columns.map((column) => (
                 <th key={column} className="px-5 py-3.5 font-medium">
-                  {column}
+                  {columnLabels[column] ?? column}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EDEDF0]">
+          <tbody className="divide-y divide-white/10">
             {rows.map((row, index) => (
-              <tr key={index} className="transition hover:bg-[#FCFCFD]">
+              <tr key={index} className="transition hover:bg-white/[0.03]">
                 {row.map((cell, cellIndex) => (
                   <td
                     key={cellIndex}
                     className={`px-5 py-3.5 ${
                       cellIndex === 0
                         ? "font-medium"
-                        : "text-[#6B6B7B]"
+                        : "text-white/55"
                     }`}
                   >
                     {cellIndex === row.length - 1 && statusTones[cell] ? (
                       <span
                         className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${statusTones[cell]}`}
                       >
-                        {cell}
+                        {statusLabels[cell] ?? cell}
                       </span>
                     ) : (
                       cell
@@ -342,9 +385,9 @@ export function PanelPage({
               <tr>
                 <td
                   colSpan={workspace.columns.length}
-                  className="px-5 py-10 text-center text-sm text-[#6B6B7B]"
+                  className="px-5 py-10 text-center text-sm text-white/55"
                 >
-                  Belum ada data. Klik Create untuk menambah.
+                  Belum ada data. Klik Buat untuk menambah.
                 </td>
               </tr>
             )}

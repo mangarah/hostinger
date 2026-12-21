@@ -8,11 +8,11 @@ export default function NotFound() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(50% 60% at 50% 0%, rgba(6,182,212,.16), transparent 70%)",
+            "radial-gradient(50% 60% at 50% 0%, rgba(103,61,230,.22), transparent 70%)",
         }}
       />
       <div className="relative w-full max-w-md rounded-3xl border border-line bg-surface p-8 text-center">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#A78BFA]">
           404
         </p>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight">
@@ -30,7 +30,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/vps"
-            className="inline-flex h-11 items-center rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#06B6D4] px-4 text-sm font-semibold text-ink transition hover:brightness-105"
+            className="inline-flex h-11 items-center rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#673DE6] px-4 text-sm font-semibold text-white transition hover:brightness-105"
           >
             Buka panel
           </Link>

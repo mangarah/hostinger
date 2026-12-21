@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, MessageSquare, Sparkles } from "lucide-react";
-import { mainNav, navGroups, type NavItem } from "./data";
+import { mainNav, navGroups, viewLabel, type NavItem } from "./data";
 import { panelIcons } from "./icons";
 
 type Props = {
@@ -30,25 +30,25 @@ function Item({
       onClick={() => onSelect(item.label)}
       className={`group relative flex min-h-10 w-full items-center gap-2.5 rounded-xl px-3 text-left text-[13px] transition ${
         active
-          ? "bg-white font-semibold text-[#18181A] shadow-[0_1px_2px_rgba(16,24,40,0.06),0_0_0_1px_rgba(16,24,40,0.04)]"
-          : "text-[#4A4A5A] hover:bg-white/70 hover:text-[#18181A]"
+          ? "bg-[#673DE6]/20 font-semibold text-white ring-1 ring-[#8B5CF6]/40"
+          : "text-white/65 hover:bg-white/[0.06] hover:text-white"
       }`}
     >
       {active && (
         <span
           aria-hidden
-          className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[#673DE6]"
+          className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[#A78BFA]"
         />
       )}
       <Icon
         aria-hidden
         className={`size-4 shrink-0 ${
-          active ? "text-[#673DE6]" : "text-[#6B6B7B] group-hover:text-[#4A4A5A]"
+          active ? "text-[#C2B4FF]" : "text-white/40 group-hover:text-white/80"
         }`}
       />
-      <span className="truncate">{item.label}</span>
+      <span className="truncate">{viewLabel(item.label)}</span>
       {item.badge && (
-        <span className="ml-auto rounded-full bg-[#F2EFFE] px-2 py-0.5 text-[10px] font-semibold text-[#5B34CF]">
+        <span className="ml-auto rounded-full bg-[#673DE6]/25 px-2 py-0.5 text-[10px] font-semibold text-[#C2B4FF]">
           {item.badge}
         </span>
       )}
@@ -64,15 +64,15 @@ export function Sidebar({ active, onSelect, onAgent, onFeedback }: Props) {
       <button
         type="button"
         onClick={onAgent}
-        className="mb-4 flex min-h-11 items-center gap-2.5 rounded-2xl bg-white px-3 text-sm font-semibold text-[#18181A] shadow-[0_1px_2px_rgba(16,24,40,0.06),0_0_0_1px_rgba(16,24,40,0.05)] transition hover:shadow-[0_4px_12px_rgba(103,61,230,0.14)]"
+        className="mb-4 flex min-h-11 items-center gap-2.5 rounded-2xl border border-white/10 bg-[#171421] px-3 text-sm font-semibold text-white transition hover:border-[#8B5CF6]/50 hover:bg-[#1E1A2E]"
       >
         <span className="inline-flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-[#8B5CF6] to-[#673DE6] text-white">
           <Sparkles aria-hidden className="size-3.5" />
         </span>
-        Ask Agent
+        Tanya AI
       </button>
 
-      <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8A8A99]">
+      <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40">
         Menu
       </p>
       <nav aria-label="Menu panel" className="space-y-0.5">
@@ -100,9 +100,9 @@ export function Sidebar({ active, onSelect, onAgent, onFeedback }: Props) {
                     : [...current, group.label],
                 )
               }
-              className="flex min-h-9 w-full items-center justify-between rounded-lg px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A7A8A] transition hover:bg-white/60 hover:text-[#4A4A5A]"
+              className="flex min-h-9 w-full items-center justify-between rounded-lg px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/45 transition hover:bg-white/[0.06] hover:text-white/80"
             >
-              {group.label}
+              {viewLabel(group.label)}
               <ChevronDown
                 aria-hidden
                 className={`size-3.5 transition-transform duration-150 ${
@@ -130,10 +130,10 @@ export function Sidebar({ active, onSelect, onAgent, onFeedback }: Props) {
         <button
           type="button"
           onClick={onFeedback}
-          className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] text-[#4A4A5A] transition hover:bg-white/70 hover:text-[#18181A]"
+          className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] text-white/60 transition hover:bg-white/[0.06] hover:text-white"
         >
-          <MessageSquare aria-hidden className="size-4 text-[#6B6B7B]" />
-          Give feedback
+          <MessageSquare aria-hidden className="size-4 text-white/45" />
+          Kirim masukan
         </button>
       </div>
     </div>

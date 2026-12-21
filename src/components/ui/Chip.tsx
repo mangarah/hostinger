@@ -16,7 +16,7 @@ export function Chip({
       onClick={onClick}
       className={`min-h-11 rounded-full border px-4 text-sm font-medium transition duration-150 ${
         active
-          ? "border-accent bg-accent text-ink"
+          ? "border-brand bg-brand text-white"
           : "border-line text-fg hover:bg-white/5"
       }`}
     >

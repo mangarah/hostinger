@@ -13,8 +13,10 @@
   --muted-dark: #52525b;
   --ink: #18181a;
   --promo: #f4645f;
-  --accent: #06b6d4;
-  --accent-deep: #0e7490;
+  --brand: #673de6;
+  --brand-hover: #5b34cf;
+  --accent: #a78bfa;
+  --accent-deep: #4c2db3;
   --line: rgba(255, 255, 255, 0.14);
   --field: rgba(255, 255, 255, 0.08);
   --field-line: rgba(255, 255, 255, 0.4);
@@ -40,7 +42,7 @@ body {
   outline-color: var(--accent-deep);
 }
 
-/* Coral/cyan: cyan di koral cuma 1,3:1 dan cyan di cyan 1:1, jadi pakai ink. */
+/* Coral/accent: pakai ink agar kontras di permukaan promo. */
 .promo-surface :focus-visible,
 .accent-surface :focus-visible {
   outline-color: var(--ink);
@@ -75,7 +77,7 @@ body {
 .hero-glow {
   background: radial-gradient(
     55% 55% at 50% 100%,
-    rgba(6, 182, 212, 0.28),
+    rgba(103, 61, 230, 0.30),
     transparent 70%
   );
 }

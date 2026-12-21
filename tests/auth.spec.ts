@@ -46,8 +46,8 @@ test("logout mengunci panel lagi", async ({ page }) => {
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Masuk", exact: true }).click();
   await expect(page).toHaveURL(/\/vps$/);
-  await page.getByRole("button", { name: "Account" }).click();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Akun" }).click();
+  await page.getByRole("button", { name: "Keluar" }).click();
   await expect(page).toHaveURL(/\/login/);
   await page.goto("/vps");
   await expect(page).toHaveURL(/\/login\?next=%2Fvps/);
@@ -68,8 +68,8 @@ test("daftar akun baru lalu login", async ({ page }) => {
   await expect(page.locator("#vps-list > li")).toHaveCount(0);
   await expect(page.getByText("Belum ada VPS.")).toBeVisible();
 
-  await page.getByRole("button", { name: "Account" }).click();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Akun" }).click();
+  await page.getByRole("button", { name: "Keluar" }).click();
   await expect(page).toHaveURL(/\/login/);
 
   await page.getByLabel("Email").fill(email);

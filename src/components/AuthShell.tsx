@@ -50,7 +50,7 @@ export function AuthShell({
           className="pointer-events-none absolute -left-32 -top-32 size-[460px] rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(34,211,238,.22), rgba(37,99,235,.10) 45%, transparent 70%)",
+              "radial-gradient(circle, rgba(139,92,246,.26), rgba(103,61,230,.12) 45%, transparent 70%)",
           }}
         />
         <div
@@ -58,7 +58,7 @@ export function AuthShell({
           className="pointer-events-none absolute -bottom-40 right-[-10%] size-[520px] rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(6,182,212,.16), transparent 65%)",
+              "radial-gradient(circle, rgba(103,61,230,.20), transparent 65%)",
           }}
         />
 
@@ -79,13 +79,13 @@ export function AuthShell({
 
         <div className="relative max-w-lg">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/80">
-            <Globe2 aria-hidden className="size-3.5 text-[#22D3EE]" />
+            <Globe2 aria-hidden className="size-3.5 text-[#A78BFA]" />
             Panel hosting terpadu
           </p>
           <h2 className="mt-6 text-4xl font-semibold leading-[1.12] tracking-tight xl:text-5xl">
             Infrastruktur Anda,
             <br />
-            <span className="bg-gradient-to-r from-[#22D3EE] to-[#06B6D4] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#A78BFA] to-[#8B5CF6] bg-clip-text text-transparent">
               dalam satu panel.
             </span>
           </h2>
@@ -97,7 +97,7 @@ export function AuthShell({
           <ul className="mt-9 space-y-4">
             {highlights.map((item) => (
               <li key={item.title} className="flex gap-3.5">
-                <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-[#22D3EE]">
+                <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-[#A78BFA]">
                   <item.icon aria-hidden className="size-4" />
                 </span>
                 <span>
@@ -126,7 +126,7 @@ export function AuthShell({
           className="pointer-events-none absolute inset-x-0 top-0 h-64 lg:hidden"
           style={{
             background:
-              "radial-gradient(60% 100% at 50% 0%, rgba(6,182,212,.16), transparent 70%)",
+              "radial-gradient(60% 100% at 50% 0%, rgba(103,61,230,.20), transparent 70%)",
           }}
         />
         <div className="relative w-full max-w-[420px]">
@@ -147,7 +147,7 @@ export function AuthShell({
             </span>
           </a>
 
-          <div className="rounded-3xl border border-line bg-surface p-6 shadow-[0_24px_80px_-32px_rgba(6,182,212,0.25)] sm:p-8">
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-[0_24px_80px_-32px_rgba(103,61,230,0.45)] sm:p-8">
             <h1 className="text-[26px] font-semibold leading-tight tracking-tight">
               {title}
             </h1>

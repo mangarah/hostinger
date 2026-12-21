@@ -8,9 +8,9 @@ import { Tabs } from "./ui/Tabs";
 import { MockPanel } from "./MockPanel";
 
 const gradients: Record<string, string> = {
-  bangun: "from-cyan-500 to-blue-700",
-  kembangkan: "from-sky-400 to-indigo-700",
-  kelola: "from-teal-400 to-cyan-700",
+  bangun: "from-violet-500 to-indigo-700",
+  kembangkan: "from-fuchsia-500 to-purple-700",
+  kelola: "from-indigo-400 to-violet-700",
 };
 
 export function ToolShowcase() {

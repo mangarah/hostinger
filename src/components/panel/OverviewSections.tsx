@@ -43,13 +43,13 @@ export function SettingsSection({ onToast }: { onToast: Toast }) {
     setSaving(true);
     const saved = await saveSettings({ hostname, timezone });
     setSaving(false);
-    onToast(saved ? "Settings saved." : "API offline — settings not saved.");
+    onToast(saved ? "Pengaturan tersimpan." : "API offline — pengaturan tidak tersimpan.");
   }
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <section className={`${card} lg:col-span-2`}>
-        <h2 className="text-lg font-semibold">Main settings</h2>
+        <h2 className="text-lg font-semibold">Pengaturan utama</h2>
         <p className={`${muted} mt-1`}>
           Nama host dan zona waktu server. Tersimpan di server.
         </p>
@@ -71,7 +71,7 @@ export function SettingsSection({ onToast }: { onToast: Toast }) {
 
       <section className={card}>
         <label className={label}>
-          Timezone
+          Zona waktu
           <select
             value={timezone}
             onChange={(event) => setTimezone(event.target.value)}
@@ -96,7 +96,7 @@ export function SettingsSection({ onToast }: { onToast: Toast }) {
 
       <div className="lg:col-span-2">
         <button type="button" onClick={save} disabled={saving} className={primary}>
-          {saving ? "Saving…" : "Save changes"}
+          {saving ? "Menyimpan…" : "Simpan perubahan"}
         </button>
       </div>
     </div>
@@ -116,10 +116,9 @@ export function OsSection({ onToast }: { onToast: Toast }) {
   return (
     <div className="space-y-4">
       <section className={card}>
-        <h2 className="text-lg font-semibold">Operating System</h2>
+        <h2 className="text-lg font-semibold">Sistem Operasi</h2>
         <p className={`${muted} mt-1`}>
-          Pilih OS yang dipasang ulang. Semua data server akan dihapus pada
-          reinstall sungguhan.
+          Pilih OS untuk dipasang ulang. Semua data di server akan terhapus.
         </p>
 
         <div className="mt-4 grid gap-3 lg:grid-cols-3">
@@ -151,7 +150,7 @@ export function OsSection({ onToast }: { onToast: Toast }) {
             className={primary}
             onClick={() => setConfirming(true)}
           >
-            Reinstall OS
+            Instal ulang OS
           </button>
           {confirming && (
             <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#8B5CF6]/40 bg-[#241F35] px-3 py-2 text-xs">
@@ -202,14 +201,14 @@ export function BackupsSection({ onToast }: { onToast: Toast }) {
       <section className={card}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold">Snapshots & Backups</h2>
+            <h2 className="text-lg font-semibold">Snapshot & Backup</h2>
             <p className={`${muted} mt-1`}>
               Backup mingguan otomatis. Snapshot manual tersimpan terpisah.
             </p>
           </div>
           <button type="button" className={primary} onClick={create}>
             <Plus aria-hidden className="mr-1.5 size-4" />
-            Create snapshot
+            Buat snapshot
           </button>
         </div>
 
@@ -226,9 +225,9 @@ export function BackupsSection({ onToast }: { onToast: Toast }) {
                 <button
                   type="button"
                   className={ghost}
-                  onClick={() => onToast(`Restore ${snapshot.name} dijadwalkan.`)}
+                  onClick={() => onToast(`Pemulihan ${snapshot.name} dijadwalkan.`)}
                 >
-                  Restore
+                  Pulihkan
                 </button>
                 <button
                   type="button"
@@ -262,8 +261,8 @@ export function SecuritySection({ onToast }: { onToast: Toast }) {
     setFeatures((current) => {
       const next = { ...current, [key]: !current[key] };
       onToast(
-        `${key === "ddos" ? "Anti-DDoS" : key === "malware" ? "Malware scanner" : "Firewall"} ${
-          next[key] ? "enabled" : "disabled"
+        `${key === "ddos" ? "Anti-DDoS" : key === "malware" ? "Pemindai malware" : "Firewall"} ${
+          next[key] ? "diaktifkan" : "dinonaktifkan"
         }.`,
       );
       return next;
@@ -273,7 +272,7 @@ export function SecuritySection({ onToast }: { onToast: Toast }) {
   return (
     <div className="space-y-4">
       <section className={card}>
-        <h2 className="text-lg font-semibold">Security</h2>
+        <h2 className="text-lg font-semibold">Keamanan</h2>
         <p className={`${muted} mt-1`}>
           Proteksi dasar untuk server Anda.
         </p>
@@ -282,7 +281,7 @@ export function SecuritySection({ onToast }: { onToast: Toast }) {
           {(
             [
               ["firewall", "Firewall", "Blokir port yang tidak dipakai."],
-              ["malware", "Malware scanner", "Pindai file setiap minggu."],
+              ["malware", "Pemindai malware", "Pindai file setiap minggu."],
               ["ddos", "Anti-DDoS", "Filter trafik berlebih otomatis."],
             ] as const
           ).map(([key, title, description]) => (
@@ -347,14 +346,14 @@ export function ApiSection({ onToast }: { onToast: Toast }) {
       <section className={card}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold">API tokens</h2>
+            <h2 className="text-lg font-semibold">Token API</h2>
             <p className={`${muted} mt-1`}>
               Token untuk mengelola server dari CLI atau CI.
             </p>
           </div>
           <button type="button" className={primary} onClick={create}>
             <Plus aria-hidden className="mr-1.5 size-4" />
-            Create token
+            Buat token
           </button>
         </div>
 
@@ -376,7 +375,7 @@ export function ApiSection({ onToast }: { onToast: Toast }) {
                   ) : (
                     <Copy aria-hidden className="mr-1.5 size-4" />
                   )}
-                  Copy
+                  Salin
                 </button>
                 <button
                   type="button"
@@ -388,7 +387,7 @@ export function ApiSection({ onToast }: { onToast: Toast }) {
                     onToast("Token berhasil dicabut.");
                   }}
                 >
-                  Revoke
+                  Cabut
                 </button>
               </div>
             </li>
@@ -424,7 +423,7 @@ export function DnsSection({ onToast }: { onToast: Toast }) {
   return (
     <div className="space-y-4">
       <section className={card}>
-        <h2 className="text-lg font-semibold">DNS Manager</h2>
+        <h2 className="text-lg font-semibold">Manajer DNS</h2>
         <p className={`${muted} mt-1`}>
           Kelola record DNS untuk domain dan subdomain Anda.
         </p>
@@ -433,9 +432,9 @@ export function DnsSection({ onToast }: { onToast: Toast }) {
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="text-xs uppercase tracking-wide text-white/50">
               <tr>
-                <th className="py-2">Type</th>
-                <th className="py-2">Name</th>
-                <th className="py-2">Value</th>
+                <th className="py-2">Tipe</th>
+                <th className="py-2">Nama</th>
+                <th className="py-2">Nilai</th>
                 <th className="py-2">TTL</th>
               </tr>
             </thead>
@@ -454,7 +453,7 @@ export function DnsSection({ onToast }: { onToast: Toast }) {
 
         <form onSubmit={add} className="mt-4 grid gap-3 sm:grid-cols-[100px_1fr_1fr_auto]">
           <label className="text-xs text-white/60">
-            Type
+            Tipe
             <select
               value={type}
               onChange={(event) => setType(event.target.value)}
@@ -468,7 +467,7 @@ export function DnsSection({ onToast }: { onToast: Toast }) {
             </select>
           </label>
           <label className="text-xs text-white/60">
-            Name
+            Nama
             <input
               value={name}
               onChange={(event) => setName(event.target.value)}
@@ -477,7 +476,7 @@ export function DnsSection({ onToast }: { onToast: Toast }) {
             />
           </label>
           <label className="text-xs text-white/60">
-            Value
+            Nilai
             <input
               value={value}
               onChange={(event) => setValue(event.target.value)}
@@ -486,7 +485,7 @@ export function DnsSection({ onToast }: { onToast: Toast }) {
             />
           </label>
           <button type="submit" className={`${primary} self-end`}>
-            Add record
+            Tambah record
           </button>
         </form>
       </section>
@@ -496,15 +495,15 @@ export function DnsSection({ onToast }: { onToast: Toast }) {
 
 export function TutorialsSection({ onToast }: { onToast: Toast }) {
   const guides = [
-    "Connect to your VPS with SSH",
-    "Install Docker and run containers",
-    "Set up automatic backups",
+    "Terhubung ke VPS dengan SSH",
+    "Instal Docker dan jalankan kontainer",
+    "Atur backup otomatis",
   ];
 
   return (
     <div className="space-y-4">
       <section className={card}>
-        <h2 className="text-lg font-semibold">Tutorials</h2>
+        <h2 className="text-lg font-semibold">Tutorial</h2>
         <p className={`${muted} mt-1`}>
           Panduan singkat untuk memulai.
         </p>

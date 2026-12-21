@@ -12,8 +12,8 @@ export function FeatureRows() {
             <MockPanel
               gradient={
                 index % 2 === 0
-                  ? "from-cyan-500 to-blue-700"
-                  : "from-teal-400 to-emerald-700"
+                  ? "from-violet-500 to-indigo-700"
+                  : "from-purple-400 to-fuchsia-700"
               }
               className={index % 2 === 0 ? "lg:order-2" : ""}
             />

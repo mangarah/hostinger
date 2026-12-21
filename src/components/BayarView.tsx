@@ -90,7 +90,7 @@ export function BayarView({ id }: { id: string }) {
           role="status"
           className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-3xl border border-line bg-surface px-6 py-12 text-center"
         >
-          <Loader2 aria-hidden className="size-6 animate-spin text-[#22D3EE]" />
+          <Loader2 aria-hidden className="size-6 animate-spin text-[#A78BFA]" />
           <p className="text-sm text-muted">Memuat order…</p>
         </div>
       </main>
@@ -110,7 +110,7 @@ export function BayarView({ id }: { id: string }) {
           </p>
           <Link
             href="/vps"
-            className="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#06B6D4] px-5 text-sm font-semibold text-ink"
+            className="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#673DE6] px-5 text-sm font-semibold text-white"
           >
             Kembali ke panel
           </Link>
@@ -129,7 +129,7 @@ export function BayarView({ id }: { id: string }) {
         className="pointer-events-none fixed inset-x-0 top-0 h-[420px]"
         style={{
           background:
-            "radial-gradient(55% 100% at 50% 0%, rgba(6,182,212,.14), transparent 70%)",
+            "radial-gradient(55% 100% at 50% 0%, rgba(103,61,230,.20), transparent 70%)",
         }}
       />
       <header className="relative border-b border-white/[0.07]">
@@ -173,8 +173,8 @@ export function BayarView({ id }: { id: string }) {
             <section className="rounded-3xl border border-line bg-surface p-6 sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#22D3EE]">
-                    Checkout
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A78BFA]">
+                    Pembayaran
                   </p>
                   <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-[28px]">
                     Pembayaran order
@@ -206,7 +206,7 @@ export function BayarView({ id }: { id: string }) {
                       <div
                         aria-hidden
                         className={`h-1 rounded-full ${
-                          done || current ? "bg-[#22D3EE]" : "bg-white/10"
+                          done || current ? "bg-[#8B5CF6]" : "bg-white/10"
                         }`}
                       />
                       <p
@@ -215,7 +215,7 @@ export function BayarView({ id }: { id: string }) {
                           current
                             ? "font-semibold text-fg"
                             : done
-                              ? "text-[#67E8F9]"
+                              ? "text-[#C4B5FD]"
                               : "text-muted"
                         }`}
                       >
@@ -288,7 +288,7 @@ export function BayarView({ id }: { id: string }) {
                     type="button"
                     onClick={alreadyPaid}
                     disabled={sending}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#06B6D4] px-5 text-sm font-semibold text-ink shadow-[0_10px_30px_-12px_rgba(6,182,212,0.8)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#673DE6] px-5 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgba(103,61,230,0.7)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                   >
                     {sending && (
                       <Loader2 aria-hidden className="size-4 animate-spin" />
@@ -320,7 +320,7 @@ export function BayarView({ id }: { id: string }) {
           </div>
 
           {/* Kartu pembayaran */}
-          <aside className="h-fit rounded-3xl border border-[#22D3EE]/25 bg-surface p-5 shadow-[0_24px_70px_-40px_rgba(6,182,212,0.55)] sm:p-6">
+          <aside className="h-fit rounded-3xl border border-[#8B5CF6]/30 bg-surface p-5 shadow-[0_24px_70px_-40px_rgba(103,61,230,0.65)] sm:p-6">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
               Total pembayaran
             </p>
@@ -345,7 +345,7 @@ export function BayarView({ id }: { id: string }) {
                 "Selesaikan pembayaran, lalu konfirmasi di halaman ini.",
               ].map((text, index) => (
                 <li key={text} className="flex gap-2.5">
-                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#22D3EE]/15 text-[11px] font-semibold text-[#67E8F9]">
+                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#8B5CF6]/15 text-[11px] font-semibold text-[#C4B5FD]">
                     {index + 1}
                   </span>
                   <span className="leading-relaxed text-muted">{text}</span>

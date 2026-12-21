@@ -37,18 +37,18 @@ const statusStyles: Record<
   { label: string; pill: string; dot: string }
 > = {
   running: {
-    label: "Running",
-    pill: "bg-[#ECFDF3] text-[#067647]",
+    label: "Aktif",
+    pill: "bg-[#22C55E]/15 text-[#86EFAC]",
     dot: "bg-[#12B76A]",
   },
   stopped: {
-    label: "Stopped",
-    pill: "bg-[#F2F4F7] text-[#475467]",
+    label: "Berhenti",
+    pill: "bg-white/10 text-white/65",
     dot: "bg-[#98A2B3]",
   },
   restarting: {
-    label: "Restarting…",
-    pill: "bg-[#FFFAEB] text-[#B54708]",
+    label: "Memulai ulang…",
+    pill: "bg-[#F59E0B]/15 text-[#FCD34D]",
     dot: "bg-[#F79009]",
   },
 };
@@ -81,10 +81,10 @@ type SortKey = "name" | "ip" | "status" | "expires";
 type StatusFilter = "all" | "running" | "stopped";
 
 const statTones = {
-  purple: "bg-[#F2EFFE] text-[#673DE6]",
-  green: "bg-[#ECFDF3] text-[#067647]",
-  slate: "bg-[#F2F4F7] text-[#475467]",
-  blue: "bg-[#EFF8FF] text-[#175CD3]",
+  purple: "bg-[#673DE6]/20 text-[#C2B4FF]",
+  green: "bg-[#22C55E]/15 text-[#86EFAC]",
+  slate: "bg-white/10 text-white/65",
+  blue: "bg-[#3B82F6]/15 text-[#93C5FD]",
 } as const;
 
 export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
@@ -216,10 +216,10 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
   }, [vps, query, statusFilter, sort]);
 
   const columns: { key: SortKey; label: string }[] = [
-    { key: "name", label: "Details" },
-    { key: "ip", label: "IP address" },
+    { key: "name", label: "Detail" },
+    { key: "ip", label: "Alamat IP" },
     { key: "status", label: "Status" },
-    { key: "expires", label: "Expiration date" },
+    { key: "expires", label: "Tanggal kedaluwarsa" },
   ];
 
   const statCards = [
@@ -260,7 +260,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
           <h1 className="text-[28px] font-semibold leading-tight tracking-tight">
             VPS
           </h1>
-          <p className="mt-1 text-sm text-[#6B6B7B]">
+          <p className="mt-1 text-sm text-white/55">
             Kelola server virtual, pantau status, dan pesan paket baru.
           </p>
         </div>
@@ -271,7 +271,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
               type="button"
               aria-expanded={agentOpen}
               onClick={() => setAgentOpen((open) => !open)}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-3.5 text-sm font-medium text-[#18181A] shadow-[0_1px_2px_rgba(16,24,40,0.06),0_0_0_1px_rgba(16,24,40,0.06)] transition hover:bg-[#FAFAFB]"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#171421] px-3.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.3)] transition hover:bg-white/[0.03]"
             >
               <span aria-hidden className="flex -space-x-1.5">
                 <span className="inline-flex size-5 items-center justify-center rounded-full bg-[#1D1B2E] text-[9px] font-bold text-white ring-2 ring-white">
@@ -281,24 +281,24 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                   V
                 </span>
               </span>
-              <span className="hidden sm:inline">Connect your coding agent</span>
-              <span className="sm:hidden">Coding agent</span>
-              <ChevronDown aria-hidden className="size-4 text-[#6B6B7B]" />
+              <span className="hidden sm:inline">Hubungkan agen coding</span>
+              <span className="sm:hidden">Agen coding</span>
+              <ChevronDown aria-hidden className="size-4 text-white/55" />
             </button>
             {agentOpen && (
-              <div className="absolute right-0 top-full z-30 mt-2 w-60 rounded-2xl border border-black/5 bg-white p-1.5 shadow-xl">
-                <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[#8A8A99]">
-                  Pilih tools
+              <div className="absolute right-0 top-full z-30 mt-2 w-60 rounded-2xl border border-white/10 bg-[#171421] p-1.5 shadow-xl">
+                <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-white/45">
+                  Pilih alat
                 </p>
                 {["Cursor", "VS Code", "CLI / SSH"].map((label) => (
                   <button
                     key={label}
                     type="button"
                     onClick={() => setAgentOpen(false)}
-                    className="flex min-h-10 w-full items-center justify-between rounded-xl px-3 text-left text-sm hover:bg-[#F5F5F6]"
+                    className="flex min-h-10 w-full items-center justify-between rounded-xl px-3 text-left text-sm hover:bg-white/[0.07]"
                   >
                     {label}
-                    <ChevronRight aria-hidden className="size-3.5 text-[#B0B0BC]" />
+                    <ChevronRight aria-hidden className="size-3.5 text-white/35" />
                   </button>
                 ))}
               </div>
@@ -314,7 +314,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
             className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#673DE6] px-4 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(103,61,230,0.7)] transition hover:bg-[#5B34CF]"
           >
             <Plus aria-hidden className="size-4" />
-            Get VPS
+            Pesan VPS
           </button>
         </div>
       </div>
@@ -323,10 +323,10 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
         {statCards.map((card) => (
           <div
             key={card.label}
-            className="rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-black/[0.04]"
+            className="rounded-2xl bg-[#171421] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.25)] ring-1 ring-white/10"
           >
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-[#6B6B7B]">{card.label}</p>
+              <p className="text-xs font-medium text-white/55">{card.label}</p>
               <span
                 className={`inline-flex size-9 items-center justify-center rounded-xl ${card.tone}`}
               >
@@ -336,16 +336,16 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
             <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
               {card.value}
             </p>
-            <p className="mt-0.5 text-xs text-[#8A8A99]">{card.hint}</p>
+            <p className="mt-0.5 text-xs text-white/45">{card.hint}</p>
           </div>
         ))}
       </div>
 
-      <section className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-black/[0.05]">
-        <div className="flex flex-col gap-3 border-b border-[#EDEDF0] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="rounded-3xl bg-[#171421] shadow-[0_1px_2px_rgba(0,0,0,0.25)] ring-1 ring-white/10">
+        <div className="flex flex-col gap-3 border-b border-white/10 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <h2 className="text-sm font-semibold">Daftar server</h2>
-            <span className="rounded-full bg-[#F5F5F6] px-2 py-0.5 text-[11px] font-medium text-[#6B6B7B]">
+            <span className="rounded-full bg-white/[0.07] px-2 py-0.5 text-[11px] font-medium text-white/55">
               {rows.length} dari {vps.length}
             </span>
           </div>
@@ -353,7 +353,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
             <div className="relative">
               <Search
                 aria-hidden
-                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8A8A99]"
+                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/45"
               />
               <input
                 type="search"
@@ -361,19 +361,19 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                 onChange={(event) => setQuery(event.target.value)}
                 aria-label="Cari VPS"
                 placeholder="Cari nama, IP, atau paket…"
-                className="h-10 w-full rounded-xl border border-[#E4E4E9] bg-[#FAFAFB] pl-9 pr-3 text-sm outline-none transition placeholder:text-[#9A9AA8] focus:border-[#673DE6] focus:bg-white sm:w-60"
+                className="h-10 w-full rounded-xl border border-white/15 bg-white/[0.03] pl-9 pr-3 text-sm outline-none transition placeholder:text-white/40 focus:border-[#8B5CF6] focus:bg-white/[0.04] sm:w-60"
               />
             </div>
             <div
               role="group"
               aria-label="Filter status"
-              className="inline-flex rounded-xl bg-[#F5F5F6] p-1"
+              className="inline-flex rounded-xl bg-white/[0.07] p-1"
             >
               {(
                 [
                   ["all", "Semua"],
-                  ["running", "Running"],
-                  ["stopped", "Stopped"],
+                  ["running", "Aktif"],
+                  ["stopped", "Berhenti"],
                 ] as const
               ).map(([value, label]) => (
                 <button
@@ -383,8 +383,8 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                   onClick={() => setStatusFilter(value)}
                   className={`inline-flex h-8 items-center rounded-lg px-3 text-xs font-medium transition ${
                     statusFilter === value
-                      ? "bg-white text-[#18181A] shadow-sm"
-                      : "text-[#6B6B7B] hover:text-[#18181A]"
+                      ? "bg-[#171421] text-white shadow-sm"
+                      : "text-white/55 hover:text-white"
                   }`}
                 >
                   {label}
@@ -394,25 +394,25 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
           </div>
         </div>
 
-        <div className="hidden grid-cols-[minmax(220px,1.7fr)_1.05fr_0.9fr_1fr_auto] items-center gap-4 px-4 py-3 text-xs font-medium text-[#6B6B7B] lg:grid">
+        <div className="hidden grid-cols-[minmax(220px,1.7fr)_1.05fr_0.9fr_1fr_auto] items-center gap-4 px-4 py-3 text-xs font-medium text-white/55 lg:grid">
           {columns.map((column) => (
             <button
               key={column.key}
               type="button"
               onClick={() => toggleSort(column.key)}
-              aria-label={`Sort by ${column.label}`}
-              className="flex w-fit items-center gap-1 rounded-md text-left transition hover:text-[#18181A]"
+              aria-label={`Urutkan berdasarkan ${column.label}`}
+              className="flex w-fit items-center gap-1 rounded-md text-left transition hover:text-white"
             >
               {column.label}
               <ArrowUpDown
                 aria-hidden
                 className={`size-3 ${
-                  sort?.key === column.key ? "text-[#673DE6]" : ""
+                  sort?.key === column.key ? "text-[#C2B4FF]" : ""
                 }`}
               />
             </button>
           ))}
-          <span className="sr-only">Actions</span>
+          <span className="sr-only">Aksi</span>
         </div>
 
         <ul id="vps-list">
@@ -422,16 +422,16 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
               <li
                 key={server.id}
                 id={`vps-${server.id}`}
-                className="border-t border-[#EDEDF0]"
+                className="border-t border-white/10"
               >
-                <div className="grid gap-3 px-4 py-4 transition hover:bg-[#FCFCFD] lg:grid-cols-[minmax(220px,1.7fr)_1.05fr_0.9fr_1fr_auto] lg:items-center lg:gap-4">
+                <div className="grid gap-3 px-4 py-4 transition hover:bg-white/[0.03] lg:grid-cols-[minmax(220px,1.7fr)_1.05fr_0.9fr_1fr_auto] lg:items-center lg:gap-4">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <button
                       type="button"
                       aria-expanded={isOpen}
-                      aria-label={`Details for ${server.name}`}
+                      aria-label={`Detail ${server.name}`}
                       onClick={() => setExpanded(isOpen ? null : server.id)}
-                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-[#6B6B7B] transition hover:bg-[#F5F5F6] hover:text-[#18181A]"
+                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-white/55 transition hover:bg-white/[0.07] hover:text-white"
                     >
                       <ChevronRight
                         aria-hidden
@@ -440,15 +440,15 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                         }`}
                       />
                     </button>
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F2EFFE] to-[#E9E3FF] text-[#673DE6]">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#673DE6]/30 to-[#8B5CF6]/15 text-[#C2B4FF]">
                       <Monitor aria-hidden className="size-5" />
                     </span>
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold">
                         {server.name}
                       </p>
-                      <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#6B6B7B]">
-                        <span className="rounded-md bg-[#F5F5F6] px-1.5 py-0.5 font-medium text-[#3F3F4E]">
+                      <p className="mt-0.5 flex items-center gap-1.5 text-xs text-white/55">
+                        <span className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-medium text-white/80">
                           {server.plan}
                         </span>
                         <span className="inline-flex items-center gap-1">
@@ -460,7 +460,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                   </div>
 
                   <div className="flex items-center gap-1.5 text-sm">
-                    <span className="text-[11px] font-medium uppercase tracking-wide text-[#8A8A99] lg:hidden">
+                    <span className="text-[11px] font-medium uppercase tracking-wide text-white/45 lg:hidden">
                       IP
                     </span>
                     <span className="font-mono text-[13px] tabular-nums">
@@ -469,8 +469,8 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                     <button
                       type="button"
                       onClick={() => copyIp(server)}
-                      aria-label={`Copy IP ${server.name}`}
-                      className="inline-flex size-8 items-center justify-center rounded-lg text-[#6B6B7B] transition hover:bg-[#F5F5F6] hover:text-[#18181A]"
+                      aria-label={`Salin IP ${server.name}`}
+                      className="inline-flex size-8 items-center justify-center rounded-lg text-white/55 transition hover:bg-white/[0.07] hover:text-white"
                     >
                       {copied === server.id ? (
                         <Check aria-hidden className="size-4 text-[#16A34A]" />
@@ -479,7 +479,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                       )}
                     </button>
                     <span className="sr-only" aria-live="polite">
-                      {copied === server.id ? "IP copied" : ""}
+                      {copied === server.id ? "IP disalin" : ""}
                     </span>
                   </div>
 
@@ -490,9 +490,9 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                   <div className="flex items-center gap-2 text-sm">
                     <CalendarDays
                       aria-hidden
-                      className="size-4 text-[#8A8A99]"
+                      className="size-4 text-white/45"
                     />
-                    <span className="tabular-nums text-[#3F3F4E]">
+                    <span className="tabular-nums text-white/80">
                       {server.expires}
                     </span>
                   </div>
@@ -500,9 +500,9 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                   <div className="flex items-center gap-2 lg:justify-end">
                     <a
                       href={`/vps/${server.id}/overview`}
-                      className="inline-flex h-9 items-center rounded-xl bg-[#F4F0FF] px-3.5 text-sm font-semibold text-[#5B34CF] transition hover:bg-[#EAE2FF]"
+                      className="inline-flex h-9 items-center rounded-xl bg-[#673DE6]/20 px-3.5 text-sm font-semibold text-[#C2B4FF] transition hover:bg-[#673DE6]/30"
                     >
-                      Manage
+                      Kelola
                     </a>
                     <div className="relative" ref={menuOpen === server.id ? menuRef : undefined}>
                       <button
@@ -512,22 +512,22 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                         onClick={() =>
                           setMenuOpen(menuOpen === server.id ? null : server.id)
                         }
-                        className="inline-flex size-9 items-center justify-center rounded-xl text-[#3F3F4E] transition hover:bg-[#F5F5F6]"
+                        className="inline-flex size-9 items-center justify-center rounded-xl text-white/80 transition hover:bg-white/[0.07]"
                       >
                         <EllipsisVertical aria-hidden className="size-4" />
                       </button>
                       {menuOpen === server.id && (
-                        <div className="absolute right-0 top-full z-30 mt-1 w-44 rounded-2xl border border-black/5 bg-white p-1.5 shadow-xl">
+                        <div className="absolute right-0 top-full z-30 mt-1 w-44 rounded-2xl border border-white/10 bg-[#171421] p-1.5 shadow-xl">
                           <button
                             type="button"
                             onClick={() => {
                               onRestart(server.id);
                               setMenuOpen(null);
                             }}
-                            className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 text-left text-sm hover:bg-[#F5F5F6]"
+                            className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 text-left text-sm hover:bg-white/[0.07]"
                           >
-                            <RotateCw aria-hidden className="size-3.5 text-[#6B6B7B]" />
-                            Restart
+                            <RotateCw aria-hidden className="size-3.5 text-white/55" />
+                            Mulai ulang
                           </button>
                           {server.status === "stopped" ? (
                             <button
@@ -536,10 +536,10 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                                 onStatus(server.id, "running");
                                 setMenuOpen(null);
                               }}
-                              className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 text-left text-sm hover:bg-[#F5F5F6]"
+                              className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 text-left text-sm hover:bg-white/[0.07]"
                             >
-                              <Play aria-hidden className="size-3.5 text-[#15803D]" />
-                              Start
+                              <Play aria-hidden className="size-3.5 text-[#4ADE80]" />
+                              Mulai
                             </button>
                           ) : (
                             <button
@@ -548,10 +548,10 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                                 onStatus(server.id, "stopped");
                                 setMenuOpen(null);
                               }}
-                              className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 text-left text-sm hover:bg-[#F5F5F6]"
+                              className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 text-left text-sm hover:bg-white/[0.07]"
                             >
-                              <Square aria-hidden className="size-3.5 text-[#92400E]" />
-                              Stop
+                              <Square aria-hidden className="size-3.5 text-[#FBBF24]" />
+                              Hentikan
                             </button>
                           )}
                           <button
@@ -560,10 +560,10 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                               setExpanded(server.id);
                               setMenuOpen(null);
                             }}
-                            className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 text-left text-sm hover:bg-[#F5F5F6]"
+                            className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 text-left text-sm hover:bg-white/[0.07]"
                           >
-                            <ChevronRight aria-hidden className="size-3.5 text-[#6B6B7B]" />
-                            View details
+                            <ChevronRight aria-hidden className="size-3.5 text-white/55" />
+                            Lihat detail
                           </button>
                         </div>
                       )}
@@ -572,49 +572,49 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                 </div>
 
                 {isOpen && (
-                  <div className="border-t border-[#EDEDF0] bg-[#FAFAFC] px-4 py-4 text-sm">
+                  <div className="border-t border-white/10 bg-white/[0.03] px-4 py-4 text-sm">
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                       <div className="flex items-start gap-2.5">
-                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#673DE6] ring-1 ring-black/5">
+                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#171421] text-[#C2B4FF] ring-1 ring-white/10">
                           <MapPin aria-hidden className="size-4" />
                         </span>
                         <div>
-                          <p className="text-[11px] font-medium uppercase tracking-wide text-[#8A8A99]">
-                            Location
+                          <p className="text-[11px] font-medium uppercase tracking-wide text-white/45">
+                            Lokasi
                           </p>
                           <p className="mt-0.5 font-medium">{server.region}</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-2.5">
-                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#673DE6] ring-1 ring-black/5">
+                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#171421] text-[#C2B4FF] ring-1 ring-white/10">
                           <Cpu aria-hidden className="size-4" />
                         </span>
                         <div>
-                          <p className="text-[11px] font-medium uppercase tracking-wide text-[#8A8A99]">
-                            Specifications
+                          <p className="text-[11px] font-medium uppercase tracking-wide text-white/45">
+                            Spesifikasi
                           </p>
                           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] font-medium">
                             <span>{server.cpu}</span>
-                            <span className="text-[#C4C4CF]">·</span>
+                            <span className="text-white/25">·</span>
                             <span className="inline-flex items-center gap-1">
-                              <MemoryStick aria-hidden className="size-3 text-[#8A8A99]" />
+                              <MemoryStick aria-hidden className="size-3 text-white/45" />
                               {server.ram}
                             </span>
-                            <span className="text-[#C4C4CF]">·</span>
+                            <span className="text-white/25">·</span>
                             <span className="inline-flex items-center gap-1">
-                              <HardDrive aria-hidden className="size-3 text-[#8A8A99]" />
+                              <HardDrive aria-hidden className="size-3 text-white/45" />
                               {server.disk}
                             </span>
                           </p>
                         </div>
                       </div>
                       <div className="flex items-start gap-2.5">
-                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#673DE6] ring-1 ring-black/5">
+                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#171421] text-[#C2B4FF] ring-1 ring-white/10">
                           <CalendarDays aria-hidden className="size-4" />
                         </span>
                         <div>
-                          <p className="text-[11px] font-medium uppercase tracking-wide text-[#8A8A99]">
-                            Expiration date
+                          <p className="text-[11px] font-medium uppercase tracking-wide text-white/45">
+                            Tanggal kedaluwarsa
                           </p>
                           <p className="mt-0.5 font-medium tabular-nums">
                             {server.expires}
@@ -625,34 +625,34 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                         {server.status === "running" ? (
                           <button
                             type="button"
-                            aria-label={`Stop ${server.name}`}
+                            aria-label={`Hentikan ${server.name}`}
                             onClick={() => onStatus(server.id, "stopped")}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3 text-sm font-medium text-[#92400E] shadow-[0_1px_2px_rgba(16,24,40,0.05)] ring-1 ring-[#F4D9A6] transition hover:bg-[#FFFBEB]"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#171421] px-3 text-sm font-medium text-[#FBBF24] shadow-[0_1px_2px_rgba(0,0,0,0.25)] ring-1 ring-[#F59E0B]/30 transition hover:bg-[#3A2A0B]"
                           >
                             <Square aria-hidden className="size-3.5" />
-                            Stop
+                            Hentikan
                           </button>
                         ) : (
                           <button
                             type="button"
-                            aria-label={`Start ${server.name}`}
+                            aria-label={`Mulai ${server.name}`}
                             disabled={server.status === "restarting"}
                             onClick={() => onStatus(server.id, "running")}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3 text-sm font-medium text-[#15803D] shadow-[0_1px_2px_rgba(16,24,40,0.05)] ring-1 ring-[#B7E4C7] transition hover:bg-[#F0FDF4] disabled:opacity-50"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#171421] px-3 text-sm font-medium text-[#4ADE80] shadow-[0_1px_2px_rgba(0,0,0,0.25)] ring-1 ring-[#22C55E]/30 transition hover:bg-[#123822] disabled:opacity-50"
                           >
                             <Play aria-hidden className="size-3.5" />
-                            Start
+                            Mulai
                           </button>
                         )}
                         <button
                           type="button"
-                          aria-label={`Restart ${server.name}`}
+                          aria-label={`Mulai ulang ${server.name}`}
                           disabled={server.status === "restarting"}
                           onClick={() => onRestart(server.id)}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3 text-sm font-medium shadow-[0_1px_2px_rgba(16,24,40,0.05)] ring-1 ring-black/[0.08] transition hover:bg-[#F5F5F6] disabled:opacity-50"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#171421] px-3 text-sm font-medium shadow-[0_1px_2px_rgba(0,0,0,0.25)] ring-1 ring-white/15 transition hover:bg-white/[0.07] disabled:opacity-50"
                         >
                           <RotateCw aria-hidden className="size-3.5" />
-                          Restart
+                          Mulai ulang
                         </button>
                       </div>
                     </div>
@@ -665,11 +665,11 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
 
         {vps.length === 0 && (
           <div className="flex flex-col items-center px-6 py-12 text-center">
-            <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-[#F2EFFE] text-[#673DE6]">
+            <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-[#673DE6]/20 text-[#C2B4FF]">
               <Server aria-hidden className="size-6" />
             </span>
             <p className="mt-4 font-semibold">Belum ada VPS.</p>
-            <p className="mt-1 max-w-sm text-sm text-[#6B6B7B]">
+            <p className="mt-1 max-w-sm text-sm text-white/55">
               Pesan paket pertama Anda untuk mulai mengelola server di panel ini.
             </p>
             <button
@@ -687,11 +687,11 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
         )}
 
         {vps.length > 0 && rows.length === 0 && (
-          <div className="border-t border-[#EDEDF0] px-6 py-10 text-center">
+          <div className="border-t border-white/10 px-6 py-10 text-center">
             <p className="text-sm font-medium">
               Tidak ada VPS yang cocok dengan filter.
             </p>
-            <p className="mt-1 text-xs text-[#6B6B7B]">
+            <p className="mt-1 text-xs text-white/55">
               Coba kata kunci lain atau reset filter status.
             </p>
             <button
@@ -700,9 +700,9 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                 setQuery("");
                 setStatusFilter("all");
               }}
-              className="mt-3 inline-flex h-9 items-center rounded-xl bg-[#F5F5F6] px-3.5 text-sm font-medium transition hover:bg-[#EDEDF0]"
+              className="mt-3 inline-flex h-9 items-center rounded-xl bg-white/[0.07] px-3.5 text-sm font-medium transition hover:bg-white/[0.1]"
             >
-              Reset filter
+              Atur ulang filter
             </button>
           </div>
         )}
@@ -712,7 +712,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4">
           <button
             type="button"
-            aria-label="Close dialog"
+            aria-label="Tutup dialog"
             onClick={closeDialog}
             className="absolute inset-0 cursor-default bg-[#110C29]/50 backdrop-blur-[2px]"
           />
@@ -720,11 +720,11 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="buat-vps-judul"
-            className="relative my-auto w-full max-w-lg rounded-3xl bg-white p-6 text-[#18181A] shadow-2xl"
+            className="relative my-auto w-full max-w-lg rounded-3xl border border-white/10 bg-[#171421] p-6 text-white shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F2EFFE] text-[#673DE6]">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#673DE6]/20 text-[#C2B4FF]">
                   <Server aria-hidden className="size-5" />
                 </span>
                 <div>
@@ -732,25 +732,25 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                     id="buat-vps-judul"
                     className="text-lg font-semibold tracking-tight"
                   >
-                    Create VPS
+                    Buat VPS
                   </h2>
-                  <p className="mt-0.5 text-sm text-[#6B6B7B]">
+                  <p className="mt-0.5 text-sm text-white/55">
                     Pilih paket, lokasi, dan nama server. Bayar lewat QRIS.
                   </p>
                 </div>
               </div>
               <button
                 type="button"
-                aria-label="Close"
+                aria-label="Tutup"
                 onClick={closeDialog}
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl text-[#6B6B7B] transition hover:bg-[#F5F5F6] hover:text-[#18181A]"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl text-white/55 transition hover:bg-white/[0.07] hover:text-white"
               >
                 <X aria-hidden className="size-4" />
               </button>
             </div>
 
             <ol className="mt-5 flex items-center gap-2 text-xs font-medium">
-              {["Plan", "Location", "Name"].map((title, index) => {
+              {["Paket", "Lokasi", "Nama"].map((title, index) => {
                 const done = step > index;
                 const current = step === index;
                 return (
@@ -761,8 +761,8 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                         current
                           ? "bg-[#673DE6] text-white"
                           : done
-                            ? "bg-[#F2EFFE] text-[#5B34CF]"
-                            : "bg-[#F5F5F6] text-[#6B6B7B]"
+                            ? "bg-[#673DE6]/20 text-[#C2B4FF]"
+                            : "bg-white/[0.07] text-white/55"
                       }`}
                     >
                       {done ? (
@@ -790,8 +790,8 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                         onClick={() => setPlanId(plan.id)}
                         className={`flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left text-sm transition ${
                           active
-                            ? "border-[#673DE6] bg-[#FAF8FF] ring-2 ring-[#673DE6]/15"
-                            : "border-[#E4E4E9] hover:bg-[#FAFAFB]"
+                            ? "border-[#8B5CF6] bg-[#673DE6]/15 ring-2 ring-[#8B5CF6]/15"
+                            : "border-white/15 hover:bg-white/[0.03]"
                         }`}
                       >
                         <span className="flex items-center gap-3">
@@ -799,8 +799,8 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                             aria-hidden
                             className={`inline-flex size-5 items-center justify-center rounded-full border ${
                               active
-                                ? "border-[#673DE6] bg-[#673DE6] text-white"
-                                : "border-[#C9C9D3]"
+                                ? "border-[#8B5CF6] bg-[#673DE6] text-white"
+                                : "border-white/30"
                             }`}
                           >
                             {active && <Check className="size-3" />}
@@ -809,7 +809,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                             <span className="block font-semibold">
                               {plan.label}
                             </span>
-                            <span className="mt-0.5 block text-xs text-[#6B6B7B]">
+                            <span className="mt-0.5 block text-xs text-white/55">
                               {plan.cpu} · {plan.ram} · {plan.disk}
                             </span>
                           </span>
@@ -818,7 +818,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                           <span className="block text-sm font-semibold tabular-nums">
                             {rupiah(plan.price)}
                           </span>
-                          <span className="text-[11px] text-[#8A8A99]">
+                          <span className="text-[11px] text-white/45">
                             /bulan
                           </span>
                         </span>
@@ -840,14 +840,14 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                         onClick={() => setRegion(item)}
                         className={`flex min-h-14 items-center gap-2 rounded-2xl border px-3.5 py-3 text-left text-sm transition ${
                           active
-                            ? "border-[#673DE6] bg-[#FAF8FF] font-semibold text-[#3B1FA8] ring-2 ring-[#673DE6]/15"
-                            : "border-[#E4E4E9] hover:bg-[#FAFAFB]"
+                            ? "border-[#8B5CF6] bg-[#673DE6]/15 font-semibold text-[#C2B4FF] ring-2 ring-[#8B5CF6]/15"
+                            : "border-white/15 hover:bg-white/[0.03]"
                         }`}
                       >
                         <MapPin
                           aria-hidden
                           className={`size-4 shrink-0 ${
-                            active ? "text-[#673DE6]" : "text-[#8A8A99]"
+                            active ? "text-[#C2B4FF]" : "text-white/45"
                           }`}
                         />
                         {item}
@@ -864,7 +864,7 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                       htmlFor="server-name"
                       className="block text-sm font-medium"
                     >
-                      Server name
+                      Nama server
                     </label>
                     <input
                       id="server-name"
@@ -875,26 +875,26 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                       pattern="[a-zA-Z0-9-]{3,40}"
                       title="Huruf, angka, strip (3–40 karakter)"
                       placeholder="srv-jakarta-02"
-                      className="mt-1.5 h-11 w-full rounded-xl border border-[#DEDEE3] bg-white px-3 text-sm font-normal outline-none transition focus:border-[#673DE6] focus:ring-4 focus:ring-[#673DE6]/10"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#171421] px-3 text-sm font-normal outline-none transition focus:border-[#8B5CF6] focus:ring-4 focus:ring-[#8B5CF6]/10"
                     />
-                    <span className="mt-1.5 block text-xs text-[#6B6B7B]">
+                    <span className="mt-1.5 block text-xs text-white/55">
                       Huruf, angka, atau strip (3–40 karakter).
                     </span>
                   </div>
-                  <dl className="space-y-2 rounded-2xl bg-[#FAFAFB] p-4 text-sm ring-1 ring-black/[0.04]">
+                  <dl className="space-y-2 rounded-2xl bg-white/[0.03] p-4 text-sm ring-1 ring-white/10">
                     <div className="flex items-center justify-between gap-3">
-                      <dt className="text-[#6B6B7B]">Paket</dt>
+                      <dt className="text-white/55">Paket</dt>
                       <dd className="font-medium">
                         {selectedPlan.label} · {selectedPlan.cpu} ·{" "}
                         {selectedPlan.ram} · {selectedPlan.disk}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <dt className="text-[#6B6B7B]">Lokasi</dt>
+                      <dt className="text-white/55">Lokasi</dt>
                       <dd className="font-medium">{region}</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-3 border-t border-[#EDEDF0] pt-2">
-                      <dt className="text-[#6B6B7B]">Total / bulan</dt>
+                    <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-2">
+                      <dt className="text-white/55">Total / bulan</dt>
                       <dd className="font-semibold tabular-nums">
                         {rupiah(selectedPlan.price)}
                       </dd>
@@ -908,16 +908,16 @@ export function VpsList({ vps, onStatus, onRestart, onCreate }: Props) {
                   <button
                     type="button"
                     onClick={() => setStep(step - 1)}
-                    className="inline-flex h-10 items-center rounded-xl px-4 text-sm font-medium ring-1 ring-black/[0.1] transition hover:bg-[#F5F5F6]"
+                    className="inline-flex h-10 items-center rounded-xl px-4 text-sm font-medium ring-1 ring-white/15 transition hover:bg-white/[0.07]"
                   >
-                    Back
+                    Kembali
                   </button>
                 )}
                 <button
                   type="submit"
                   className="inline-flex h-10 items-center rounded-xl bg-[#673DE6] px-4 text-sm font-semibold text-white transition hover:bg-[#5B34CF]"
                 >
-                  {step < 2 ? "Continue" : "Lanjut bayar"}
+                  {step < 2 ? "Lanjut" : "Lanjut bayar"}
                 </button>
               </div>
             </form>

@@ -8,15 +8,15 @@ import { rupiah } from "./data";
 const statusStyles: Record<Order["status"], { label: string; pill: string }> = {
   pending: {
     label: "Menunggu bayar",
-    pill: "bg-[#FFFAEB] text-[#B54708]",
+    pill: "bg-[#F59E0B]/15 text-[#FCD34D]",
   },
   review: {
     label: "Menunggu verifikasi",
-    pill: "bg-[#EFF8FF] text-[#175CD3]",
+    pill: "bg-[#3B82F6]/15 text-[#93C5FD]",
   },
   paid: {
     label: "Lunas",
-    pill: "bg-[#ECFDF3] text-[#067647]",
+    pill: "bg-[#22C55E]/15 text-[#86EFAC]",
   },
 };
 
@@ -55,21 +55,21 @@ export function OrdersList({ onPaid }: { onPaid: () => void }) {
   return (
     <section
       aria-label="Order pembayaran"
-      className="mb-5 rounded-3xl bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-black/[0.05] sm:p-5"
+      className="mb-5 rounded-3xl border border-white/10 bg-[#171421] p-4 sm:p-5"
     >
       <div className="flex items-center gap-2.5">
-        <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F2EFFE] text-[#673DE6]">
+        <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#673DE6]/20 text-[#C2B4FF]">
           <ReceiptText aria-hidden className="size-4" />
         </span>
         <div>
           <h2 className="text-sm font-semibold">Order pembayaran</h2>
-          <p className="text-xs text-[#6B6B7B]">
+          <p className="text-xs text-white/55">
             {orders.length} order · selesaikan pembayaran untuk mengaktifkan VPS
           </p>
         </div>
       </div>
 
-      <ul className="mt-3 divide-y divide-[#EDEDF0]">
+      <ul className="mt-3 divide-y divide-white/10">
         {orders.map((order) => {
           const status = statusStyles[order.status];
           return (
@@ -77,15 +77,15 @@ export function OrdersList({ onPaid }: { onPaid: () => void }) {
               key={order.id}
               className="flex flex-wrap items-center gap-3 py-3 text-sm"
             >
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F6] text-[#6B6B7B]">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-white/60">
                 <CreditCard aria-hidden className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">
                   {order.name} · {order.plan}
                 </p>
-                <p className="mt-0.5 text-xs text-[#6B6B7B]">
-                  <span className="font-medium text-[#3F3F4E]">
+                <p className="mt-0.5 text-xs text-white/55">
+                  <span className="font-medium text-white/80">
                     {rupiah(order.amount)}
                   </span>{" "}
                   · {order.region} ·{" "}
@@ -98,7 +98,7 @@ export function OrdersList({ onPaid }: { onPaid: () => void }) {
               </div>
               <a
                 href={`/bayar/${order.id}`}
-                className="inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-semibold text-[#5B34CF] ring-1 ring-black/[0.08] transition hover:bg-[#FAF8FF]"
+                className="inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-semibold text-[#C2B4FF] ring-1 ring-white/15 transition hover:bg-white/[0.06]"
               >
                 Lihat
               </a>

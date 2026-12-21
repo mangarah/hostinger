@@ -68,27 +68,27 @@ const railItems = [
 ];
 
 const subnav = [
-  { label: "Overview", icon: LayoutGrid },
-  { label: "Docker Manager", icon: Boxes },
-  { label: "Settings", icon: Settings },
-  { label: "OS & Panel", icon: Monitor },
-  { label: "Backups & Monitoring", icon: Archive },
-  { label: "Security", icon: Shield },
-  { label: "API", icon: Code },
-  { label: "DNS Manager", icon: Globe },
-  { label: "Tutorials", icon: BookOpen },
+  { key: "Overview", label: "Ikhtisar", icon: LayoutGrid },
+  { key: "Docker Manager", label: "Manajer Docker", icon: Boxes },
+  { key: "Settings", label: "Pengaturan", icon: Settings },
+  { key: "OS & Panel", label: "OS & Panel", icon: Monitor },
+  { key: "Backups & Monitoring", label: "Backup & Monitoring", icon: Archive },
+  { key: "Security", label: "Keamanan", icon: Shield },
+  { key: "API", label: "API", icon: Code },
+  { key: "DNS Manager", label: "Manajer DNS", icon: Globe },
+  { key: "Tutorials", label: "Tutorial", icon: BookOpen },
 ];
 
 const metrics = [
-  { label: "CPU usage", value: "7", unit: "%", sub: "Last 24 hours", pct: 7 },
-  { label: "Memory usage", value: "38", unit: "%", sub: "Last 24 hours", pct: 38 },
-  { label: "Disk usage", value: "19", unit: "/ 100 GB", sub: "Current usage", pct: 19 },
-  { label: "Bandwidth", value: "10", unit: "GB / 8 TB", sub: "This month", pct: 4 },
+  { label: "Penggunaan CPU", value: "7", unit: "%", sub: "24 jam terakhir", pct: 7 },
+  { label: "Penggunaan memori", value: "38", unit: "%", sub: "24 jam terakhir", pct: 38 },
+  { label: "Penggunaan disk", value: "19", unit: "/ 100 GB", sub: "Pemakaian saat ini", pct: 19 },
+  { label: "Bandwidth", value: "10", unit: "GB / 8 TB", sub: "Bulan ini", pct: 4 },
 ];
 
 const apps = [
-  { name: "apsistore", detail: "3 containers", action: "Manage" },
-  { name: "backend", detail: "1 container", action: "App terminal" },
+  { name: "apsistore", detail: "3 kontainer", action: "Kelola" },
+  { name: "backend", detail: "1 kontainer", action: "Terminal aplikasi" },
 ];
 
 function StatusBadge({ status }: { status: VpsStatus }) {
@@ -98,9 +98,9 @@ function StatusBadge({ status }: { status: VpsStatus }) {
     restarting: "bg-[#3A2A0B] text-[#FBBF24]",
   };
   const labels: Record<VpsStatus, string> = {
-    running: "Running",
-    stopped: "Stopped",
-    restarting: "Restarting…",
+    running: "Berjalan",
+    stopped: "Berhenti",
+    restarting: "Memulai ulang…",
   };
 
   return (
@@ -199,12 +199,12 @@ export function VpsOverview({ id }: { id: string }) {
     const result = await apiRebootHost();
     setRebooting(false);
     if (!result?.scheduled) {
-      showToast("Gagal menjadwalkan reboot. Coba lagi.");
+      showToast("Gagal menjadwalkan mulai ulang. Coba lagi.");
       return;
     }
     setRebootOpen(false);
     setStatus("restarting");
-    showToast("Reboot dijadwalkan. Server akan kembali dalam ±1 menit.");
+    showToast("Mulai ulang dijadwalkan. Server akan kembali dalam ±1 menit.");
   }
 
   async function copyText(value: string, key: string) {
@@ -235,31 +235,31 @@ export function VpsOverview({ id }: { id: string }) {
       : 0;
     displayMetrics = [
       {
-        label: "CPU usage",
+        label: "Penggunaan CPU",
         value: String(cpuPct),
         unit: "%",
         sub: `${live.cpuCores ?? "-"} vCPU · real-time`,
         pct: Math.min(100, Math.max(0, cpuPct)),
       },
       {
-        label: "Memory usage",
+        label: "Penggunaan memori",
         value: String(memPct),
         unit: "%",
         sub: `${(memUsed / 1024).toFixed(1)} / ${(memTotal / 1024).toFixed(1)} GB`,
         pct: Math.min(100, Math.max(0, memPct)),
       },
       {
-        label: "Disk usage",
+        label: "Penggunaan disk",
         value: String(diskPct),
         unit: `/ ${live.diskTotalGB ?? 0} GB`,
         sub: `${live.diskUsedGB ?? 0} GB terpakai`,
         pct: Math.min(100, Math.max(0, diskPct)),
       },
       {
-        label: "Uptime",
+        label: "Waktu aktif",
         value: formatUptime(live.uptimeSeconds ?? 0),
         unit: "",
-        sub: `Load ${(live.load1 ?? 0).toFixed(2)} · ${live.kernel ?? "Linux"}`,
+        sub: `Beban ${(live.load1 ?? 0).toFixed(2)} · ${live.kernel ?? "Linux"}`,
         pct: loadPct,
       },
     ];
@@ -276,7 +276,7 @@ export function VpsOverview({ id }: { id: string }) {
         >
           <a
             href="/vps"
-            aria-label="Ask Agent"
+            aria-label="Tanya AI"
             className="mb-2 inline-flex size-8 items-center justify-center rounded-full bg-[#673DE6] text-white"
           >
             <Sparkles aria-hidden className="size-4" />
@@ -309,13 +309,13 @@ export function VpsOverview({ id }: { id: string }) {
         >
           {subnav.map((item) => (
             <button
-              key={item.label}
+              key={item.key}
               type="button"
-              onClick={() => selectSection(item.label)}
-              aria-current={section === item.label ? "page" : undefined}
+              onClick={() => selectSection(item.key)}
+              aria-current={section === item.key ? "page" : undefined}
               className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm ${
-                section === item.label
-                  ? "bg-[#241F35] font-medium text-white"
+                section === item.key
+                  ? "bg-[#673DE6]/20 font-medium text-white ring-1 ring-[#8B5CF6]/40"
                   : "text-white/70 hover:bg-white/5 hover:text-white"
               }`}
             >
@@ -330,7 +330,7 @@ export function VpsOverview({ id }: { id: string }) {
           <div className="fixed inset-0 z-50 lg:hidden">
             <button
               type="button"
-              aria-label="Close menu"
+              aria-label="Tutup menu"
               onClick={() => setDrawer(false)}
               className="absolute inset-0 cursor-default bg-black/50"
             />
@@ -339,16 +339,16 @@ export function VpsOverview({ id }: { id: string }) {
                 href="/vps"
                 className="mb-3 flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm text-white/70 hover:bg-white/5"
               >
-                ← VPS list
+                ← Daftar VPS
               </a>
               {subnav.map((item) => (
                 <button
-                  key={item.label}
+                  key={item.key}
                   type="button"
-                  onClick={() => selectSection(item.label)}
+                  onClick={() => selectSection(item.key)}
                   className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm ${
-                    section === item.label
-                      ? "bg-[#241F35] font-medium text-white"
+                    section === item.key
+                      ? "bg-[#673DE6]/20 font-medium text-white ring-1 ring-[#8B5CF6]/40"
                       : "text-white/70 hover:bg-white/5"
                   }`}
                 >
@@ -371,22 +371,24 @@ export function VpsOverview({ id }: { id: string }) {
             </a>
 
             {section !== "Overview" && (
-              <h1 className="mb-5 text-2xl font-normal">{section}</h1>
+              <h1 className="mb-5 text-2xl font-normal">
+                {subnav.find((item) => item.key === section)?.label ?? section}
+              </h1>
             )}
 
             {section === "Overview" ? (
               <>
-                <h1 className="text-2xl font-normal">Overview</h1>
+                <h1 className="text-2xl font-normal">Ikhtisar</h1>
 
                 <section className="mt-7">
                   <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-lg font-semibold">My applications</h2>
+                    <h2 className="text-lg font-semibold">Aplikasi saya</h2>
                     <button
                       type="button"
                       onClick={() => showToast("Menampilkan semua aplikasi.")}
                       className="inline-flex items-center gap-1 text-sm text-[#C2B4FF] hover:text-white"
                     >
-                      See all
+                      Lihat semua
                       <ChevronRight aria-hidden className="size-4" />
                     </button>
                   </div>
@@ -406,7 +408,7 @@ export function VpsOverview({ id }: { id: string }) {
                             <p className="mt-0.5 flex items-center gap-2 text-xs text-white/60">
                               {app.detail}
                               <span className="rounded-md bg-[#0F2A1B] px-1.5 py-0.5 text-[#4ADE80]">
-                                Running
+                                Berjalan
                               </span>
                             </p>
                           </div>
@@ -464,7 +466,7 @@ export function VpsOverview({ id }: { id: string }) {
                         className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-[#221E30] px-3 text-sm hover:bg-[#2A2540]"
                       >
                         <RotateCw aria-hidden className="size-3.5" />
-                        Reboot
+                        Mulai ulang
                         <ChevronDown aria-hidden className="size-3.5 text-white/50" />
                       </button>
                       <button
@@ -472,7 +474,7 @@ export function VpsOverview({ id }: { id: string }) {
                         onClick={() => setConsoleOpen(true)}
                         className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#8B5CF6] px-3 text-sm text-[#C2B4FF] hover:bg-[#241F35]"
                       >
-                        Web console
+                        Konsol web
                         <ExternalLink aria-hidden className="size-3.5" />
                       </button>
                     </div>
@@ -505,7 +507,7 @@ export function VpsOverview({ id }: { id: string }) {
                   <div className="grid gap-x-10 border-t border-white/10 px-4 py-1 sm:grid-cols-2">
                     <div>
                       <div className="flex items-center justify-between gap-3 border-b border-white/5 py-3 text-sm">
-                        <span className="text-white/60">Server location</span>
+                        <span className="text-white/60">Lokasi server</span>
                         <span className="flex items-center gap-2">
                           <MapPin aria-hidden className="size-3.5 text-white/40" />
                           {vps.region}
@@ -514,7 +516,7 @@ export function VpsOverview({ id }: { id: string }) {
                             onClick={() => showToast("Lokasi server berhasil diubah.")}
                             className="text-[#C2B4FF] hover:text-white"
                           >
-                            Change
+                            Ubah
                           </button>
                         </span>
                       </div>
@@ -524,7 +526,7 @@ export function VpsOverview({ id }: { id: string }) {
                           <span className="tabular-nums">{vps.ip}</span>
                           <button
                             type="button"
-                            aria-label="Copy IP"
+                            aria-label="Salin IP"
                             onClick={() => copyText(vps.ip, "ip")}
                             className="text-white/50 hover:text-white"
                           >
@@ -537,12 +539,12 @@ export function VpsOverview({ id }: { id: string }) {
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-3 border-b border-white/5 py-3 text-sm">
-                        <span className="text-white/60">SSH username</span>
+                        <span className="text-white/60">Nama pengguna SSH</span>
                         <span className="flex items-center gap-2">
                           root
                           <button
                             type="button"
-                            aria-label="Copy SSH username"
+                            aria-label="Salin nama pengguna SSH"
                             onClick={() => copyText("root", "ssh")}
                             className="text-white/50 hover:text-white"
                           >
@@ -555,20 +557,20 @@ export function VpsOverview({ id }: { id: string }) {
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                        <span className="text-white/60">Root password</span>
+                        <span className="text-white/60">Password root</span>
                         <button
                           type="button"
                           onClick={() => showToast("Permintaan ubah password dikirim.")}
                           className="text-[#C2B4FF] hover:text-white"
                         >
-                          Change
+                          Ubah
                         </button>
                       </div>
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between gap-3 border-b border-white/5 py-3 text-sm">
-                        <span className="text-white/60">Current plan</span>
+                        <span className="text-white/60">Paket saat ini</span>
                         <span className="flex items-center gap-2">
                           {vps.plan}
                           <button
@@ -576,7 +578,7 @@ export function VpsOverview({ id }: { id: string }) {
                             onClick={() => showToast("Permintaan upgrade paket dikirim.")}
                             className="text-[#C2B4FF] hover:text-white"
                           >
-                            Upgrade
+                            Tingkatkan
                           </button>
                         </span>
                       </div>
@@ -594,14 +596,14 @@ export function VpsOverview({ id }: { id: string }) {
                       ) : null}
                       {vps.orderId ? (
                         <div className="flex items-center justify-between gap-3 border-b border-white/5 py-3 text-sm">
-                          <span className="text-white/60">Order</span>
+                          <span className="text-white/60">Pesanan</span>
                           <span className="font-mono text-xs text-white/80">
                             {vps.orderId}
                           </span>
                         </div>
                       ) : null}
                       <div className="flex items-center justify-between gap-3 border-b border-white/5 py-3 text-sm">
-                        <span className="text-white/60">Expiration date</span>
+                        <span className="text-white/60">Tanggal kedaluwarsa</span>
                         <span className="flex items-center gap-2 tabular-nums">
                           {vps.expires}
                           <button
@@ -609,24 +611,24 @@ export function VpsOverview({ id }: { id: string }) {
                             onClick={() => showToast("Perpanjangan server diproses.")}
                             className="text-[#C2B4FF] hover:text-white"
                           >
-                            Renew
+                            Perpanjang
                           </button>
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-3 border-b border-white/5 py-3 text-sm">
-                        <span className="text-white/60">Auto-renewal</span>
-                        <span>On</span>
+                        <span className="text-white/60">Perpanjangan otomatis</span>
+                        <span>Aktif</span>
                       </div>
                       <div className="flex items-center justify-between gap-3 py-3 text-sm">
-                        <span className="text-white/60">Current backup schedule</span>
+                        <span className="text-white/60">Jadwal backup</span>
                         <span className="flex items-center gap-2">
-                          Weekly
+                          Mingguan
                           <button
                             type="button"
                             onClick={() => showToast("Jadwal backup diperbarui.")}
                             className="text-[#C2B4FF] hover:text-white"
                           >
-                            Change
+                            Ubah
                           </button>
                         </span>
                       </div>
@@ -641,28 +643,28 @@ export function VpsOverview({ id }: { id: string }) {
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold">
-                        Upgrade to automated daily backups
+                        Tingkatkan ke backup harian otomatis
                       </p>
                       <p className="mt-0.5 text-xs text-white/60">
-                        Protect your data every day with automatic backups and quick
-                        recovery.
+                        Lindungi data Anda setiap hari dengan backup otomatis dan
+                        pemulihan cepat.
                       </p>
                     </div>
                     <div className="ml-auto flex items-center gap-3">
                       <p className="text-sm">
                         Rp104.900
-                        <span className="text-xs text-white/50">/mo</span>
+                        <span className="text-xs text-white/50">/bln</span>
                       </p>
                       <button
                         type="button"
                         onClick={() => showToast("Upgrade backup diproses.")}
                         className="inline-flex h-8 items-center rounded-lg bg-white px-4 text-sm font-semibold text-[#18181A] hover:bg-white/90"
                       >
-                        Upgrade
+                        Tingkatkan
                       </button>
                       <button
                         type="button"
-                        aria-label="Dismiss upgrade"
+                        aria-label="Tutup promo upgrade"
                         onClick={() => setShowUpgrade(false)}
                         className="inline-flex size-8 items-center justify-center rounded-lg text-white/50 hover:bg-white/10 hover:text-white"
                       >
@@ -682,10 +684,10 @@ export function VpsOverview({ id }: { id: string }) {
                   </span>
                   <span className="min-w-0">
                     <span className="block text-sm font-semibold">
-                      Help and resources
+                      Bantuan & sumber daya
                     </span>
                     <span className="block text-xs text-white/60">
-                      Explore guides, tips, and AI help for your VPS.
+                      Jelajahi panduan, tips, dan bantuan AI untuk VPS Anda.
                     </span>
                   </span>
                   <ChevronRight aria-hidden className="ml-auto size-4 text-white/50" />
@@ -714,21 +716,21 @@ export function VpsOverview({ id }: { id: string }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <button
             type="button"
-            aria-label="Close console"
+            aria-label="Tutup konsol"
             onClick={() => setConsoleOpen(false)}
             className="absolute inset-0 cursor-default bg-black/60"
           />
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Web console"
+            aria-label="Konsol web"
             className="relative w-full max-w-2xl rounded-xl border border-white/10 bg-[#0B0914] p-4 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-2 text-xs text-white/60">
-              <span>Web console — {vps.name}</span>
+              <span>Konsol web — {vps.name}</span>
               <button
                 type="button"
-                aria-label="Close"
+                aria-label="Tutup"
                 onClick={() => setConsoleOpen(false)}
                 className="inline-flex size-7 items-center justify-center rounded-lg hover:bg-white/10"
               >
@@ -747,7 +749,7 @@ export function VpsOverview({ id }: { id: string }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <button
             type="button"
-            aria-label="Close reboot dialog"
+            aria-label="Tutup dialog mulai ulang"
             onClick={() => !rebooting && setRebootOpen(false)}
             className="absolute inset-0 cursor-default bg-black/60"
           />
@@ -763,12 +765,12 @@ export function VpsOverview({ id }: { id: string }) {
               </span>
               <div>
                 <h2 id="reboot-title" className="text-lg font-semibold">
-                  Reboot server?
+                  Mulai ulang server?
                 </h2>
                 <p className="mt-1 text-sm leading-relaxed text-white/60">
                   Server <span className="font-medium text-white/85">{live?.hostname ?? vps.name}</span>{" "}
-                  akan restart sekarang. Semua layanan dan panel akan tidak
-                  tersedia selama sekitar 1–2 menit.
+                  akan dimulai ulang sekarang. Semua layanan dan panel tidak
+                  akan tersedia selama sekitar 1–2 menit.
                 </p>
               </div>
             </div>
@@ -788,7 +790,7 @@ export function VpsOverview({ id }: { id: string }) {
                 className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F4645F] px-4 text-sm font-semibold text-[#18181A] hover:brightness-105 disabled:opacity-60"
               >
                 {rebooting && <Loader2 aria-hidden className="size-4 animate-spin" />}
-                {rebooting ? "Menjadwalkan…" : "Ya, reboot sekarang"}
+                {rebooting ? "Menjadwalkan…" : "Ya, mulai ulang"}
               </button>
             </div>
           </div>

@@ -16,6 +16,8 @@ const config: Config = {
         ink: "var(--ink)",
         promo: "var(--promo)",
         accent: "var(--accent)",
+        brand: "var(--brand)",
+        "brand-hover": "var(--brand-hover)",
         "accent-deep": "var(--accent-deep)",
         line: "var(--line)",
         field: "var(--field)",

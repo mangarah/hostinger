@@ -27,7 +27,7 @@ export function AiAgent() {
                 key={index}
                 className={`w-fit max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${
                   message.from === "user"
-                    ? "ml-auto bg-accent text-ink"
+                    ? "ml-auto bg-brand text-white"
                     : "bg-white/5 text-fg"
                 }`}
               >

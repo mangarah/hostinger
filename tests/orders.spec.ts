@@ -10,11 +10,11 @@ test.beforeEach(async ({ page }) => {
 
 test("beli VPS lewat QRIS sampai lunas", async ({ page }) => {
   await page.goto("/vps");
-  await page.getByRole("button", { name: "Get VPS" }).click();
-  const dialog = page.getByRole("dialog", { name: "Create VPS" });
-  await dialog.getByRole("button", { name: "Continue" }).click();
-  await dialog.getByRole("button", { name: "Continue" }).click();
-  await dialog.getByLabel("Server name").fill("srv-qris-01");
+  await page.getByRole("button", { name: "Pesan VPS" }).click();
+  const dialog = page.getByRole("dialog", { name: "Buat VPS" });
+  await dialog.getByRole("button", { name: "Lanjut" }).click();
+  await dialog.getByRole("button", { name: "Lanjut" }).click();
+  await dialog.getByLabel("Nama server").fill("srv-qris-01");
   await dialog.getByRole("button", { name: "Lanjut bayar" }).click();
 
   await expect(page).toHaveURL(/\/bayar\/ord_\d+$/);

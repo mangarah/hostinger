@@ -58,26 +58,26 @@ export function AgentPanel({
     <div className="fixed inset-0 z-50">
       <button
         type="button"
-        aria-label="Close Ask Agent"
+        aria-label="Tutup Tanya AI"
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-[#110C29]/40"
       />
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Ask Agent"
-        className="absolute inset-y-0 right-0 flex w-full max-w-[380px] flex-col bg-white shadow-2xl"
+        aria-label="Tanya AI"
+        className="absolute inset-y-0 right-0 flex w-full max-w-[380px] flex-col border-l border-white/10 bg-[#100D1B] text-white shadow-2xl"
       >
-        <header className="flex h-14 items-center gap-2 border-b border-[#EDEDF0] px-4">
+        <header className="flex h-14 items-center gap-2 border-b border-white/10 px-4">
           <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#673DE6] text-white">
             <Sparkles aria-hidden className="size-4" />
           </span>
-          <h2 className="text-sm font-semibold">Ask Agent</h2>
+          <h2 className="text-sm font-semibold text-white">Tanya AI</h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close panel"
-            className="ml-auto inline-flex size-8 items-center justify-center rounded-lg hover:bg-[#F5F5F6]"
+            aria-label="Tutup panel"
+            className="ml-auto inline-flex size-8 items-center justify-center rounded-lg hover:bg-white/10"
           >
             <X aria-hidden className="size-4" />
           </button>
@@ -90,7 +90,7 @@ export function AgentPanel({
               className={`w-fit max-w-[85%] rounded-2xl px-3.5 py-2 text-sm ${
                 message.from === "user"
                   ? "ml-auto bg-[#673DE6] text-white"
-                  : "bg-[#F5F5F6] text-[#18181A]"
+                  : "bg-white/[0.07] text-white/85"
               }`}
             >
               <span className="sr-only">
@@ -101,20 +101,20 @@ export function AgentPanel({
           ))}
         </ul>
 
-        <form onSubmit={send} className="flex items-center gap-2 border-t border-[#EDEDF0] p-3">
+        <form onSubmit={send} className="flex items-center gap-2 border-t border-white/10 p-3">
           <label htmlFor="agent-input" className="sr-only">
-            Message for agent
+            Pesan untuk agen
           </label>
           <input
             id="agent-input"
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            placeholder="Ask anything…"
-            className="h-10 w-full rounded-xl border border-[#DEDEE3] px-3 text-sm outline-none focus:border-[#673DE6]"
+            placeholder="Tanya apa saja…"
+            className="h-10 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#8B5CF6]"
           />
           <button
             type="submit"
-            aria-label="Send message"
+            aria-label="Kirim pesan"
             className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#673DE6] text-white hover:bg-[#5B34CF]"
           >
             <Send aria-hidden className="size-4" />

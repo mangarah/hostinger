@@ -6,7 +6,7 @@ type Props = { host: string };
 
 export function ConsoleTerminal({ host }: Props) {
   const [lines, setLines] = useState<string[]>([
-    `Connected to ${host} (Hostinger shell). Type "help" for commands.`,
+    `Terhubung ke ${host} (Hostinger shell). Ketik "help" untuk daftar perintah.`,
   ]);
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
@@ -47,7 +47,7 @@ export function ConsoleTerminal({ host }: Props) {
     } catch {
       setLines((current) => [
         ...current,
-        "API offline. Jalankan `npm run api` lalu coba lagi.",
+        "Tidak dapat terhubung ke server. Coba lagi.",
       ]);
     } finally {
       setBusy(false);

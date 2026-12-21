@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 const styles = {
   primary:
-    "bg-[linear-gradient(135deg,#22D3EE,#06B6D4)] text-ink hover:brightness-105",
+    "bg-[linear-gradient(135deg,#8B5CF6,#673DE6)] text-white hover:brightness-105",
   white: "bg-white text-ink hover:bg-white/90",
   ghost: "border border-line text-fg hover:bg-white/5",
 } as const;

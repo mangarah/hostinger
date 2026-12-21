@@ -305,10 +305,10 @@ export const gallery = {
   heading: "Kreasi pelanggan",
   text: "Proyek pilihan yang dibangun dengan tool di atas.",
   items: [
-    { name: "Rani", project: "Toko kue kering", initials: "RK", gradient: "from-cyan-500 to-blue-700" },
-    { name: "Budi", project: "Studio foto", initials: "BS", gradient: "from-teal-400 to-emerald-700" },
-    { name: "Sari", project: "Kelas online", initials: "SK", gradient: "from-sky-400 to-indigo-700" },
-    { name: "Dimas", project: "Jasa servis AC", initials: "DA", gradient: "from-cyan-400 to-teal-600" },
+    { name: "Rani", project: "Toko kue kering", initials: "RK", gradient: "from-violet-500 to-indigo-700" },
+    { name: "Budi", project: "Studio foto", initials: "BS", gradient: "from-purple-400 to-fuchsia-700" },
+    { name: "Sari", project: "Kelas online", initials: "SK", gradient: "from-fuchsia-500 to-purple-700" },
+    { name: "Dimas", project: "Jasa servis AC", initials: "DA", gradient: "from-indigo-400 to-violet-700" },
   ] satisfies GalleryItem[],
 };
 

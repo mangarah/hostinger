@@ -114,12 +114,12 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 text-xs font-medium transition hover:bg-white/10"
           >
             <Gift aria-hidden className="size-4 text-[#C2B4FF]" />
-            Refer &amp; earn up to $516
+            Referral hingga $516
           </button>
           {popover === "referral" && (
-            <div className="absolute left-0 top-full z-50 mt-2 w-72 rounded-2xl border border-black/5 bg-white p-4 text-sm text-[#18181A] shadow-2xl">
+            <div className="absolute left-0 top-full z-50 mt-2 w-72 rounded-2xl border border-white/10 bg-[#171421] p-4 text-sm text-white shadow-2xl">
               <p className="font-semibold">Program referral</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#6B6B7B]">
+              <p className="mt-1 text-xs leading-relaxed text-white/55">
                 Bagikan tautan referral Anda dan dapatkan hadiah untuk setiap pengguna baru.
               </p>
               <button
@@ -147,18 +147,17 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
           className="inline-flex h-9 items-center gap-2 rounded-full border border-white/10 bg-[#241C44] px-4 text-xs font-medium transition hover:bg-[#2C2352]"
         >
           <span className="rounded-full bg-[#F4645F] px-2 py-0.5 text-[10px] font-bold text-[#18181A]">
-            SALE!
+            PROMO
           </span>
-          <span className="text-white/80">Promo terbaik dalam:</span>
-          <span className="tabular-nums">17h : 17m</span>
+          <span className="text-white/80">Hemat hingga 60% untuk paket VPS</span>
           <span className="inline-flex size-5 items-center justify-center rounded-full bg-white text-[#110C29]">
             <ArrowRight aria-hidden className="size-3" />
           </span>
         </button>
         {popover === "sale" && (
-          <div className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-2xl border border-black/5 bg-white p-4 text-sm text-[#18181A] shadow-2xl">
+          <div className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-2xl border border-white/10 bg-[#171421] p-4 text-sm text-white shadow-2xl">
             <p className="font-semibold">Promo spesial</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#6B6B7B]">
+            <p className="mt-1 text-xs leading-relaxed text-white/55">
               Diskon 60% untuk paket VPS. Berlaku selama periode promo.
             </p>
           </div>
@@ -174,7 +173,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
             className="relative inline-flex size-10 items-center justify-center rounded-full text-white/85 transition hover:bg-white/10"
           >
             <Bell aria-hidden className="size-5" />
-            <span className="sr-only">Notifications</span>
+            <span className="sr-only">Notifikasi</span>
             {unread > 0 && (
               <span className="absolute right-1.5 top-1.5 flex size-4 items-center justify-center rounded-full bg-[#F4645F] text-[9px] font-bold text-white ring-2 ring-[#140F2C]">
                 {unread}
@@ -182,13 +181,13 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
             )}
           </button>
           {popover === "notifikasi" && (
-            <div className="absolute right-0 top-full z-50 mt-2 w-80 rounded-2xl border border-black/5 bg-white p-2 text-sm text-[#18181A] shadow-2xl">
+            <div className="absolute right-0 top-full z-50 mt-2 w-80 rounded-2xl border border-white/10 bg-[#171421] p-2 text-sm text-white shadow-2xl">
               <div className="flex items-center justify-between px-2 py-1.5">
-                <p className="text-xs font-semibold text-[#6B6B7B]">Notifikasi</p>
+                <p className="text-xs font-semibold text-white/50">Notifikasi</p>
                 <button
                   type="button"
                   onClick={() => setUnread(0)}
-                  className="rounded-lg px-2 py-1 text-xs font-medium text-[#673DE6] hover:bg-[#F5F3FF]"
+                  className="rounded-lg px-2 py-1 text-xs font-medium text-[#C2B4FF] hover:bg-white/[0.06]"
                 >
                   Tandai semua dibaca
                 </button>
@@ -198,7 +197,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
                   key={item.title}
                   type="button"
                   onClick={() => setUnread(0)}
-                  className="flex w-full items-start gap-2.5 rounded-xl px-2 py-2.5 text-left hover:bg-[#F5F5F6]"
+                  className="flex w-full items-start gap-2.5 rounded-xl px-2 py-2.5 text-left hover:bg-white/[0.06]"
                 >
                   <span
                     aria-hidden
@@ -210,7 +209,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
                     <span className="block text-xs font-medium leading-snug">
                       {item.title}
                     </span>
-                    <span className="mt-0.5 block text-[11px] text-[#8A8A99]">
+                    <span className="mt-0.5 block text-[11px] text-white/40">
                       {item.time}
                     </span>
                   </span>
@@ -223,7 +222,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         <div className="relative">
           <button
             type="button"
-            aria-label="Account"
+            aria-label="Akun"
             aria-expanded={popover === "akun"}
             onClick={() => toggle("akun")}
             className="inline-flex h-10 items-center gap-2 rounded-full pl-1 pr-1 text-white/90 transition hover:bg-white/10 sm:pr-2"
@@ -234,9 +233,9 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
             <ChevronDown aria-hidden className="hidden size-3.5 text-white/60 sm:block" />
           </button>
           {popover === "akun" && (
-            <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-black/5 bg-white p-2 text-sm text-[#18181A] shadow-2xl">
+            <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-white/10 bg-[#171421] p-2 text-sm text-white shadow-2xl">
               <div className="flex items-center gap-2.5 px-2 py-2">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#F2EFFE] text-sm font-semibold text-[#673DE6]">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#673DE6]/20 text-sm font-semibold text-[#C2B4FF]">
                   {initial}
                 </span>
                 <span className="min-w-0">
@@ -245,19 +244,19 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
                   </span>
                 </span>
               </div>
-              <div className="my-1 h-px bg-[#EDEDF0]" />
+              <div className="my-1 h-px bg-white/10" />
               <a
                 href="/vps?view=Home"
-                className="flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm hover:bg-[#F5F5F6]"
+                className="flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm hover:bg-white/[0.06]"
               >
-                <Settings aria-hidden className="size-4 text-[#6B6B7B]" />
-                Account settings
+                <Settings aria-hidden className="size-4 text-white/50" />
+                Pengaturan akun
               </a>
               <a
                 href="/"
-                className="flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm hover:bg-[#F5F5F6]"
+                className="flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm hover:bg-white/[0.06]"
               >
-                <User aria-hidden className="size-4 text-[#6B6B7B]" />
+                <User aria-hidden className="size-4 text-white/50" />
                 Lihat beranda
               </a>
               <button
@@ -266,10 +265,10 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
                   await logout();
                   window.location.href = "/login";
                 }}
-                className="flex min-h-10 w-full items-center gap-2 rounded-xl px-2 text-sm text-[#B42318] hover:bg-[#FEF3F2]"
+                className="flex min-h-10 w-full items-center gap-2 rounded-xl px-2 text-sm text-[#FCA5A5] hover:bg-[#F4645F]/10"
               >
                 <LogOut aria-hidden className="size-4" />
-                Sign out
+                Keluar
               </button>
             </div>
           )}
