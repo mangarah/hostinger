@@ -222,9 +222,6 @@ export function RegisterForm() {
           Masuk
         </a>
       </p>
-      <p className="mt-2 text-center text-xs text-muted">
-        Proyek latihan, bukan situs komersial.
-      </p>
     </AuthShell>
   );
 }

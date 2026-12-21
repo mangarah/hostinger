@@ -234,8 +234,7 @@ export function VpsDashboard() {
               />
             )}
             <p className="mt-10 text-center text-[11px] text-[#5A5A66]">
-              Training clone. Not an official Hostinger panel. No real billing
-              or servers.
+              © 2026 NamaHost. Semua hak dilindungi.
             </p>
           </div>
         </main>
@@ -277,7 +276,7 @@ export function VpsDashboard() {
       <FeedbackDialog
         open={feedbackOpen}
         onClose={() => setFeedbackOpen(false)}
-        onSent={() => showToast("Thanks, feedback sent (demo).")}
+        onSent={() => showToast("Terima kasih, masukan Anda terkirim.")}
       />
 
       {toast && (

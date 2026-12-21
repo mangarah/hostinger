@@ -109,7 +109,7 @@ export const viewCopy: Record<
 > = {
   Home: {
     title: "Home",
-    description: "Overview of sites, domains, email, and billing for the demo account.",
+    description: "Ringkasan situs, domain, email, dan tagihan akun Anda.",
     icon: "house",
   },
   Websites: {

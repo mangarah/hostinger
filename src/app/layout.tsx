@@ -4,8 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "NamaHost — Hosting cepat untuk ide kecil",
   description:
-    "Landing page latihan: domain, hosting, dan email dalam satu tempat. Proyek latihan, bukan situs komersial.",
-  robots: { index: false, follow: false },
+    "Domain, hosting, VPS, dan email dalam satu tempat. Aktif cepat dengan harga terjangkau.",
 };
 
 export default function RootLayout({

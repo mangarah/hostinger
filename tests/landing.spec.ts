@@ -36,13 +36,10 @@ test("struktur: 14 bagian, urutan, metadata", async ({ page }) => {
 
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
   await expect(page).toHaveTitle(/NamaHost/);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-    "content",
-    /noindex/,
-  );
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="icon"]')).toHaveCount(1);
   await expect(
-    page.getByText("Proyek latihan, bukan situs komersial"),
+    page.getByText("© 2026 NamaHost. Semua hak dilindungi."),
   ).toBeVisible();
 });
 
@@ -135,7 +132,7 @@ test("pencarian domain: validasi, loading, 5 hasil, deterministik", async ({
 
   const rows = feedback.locator("li");
   await expect(rows).toHaveCount(5);
-  await expect(page.getByText("Hasil contoh (dummy)")).toBeVisible();
+  await expect(page.getByText("Hasil pencarian")).toBeVisible();
   await expect(rows.first()).toContainText("contohtoko.com");
   const statuses = await rows.evaluateAll((nodes) =>
     nodes.map((node) =>

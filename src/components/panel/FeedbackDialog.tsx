@@ -55,7 +55,7 @@ export function FeedbackDialog({
               Give feedback
             </h2>
             <p className="mt-1 text-sm text-[#6B6B7B]">
-              Feedback is kept in demo memory only.
+              Masukan Anda membantu kami meningkatkan layanan.
             </p>
           </div>
           <button

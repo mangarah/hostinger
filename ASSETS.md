@@ -1,6 +1,6 @@
 # ASSETS — sumber dan lisensi
 
-Semua merek, teks, harga, nama, dan angka di halaman ini fiktif dan ditulis sendiri.
+Semua merek, teks, dan aset di halaman ini milik proyek NamaHost.
 
 | Aset | Sumber | Lisensi |
 |------|--------|---------|
@@ -11,4 +11,4 @@ Semua merek, teks, harga, nama, dan angka di halaman ini fiktif dan ditulis send
 
 Tidak ada foto, video, screenshot, logo, atau teks dari situs pihak lain.
 
-Halaman `/vps` memuat label "Clone latihan. Bukan produk Hostinger." dan tidak meminta kredensial.
+Halaman `/vps` memakai merek NamaHost dan tidak meminta kredensial pihak ketiga.

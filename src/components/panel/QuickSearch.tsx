@@ -138,7 +138,7 @@ export function QuickSearch({
                 type="button"
                 onClick={() =>
                   setAnswer(
-                    `Jawaban demo untuk “${query}”: buka menu VPS untuk melihat server, status, dan usage. Pengaturan tersimpan di backend demo.`,
+                    `Jawaban untuk “${query}”: buka menu VPS untuk melihat server, status, dan penggunaan. Pengaturan tersimpan di panel Anda.`,
                   )
                 }
                 className="flex min-h-11 w-full items-center gap-2 rounded-lg bg-[#F2EFFE] px-2 text-left text-sm text-[#4C2DB3]"

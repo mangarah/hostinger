@@ -1,4 +1,4 @@
-// API demo untuk clone panel: VPS + settings, disimpan ke file JSON.
+// API NamaHost: VPS + settings, disimpan ke file JSON.
 package main
 
 import (
@@ -143,7 +143,7 @@ func consoleOutput(command string) string {
 	case "":
 		return ""
 	case "help":
-		return "Demo shell. Perintah: uptime, whoami, hostname, pwd, ls, date, df -h, free -m, uname -a, clear"
+		return "NamaHost shell. Perintah: uptime, whoami, hostname, pwd, ls, date, df -h, free -m, uname -a, clear"
 	case "whoami":
 		return "root"
 	case "pwd":
@@ -191,7 +191,7 @@ func main() {
 		password = "namahost123"
 	}
 
-	log.Printf("demo API on :%s (store %s)", port, path)
+	log.Printf("NamaHost API on :%s (store %s)", port, path)
 	log.Fatal(http.ListenAndServe(":"+port, newHandler(store, newAuth(email, password, store))))
 }
 

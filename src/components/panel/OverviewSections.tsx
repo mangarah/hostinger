@@ -51,7 +51,7 @@ export function SettingsSection({ onToast }: { onToast: Toast }) {
       <section className={`${card} lg:col-span-2`}>
         <h2 className="text-lg font-semibold">Main settings</h2>
         <p className={`${muted} mt-1`}>
-          Nama host dan zona waktu server. Tersimpan di backend demo.
+          Nama host dan zona waktu server. Tersimpan di server.
         </p>
       </section>
 
@@ -162,7 +162,7 @@ export function OsSection({ onToast }: { onToast: Toast }) {
                 className="rounded-md bg-white px-2 py-1 font-semibold text-[#18181A]"
                 onClick={() => {
                   setConfirming(false);
-                  onToast("OS reinstall dijadwalkan (demo).");
+                  onToast("Instal ulang OS dijadwalkan.");
                 }}
               >
                 Ya
@@ -194,7 +194,7 @@ export function BackupsSection({ onToast }: { onToast: Toast }) {
       { id, name: `manual-${new Date().toISOString().slice(0, 10)}`, size: "4.3 GB" },
       ...list,
     ]);
-    onToast("Snapshot dibuat (demo).");
+    onToast("Snapshot berhasil dibuat.");
   }
 
   return (
@@ -226,7 +226,7 @@ export function BackupsSection({ onToast }: { onToast: Toast }) {
                 <button
                   type="button"
                   className={ghost}
-                  onClick={() => onToast(`Restore ${snapshot.name} (demo).`)}
+                  onClick={() => onToast(`Restore ${snapshot.name} dijadwalkan.`)}
                 >
                   Restore
                 </button>
@@ -275,7 +275,7 @@ export function SecuritySection({ onToast }: { onToast: Toast }) {
       <section className={card}>
         <h2 className="text-lg font-semibold">Security</h2>
         <p className={`${muted} mt-1`}>
-          Proteksi dasar untuk server demo ini.
+          Proteksi dasar untuk server Anda.
         </p>
 
         <ul className="mt-4 divide-y divide-white/5">
@@ -339,7 +339,7 @@ export function ApiSection({ onToast }: { onToast: Toast }) {
       value: `nh_live_${Math.random().toString(16).slice(2, 10)}`,
     };
     setTokens((list) => [...list, token]);
-    onToast("Token baru dibuat (demo).");
+    onToast("Token baru berhasil dibuat.");
   }
 
   return (
@@ -385,7 +385,7 @@ export function ApiSection({ onToast }: { onToast: Toast }) {
                     setTokens((list) =>
                       list.filter((item) => item.id !== token.id),
                     );
-                    onToast("Token dicabut (demo).");
+                    onToast("Token berhasil dicabut.");
                   }}
                 >
                   Revoke
@@ -418,7 +418,7 @@ export function DnsSection({ onToast }: { onToast: Toast }) {
     ]);
     setName("");
     setValue("");
-    onToast("DNS record ditambahkan (demo).");
+    onToast("DNS record berhasil ditambahkan.");
   }
 
   return (
@@ -426,7 +426,7 @@ export function DnsSection({ onToast }: { onToast: Toast }) {
       <section className={card}>
         <h2 className="text-lg font-semibold">DNS Manager</h2>
         <p className={`${muted} mt-1`}>
-          Record contoh. Perubahan tidak menyentuh DNS sungguhan.
+          Kelola record DNS untuk domain dan subdomain Anda.
         </p>
 
         <div className="mt-4 overflow-x-auto">
@@ -513,7 +513,7 @@ export function TutorialsSection({ onToast }: { onToast: Toast }) {
             <li key={guide}>
               <button
                 type="button"
-                onClick={() => onToast(`Membuka panduan: ${guide} (demo).`)}
+                onClick={() => onToast(`Membuka panduan: ${guide}.`)}
                 className="flex min-h-11 w-full items-center gap-3 text-left text-sm hover:text-white"
               >
                 <BookOpen aria-hidden className="size-4 text-white/50" />

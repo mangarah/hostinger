@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { VpsOverview } from "@/components/panel/VpsOverview";
 
 export const metadata: Metadata = {
-  title: "Overview — VPS (clone latihan)",
-  description:
-    "Clone latihan halaman overview VPS hPanel. Bukan produk Hostinger, semua data fiktif.",
+  title: "Overview — VPS NamaHost",
+  description: "Overview server VPS: pemakaian, spesifikasi, backup, dan pengaturan.",
 };
 
 export default async function VpsOverviewPage({

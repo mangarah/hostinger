@@ -80,7 +80,7 @@ export function AuthShell({
         <div className="relative max-w-lg">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/80">
             <Globe2 aria-hidden className="size-3.5 text-[#22D3EE]" />
-            Panel hosting latihan
+            Panel hosting terpadu
           </p>
           <h2 className="mt-6 text-4xl font-semibold leading-[1.12] tracking-tight xl:text-5xl">
             Infrastruktur Anda,
@@ -115,7 +115,7 @@ export function AuthShell({
 
         <div className="relative flex items-center gap-2 text-xs text-white/45">
           <Check aria-hidden className="size-3.5 text-[#4ADE80]" />
-          Proyek latihan, bukan situs komersial · data fiktif
+          Layanan hosting untuk kebutuhan digital Anda
         </div>
       </section>
 

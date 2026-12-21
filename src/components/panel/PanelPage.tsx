@@ -51,7 +51,7 @@ const workspaces: Record<string, Workspace> = {
   },
   "AI Builder": {
     columns: ["Project", "Model", "Status"],
-    rows: [["Landing store", "GPT demo", "Draft"]],
+    rows: [["Landing store", "GPT", "Draft"]],
   },
   Ecommerce: {
     columns: ["Store", "Orders", "Status"],
@@ -82,7 +82,7 @@ const workspaces: Record<string, Workspace> = {
   },
   "AI Router": {
     columns: ["Route", "Model", "Status"],
-    rows: [["support", "gpt-demo", "Active"]],
+    rows: [["support", "gpt", "Active"]],
   },
   Previews: {
     columns: ["Preview", "Branch", "Status"],
@@ -142,7 +142,7 @@ export function PanelPage({
   const [rows, setRows] = useState<string[][]>(workspaces[label]?.rows ?? []);
   const copy = viewCopy[label] ?? {
     title: label,
-    description: "Demo page in this training clone.",
+    description: "Halaman ini belum tersedia.",
     icon: "package",
   };
   const Icon = panelIcons[copy.icon] ?? panelIcons.package;
@@ -156,12 +156,12 @@ export function PanelPage({
               Home
             </h1>
             <p className="mt-1 text-sm text-[#6B6B7B]">
-              Ringkasan akun demo. Semua angka fiktif.
+              Ringkasan akun dan aktivitas terbaru Anda.
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EFFE] px-3 py-1.5 text-xs font-medium text-[#5B34CF]">
             <Sparkles aria-hidden className="size-3.5" />
-            Akun demo
+            Akun aktif
           </span>
         </div>
 
@@ -258,10 +258,9 @@ export function PanelPage({
           <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#F2EFFE] text-[#673DE6]">
             <Icon aria-hidden className="size-7" />
           </span>
-          <h2 className="mt-4 text-lg font-semibold">Demo page</h2>
+          <h2 className="mt-4 text-lg font-semibold">Segera hadir</h2>
           <p className="mx-auto mt-1 max-w-md text-sm text-[#6B6B7B]">
-            Menu ini berfungsi, tetapi halaman {label} belum dibuat di klon
-            latihan ini.
+            Halaman {label} sedang disiapkan dan akan segera tersedia.
           </p>
           <button
             type="button"

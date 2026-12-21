@@ -7,7 +7,7 @@ type Message = { from: "agent" | "user"; text: string };
 
 const greeting: Message = {
   from: "agent",
-  text: "Hi! I am a demo agent. Ask anything about VPS, domains, or email. Replies here are samples only.",
+  text: "Halo! Saya asisten NamaHost. Tanyakan apa saja tentang VPS, domain, atau email.",
 };
 
 export function AgentPanel({
@@ -47,7 +47,7 @@ export function AgentPanel({
         ...current,
         {
           from: "agent",
-          text: "This is a demo, so the reply is just a sample. Open the VPS page to see the server list.",
+          text: "Baik, pesan Anda sudah diterima. Buka halaman VPS untuk melihat daftar server dan statusnya.",
         },
       ]);
     }, 600);

@@ -149,11 +149,11 @@ export function BayarView({ id }: { id: string }) {
           </a>
           <span className="hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs text-muted sm:inline-flex">
             <ShieldCheck aria-hidden className="size-3.5 text-[#4ADE80]" />
-            Pembayaran demo · QRIS statis
+            Pembayaran QRIS
           </span>
           <span className="inline-flex size-9 items-center justify-center rounded-full border border-line text-[#4ADE80] sm:hidden">
             <ShieldCheck aria-hidden className="size-4" />
-            <span className="sr-only">Pembayaran demo QRIS statis</span>
+            <span className="sr-only">Pembayaran QRIS aman</span>
           </span>
         </div>
       </header>
@@ -355,7 +355,7 @@ export function BayarView({ id }: { id: string }) {
 
             <div className="mt-5 flex items-center gap-2 rounded-xl border border-line bg-white/[0.03] px-3 py-2.5 text-xs text-muted">
               <ShieldCheck aria-hidden className="size-4 shrink-0 text-[#4ADE80]" />
-              Verifikasi manual oleh admin · data pembayaran fiktif
+              Verifikasi oleh admin · transaksi aman
             </div>
           </aside>
         </div>

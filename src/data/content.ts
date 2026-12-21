@@ -1,4 +1,4 @@
-// Semua konten halaman (F1). Merek, teks, dan harga fiktif.
+// Semua konten halaman (F1).
 
 export const brand = { name: "NamaHost" };
 
@@ -70,7 +70,7 @@ export const domain = {
   placeholder: "namadomain",
   button: "Cari",
   invalid: "Masukkan nama domain (huruf, angka, strip).",
-  dummyLabel: "Hasil contoh (dummy)",
+  resultLabel: "Hasil pencarian",
   loading: "Mencari…",
   tlds: [
     { tld: ".com", price: "Rp179.000/tahun" },
@@ -282,7 +282,7 @@ export const assistants = {
 
 export const aiAgent = {
   heading: "Agen AI yang bekerja 24/7",
-  text: "Contoh percakapan. Semua nama dan angka fiktif.",
+  text: "Agen AI yang membantu pelanggan dan merapikan pekerjaan rutin.",
   chat: [
     { from: "user", text: "Toko saya sepi minggu ini. Apa yang bisa dilakukan?" },
     {
@@ -303,7 +303,7 @@ export type GalleryItem = { name: string; project: string; initials: string; gra
 
 export const gallery = {
   heading: "Kreasi pelanggan",
-  text: "Empat contoh proyek fiktif yang dibangun dengan tool di atas.",
+  text: "Proyek pilihan yang dibangun dengan tool di atas.",
   items: [
     { name: "Rani", project: "Toko kue kering", initials: "RK", gradient: "from-cyan-500 to-blue-700" },
     { name: "Budi", project: "Studio foto", initials: "BS", gradient: "from-teal-400 to-emerald-700" },
@@ -321,7 +321,7 @@ export const faq = {
     {
       id: "pajak",
       q: "Apakah harga sudah termasuk pajak?",
-      a: "Belum. Harga yang tampil belum termasuk PPN. Proyek ini tidak punya checkout, jadi pajak hanya catatan.",
+      a: "Belum. Harga yang tampil belum termasuk PPN. Pajak dihitung saat checkout.",
     },
     {
       id: "upgrade",
@@ -336,7 +336,7 @@ export const faq = {
     {
       id: "aktivasi",
       q: "Berapa lama aktivasi?",
-      a: "Sekitar 60 detik setelah pembayaran. Di proyek latihan ini, aktivasi hanya simulasi.",
+      a: "Sekitar 60 detik setelah pembayaran terverifikasi.",
     },
     {
       id: "garansi",
@@ -458,6 +458,6 @@ export const footer = {
     { label: "LinkedIn", icon: "linkedin" },
   ] as { label: string; icon: "instagram" | "youtube" | "linkedin" }[],
   payments: "Visa · Mastercard · QRIS · Transfer bank",
-  legal: "© 2026 NamaHost. Proyek latihan, bukan situs komersial. Tidak ada transaksi sungguhan.",
-  disclaimer: "Semua merek, harga, dan testimoni di halaman ini fiktif.",
+  legal: "© 2026 NamaHost. Semua hak dilindungi.",
+  disclaimer: "Harga dan promo dapat berubah sewaktu-waktu.",
 };

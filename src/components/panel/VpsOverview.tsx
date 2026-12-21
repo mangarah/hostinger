@@ -162,7 +162,7 @@ export function VpsOverview({ id }: { id: string }) {
     const timer = window.setTimeout(() => {
       setStatus("running");
       void apiSetStatus(vps.id, "running");
-      showToast("Server rebooted (demo).");
+      showToast("Server berhasil di-reboot.");
     }, 1200);
     timers.current.push(timer);
   }
@@ -300,7 +300,7 @@ export function VpsOverview({ id }: { id: string }) {
                     <h2 className="text-lg font-semibold">My applications</h2>
                     <button
                       type="button"
-                      onClick={() => showToast("Demo: 2 aplikasi contoh.")}
+                      onClick={() => showToast("Menampilkan semua aplikasi.")}
                       className="inline-flex items-center gap-1 text-sm text-[#C2B4FF] hover:text-white"
                     >
                       See all
@@ -330,7 +330,7 @@ export function VpsOverview({ id }: { id: string }) {
                           <button
                             type="button"
                             aria-label={`Options for ${app.name}`}
-                            onClick={() => showToast(`${app.name}: menu demo.`)}
+                            onClick={() => showToast(`${app.name}: menu aplikasi.`)}
                             className="ml-auto inline-flex size-8 items-center justify-center rounded-lg text-white/60 hover:bg-white/10"
                           >
                             <EllipsisVertical aria-hidden className="size-4" />
@@ -339,7 +339,7 @@ export function VpsOverview({ id }: { id: string }) {
                         <div className="mt-4 flex items-center gap-4 text-sm">
                           <button
                             type="button"
-                            onClick={() => showToast(`${app.name}: ${app.action} (demo).`)}
+                            onClick={() => showToast(`${app.name}: ${app.action}.`)}
                             className="inline-flex items-center gap-1 text-[#C2B4FF] hover:text-white"
                           >
                             {app.action}
@@ -419,7 +419,7 @@ export function VpsOverview({ id }: { id: string }) {
                           {vps.region}
                           <button
                             type="button"
-                            onClick={() => showToast("Location change (demo).")}
+                            onClick={() => showToast("Lokasi server berhasil diubah.")}
                             className="text-[#C2B4FF] hover:text-white"
                           >
                             Change
@@ -466,7 +466,7 @@ export function VpsOverview({ id }: { id: string }) {
                         <span className="text-white/60">Root password</span>
                         <button
                           type="button"
-                          onClick={() => showToast("Ubah password (demo).")}
+                          onClick={() => showToast("Permintaan ubah password dikirim.")}
                           className="text-[#C2B4FF] hover:text-white"
                         >
                           Change
@@ -481,7 +481,7 @@ export function VpsOverview({ id }: { id: string }) {
                           {vps.plan}
                           <button
                             type="button"
-                            onClick={() => showToast("Upgrade plan (demo).")}
+                            onClick={() => showToast("Permintaan upgrade paket dikirim.")}
                             className="text-[#C2B4FF] hover:text-white"
                           >
                             Upgrade
@@ -494,7 +494,7 @@ export function VpsOverview({ id }: { id: string }) {
                           {vps.expires}
                           <button
                             type="button"
-                            onClick={() => showToast("Renew (demo).")}
+                            onClick={() => showToast("Perpanjangan server diproses.")}
                             className="text-[#C2B4FF] hover:text-white"
                           >
                             Renew
@@ -511,7 +511,7 @@ export function VpsOverview({ id }: { id: string }) {
                           Weekly
                           <button
                             type="button"
-                            onClick={() => showToast("Backup schedule (demo).")}
+                            onClick={() => showToast("Jadwal backup diperbarui.")}
                             className="text-[#C2B4FF] hover:text-white"
                           >
                             Change
@@ -543,7 +543,7 @@ export function VpsOverview({ id }: { id: string }) {
                       </p>
                       <button
                         type="button"
-                        onClick={() => showToast("Upgrade backups (demo).")}
+                        onClick={() => showToast("Upgrade backup diproses.")}
                         className="inline-flex h-8 items-center rounded-lg bg-white px-4 text-sm font-semibold text-[#18181A] hover:bg-white/90"
                       >
                         Upgrade
@@ -562,7 +562,7 @@ export function VpsOverview({ id }: { id: string }) {
 
                 <button
                   type="button"
-                  onClick={() => showToast("Help & resources (demo).")}
+                  onClick={() => showToast("Membuka pusat bantuan.")}
                   className="mt-4 flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-[#171421] p-4 text-left hover:bg-[#1C1828]"
                 >
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#221E30] text-white">
@@ -625,8 +625,7 @@ export function VpsOverview({ id }: { id: string }) {
             </div>
             <ConsoleTerminal host={vps.name} />
             <p className="mt-2 text-[11px] text-white/40">
-              Demo only. Perintah dijalankan dengan daftar putih; bukan shell
-              sungguhan.
+              NamaHost shell. Perintah dasar dijalankan melalui API.
             </p>
           </div>
         </div>

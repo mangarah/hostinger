@@ -63,7 +63,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
 
   async function copyReferral() {
     try {
-      await navigator.clipboard.writeText("https://namahost.example/ref/demo");
+      await navigator.clipboard.writeText("https://hostingger.online/ref/namahost");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -71,8 +71,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
     }
   }
 
-  const displayName = me?.name || (me?.admin ? "Demo Admin" : "Akun Saya");
-  const displayEmail = me?.email || "demo@namahost.test";
+  const displayName = me?.name || (me?.admin ? "Admin NamaHost" : "Akun Saya");
   const initial = displayName.trim().charAt(0).toUpperCase() || "N";
 
   return (
@@ -121,7 +120,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
             <div className="absolute left-0 top-full z-50 mt-2 w-72 rounded-2xl border border-black/5 bg-white p-4 text-sm text-[#18181A] shadow-2xl">
               <p className="font-semibold">Program referral</p>
               <p className="mt-1 text-xs leading-relaxed text-[#6B6B7B]">
-                Bagikan tautan demo ini. Hadiah bersifat fiktif.
+                Bagikan tautan referral Anda dan dapatkan hadiah untuk setiap pengguna baru.
               </p>
               <button
                 type="button"
@@ -158,9 +157,9 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         </button>
         {popover === "sale" && (
           <div className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-2xl border border-black/5 bg-white p-4 text-sm text-[#18181A] shadow-2xl">
-            <p className="font-semibold">Promo demo</p>
+            <p className="font-semibold">Promo spesial</p>
             <p className="mt-1 text-xs leading-relaxed text-[#6B6B7B]">
-              Diskon 60% untuk paket VPS. Tidak ada penagihan nyata di klon ini.
+              Diskon 60% untuk paket VPS. Berlaku selama periode promo.
             </p>
           </div>
         )}
@@ -243,9 +242,6 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">
                     {displayName}
-                  </span>
-                  <span className="block truncate text-xs text-[#6B6B7B]">
-                    {displayEmail}
                   </span>
                 </span>
               </div>

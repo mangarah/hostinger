@@ -91,7 +91,7 @@ export function DomainSearch() {
 
         {status === "result" && (
           <div className="rounded-2xl border border-line bg-surface px-4">
-            <p className="pt-3 text-xs text-muted">{domain.dummyLabel}</p>
+            <p className="pt-3 text-xs text-muted">{domain.resultLabel}</p>
             <ul className="divide-y divide-line">
               {results.map((result) => (
                 <li

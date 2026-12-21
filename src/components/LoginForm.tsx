@@ -28,12 +28,6 @@ export function LoginForm() {
     };
   }, []);
 
-  function fillDemo() {
-    setEmail("demo@namahost.test");
-    setPassword("namahost123");
-    setError(null);
-  }
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
@@ -60,25 +54,9 @@ export function LoginForm() {
   return (
     <AuthShell
       title="Masuk ke NamaHost"
-      description="Panel latihan. Gunakan akun demo untuk melihat daftar VPS dan pesanan."
+      description="Masuk untuk mengelola VPS, pesanan, dan pembayaran Anda."
     >
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white/[0.03] px-4 py-3">
-        <div className="min-w-0">
-          <p className="text-xs font-medium text-fg">Akun demo</p>
-          <p className="mt-0.5 truncate font-mono text-[11px] text-muted">
-            demo@namahost.test · namahost123
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={fillDemo}
-          className="inline-flex h-9 shrink-0 items-center rounded-xl border border-field-line bg-field px-3 text-xs font-semibold text-fg transition hover:border-accent hover:bg-accent/10"
-        >
-          Gunakan
-        </button>
-      </div>
-
-      <form onSubmit={submit} className="mt-5 space-y-4">
+      <form onSubmit={submit} className="mt-6 space-y-4">
         <label className="block text-sm font-medium">
           Email
           <div className="relative mt-1.5">
@@ -174,9 +152,6 @@ export function LoginForm() {
         >
           Daftar
         </a>
-      </p>
-      <p className="mt-2 text-center text-xs text-muted">
-        Proyek latihan, bukan situs komersial.
       </p>
     </AuthShell>
   );

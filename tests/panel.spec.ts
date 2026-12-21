@@ -131,7 +131,7 @@ test("semua menu sidebar bisa diklik dan Ask Agent terbuka", async ({
   await agent.getByLabel("Message for agent").fill("Hello");
   await agent.getByRole("button", { name: "Send message" }).click();
   await expect(
-    agent.getByText("This is a demo, so the reply is just a sample."),
+    agent.getByText("Baik, pesan Anda sudah diterima. Buka halaman VPS untuk melihat daftar server dan statusnya."),
   ).toBeVisible({ timeout: 3000 });
   await agent.getByRole("button", { name: "Close panel" }).click();
   await expect(agent).toHaveCount(0);
