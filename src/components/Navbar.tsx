@@ -39,8 +39,16 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-5">
         <a
           href="#atas"
-          className="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight"
+          className="inline-flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-tight"
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/namahost-mark.svg"
+            alt=""
+            width={30}
+            height={30}
+            className="size-[30px]"
+          />
           {brand.name}
         </a>
 

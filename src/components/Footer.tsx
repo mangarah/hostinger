@@ -33,7 +33,17 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-lg font-semibold">{brand.name}</p>
+            <p className="flex items-center gap-2 text-lg font-semibold">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/namahost-mark.svg"
+                alt=""
+                width={28}
+                height={28}
+                className="size-7"
+              />
+              {brand.name}
+            </p>
             <p className="mt-1 text-sm text-muted">{footer.payments}</p>
           </div>
           <ul className="flex gap-2">
